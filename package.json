@@ -11,14 +11,16 @@
   "scripts": {
     "dev": "pnpm --filter @ourjamaah/main dev",
     "build": "pnpm --filter @ourjamaah/main build",
-    "deploy:dry-run": "pnpm --filter @ourjamaah/main deploy:dry-run",
+    "deploy:dry-run": "pnpm -r deploy:dry-run",
     "check": "pnpm -r check",
     "lint": "eslint .",
     "unused": "knip",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "sync:brand": "node scripts/sync-brand.mjs",
-    "verify": "pnpm format:check && pnpm check && pnpm lint && pnpm unused && pnpm -r build"
+    "verify": "pnpm format:check && pnpm test && pnpm check && pnpm lint && pnpm unused && pnpm -r build",
+    "dev:masjids": "pnpm --filter @ourjamaah/masjids dev",
+    "test": "pnpm -r test"
   },
   "devDependencies": {
     "astro": "^7.4.13",

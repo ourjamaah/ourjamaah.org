@@ -1,6 +1,8 @@
 # Site structure
 
-Each app in `apps/` is one site. A page picks a layout and lists sections; sections are built from
+Each app in `apps/` is one site: `apps/main` (ourjamaah.org) and `apps/masjids`
+(masjids.ourjamaah.org). `apps/masjids` keeps its own structure guide in
+`apps/masjids/docs/site-structure.md`, with `features/` folders and shadcn `components/ui/`. A page picks a layout and lists sections; sections are built from
 components. Shared pieces live in `packages/ui` and are imported as `@ourjamaah/ui/...`.
 
 | Folder                                | Holds                                                         |

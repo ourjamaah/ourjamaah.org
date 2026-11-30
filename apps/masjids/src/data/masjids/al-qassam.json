@@ -1,0 +1,65 @@
+{
+  "order": 1,
+  "name": "Al-Qassam",
+  "arabicName": "مسجد القسام",
+  "aliases": ["Masjid Al-Qassam", "Islamic Community of Tampa", "ICT"],
+  "area": "Tampa",
+  "address": "5910 East 130th Avenue, Tampa, FL 33617",
+  "location": {
+    "address": "5910 East 130th Avenue, Tampa, FL 33617",
+    "lng": -82.392112,
+    "lat": 28.064634
+  },
+  "logo": "al-qassam",
+  "mapsPlaceId": "ChIJWwfPC-DHwogRsTelo5Op7kE",
+  "nameSource": "https://ictampa.org/",
+  "website": "https://ictampa.org/",
+  "iqama": {
+    "fajr": "06:10",
+    "dhuhr": "13:00",
+    "asr": "16:00",
+    "maghrib": "sunset",
+    "isha": "19:30",
+    "source": {
+      "label": "ICT prayer timetable",
+      "url": "https://timing.athanplus.com/masjid/widgets/monthly?masjid_id=0aAegzKj&theme=2"
+    },
+    "checked": "2026-11-26"
+  },
+  "iqamaPeriods": [
+    {
+      "from": "2026-12-07",
+      "to": "2026-12-13",
+      "fajr": "06:20",
+      "dhuhr": "13:00",
+      "asr": "16:00",
+      "maghrib": "sunset+10",
+      "isha": "19:30",
+      "source": {
+        "label": "Al-Qassam December 2026 schedule (sent by the masjid administrator on WhatsApp)"
+      },
+      "checked": "2026-11-27"
+    },
+    {
+      "from": "2026-12-14",
+      "to": "2026-12-31",
+      "fajr": "06:30",
+      "dhuhr": "13:00",
+      "asr": "16:00",
+      "maghrib": "sunset+10",
+      "isha": "19:30",
+      "source": {
+        "label": "Al-Qassam December 2026 schedule (sent by the masjid administrator on WhatsApp)"
+      },
+      "checked": "2026-11-27"
+    }
+  ],
+  "jumuah": {
+    "times": ["13:15", "14:30"],
+    "source": {
+      "label": "ICT prayer timetable",
+      "url": "https://timing.athanplus.com/masjid/widgets/monthly?masjid_id=0aAegzKj&theme=2"
+    },
+    "checked": "2026-11-26"
+  }
+}
