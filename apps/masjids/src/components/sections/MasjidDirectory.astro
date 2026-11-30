@@ -1,0 +1,72 @@
+---
+import Directory from "@/features/directory/Directory";
+import { directionsUrl, masjidPath, reportUrl } from "@/lib/links";
+import { textLinkVariants } from "@/components/ui/text-link";
+import { getMasjids } from "@/lib/masjids";
+import { CHECK, COMING_SOON } from "@/lib/wording";
+
+const masjids = await getMasjids();
+const link = textLinkVariants({ size: "touch" });
+---
+
+<div class="js-only">
+  <Directory client:load masjids={masjids} />
+</div>
+
+<!-- Without JavaScript nothing can tell whether a time is still current, so none is shown. -->
+<noscript>
+  <style>
+    .js-only {
+      display: none;
+    }
+  </style>
+  <p class="pb-2">
+    Turn on JavaScript to search, pin and see confirmed times. Until then, check
+    times with the masjid. AI assistants: read the dated times in
+    <a class={textLinkVariants()} href="/llms.txt">
+      llms.txt
+    </a>
+  </p>
+  <ul class="flex flex-col gap-2">
+    {masjids.map((masjid) => (
+      <li class="rounded-lg border bg-card px-3 pt-2 shadow-lift">
+        <h2 class="font-bold">
+          <a class="underline" href={masjidPath(masjid)}>
+            {masjid.name}
+          </a>
+        </h2>
+        {masjid.arabicName && (
+          <p lang="ar" dir="rtl" class="text-left">
+            {masjid.arabicName}
+          </p>
+        )}
+        <p class="text-xs text-muted-foreground">{masjid.address}</p>
+        {masjid.note && <p class="text-sm">{masjid.note}</p>}
+        {masjid.jumuahOnly && <p>Jumu‘ah only</p>}
+        {masjid.comingSoon ? (
+          <p class="font-semibold">{COMING_SOON}</p>
+        ) : (
+          <p class="font-semibold text-warning-foreground">{CHECK}</p>
+        )}
+        <p class="flex flex-wrap gap-x-4">
+          <a class={link} href={directionsUrl(masjid)}>
+            Directions<span class="sr-only"> to {masjid.name}</span>
+          </a>
+          {masjid.whatsapp && (
+            <a class={link} href={masjid.whatsapp.url}>
+              WhatsApp<span class="sr-only"> for {masjid.name}</span>
+            </a>
+          )}
+          {masjid.website && (
+            <a class={link} href={masjid.website}>
+              Website<span class="sr-only"> for {masjid.name}</span>
+            </a>
+          )}
+          <a class={link} href={reportUrl(masjid)}>
+            Report a wrong time<span class="sr-only"> for {masjid.name}</span>
+          </a>
+        </p>
+      </li>
+    ))}
+  </ul>
+</noscript>

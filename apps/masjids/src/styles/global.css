@@ -1,0 +1,539 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/source-sans-3/wght.css";
+@import "@fontsource-variable/source-serif-4/wght.css";
+@import "@fontsource/noto-naskh-arabic/arabic-400.css";
+@import "@fontsource/noto-naskh-arabic/arabic-700.css";
+
+/* Dark when the visitor picked Dark, or the phone is dark and they did not pick Light.
+   The footer switch sets data-theme on <html>; without it the phone decides. */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(
+      :root:not([data-theme="light"]),
+      :root:not([data-theme="light"]) *
+    ) {
+      @slot;
+    }
+  }
+  &:where(:root[data-theme="dark"], :root[data-theme="dark"] *) {
+    @slot;
+  }
+}
+
+/* Every token is defined once here: the palette in :root, its Tailwind names below. */
+@theme inline {
+  --font-sans: "Source Sans 3 Variable", system-ui, sans-serif;
+  --font-heading: "Source Serif 4 Variable", Georgia, serif;
+  /* Nothing on the site is smaller than 13px at the default text size. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.35;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.35;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-sky: var(--sky);
+  --color-sky-foreground: var(--sky-foreground);
+  --color-sky-sun: var(--sky-sun);
+  --color-sky-muted: var(--sky-muted);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-action: var(--brand-action);
+  --color-brand-action-foreground: var(--brand-action-foreground);
+  --color-logo-tile: var(--logo-tile);
+  --color-facebook: var(--facebook);
+  --color-facebook-foreground: var(--facebook-foreground);
+  --color-sun-core: var(--sun-core);
+  --color-sun-ring: var(--sun-ring);
+  --color-sun-ray: var(--sun-ray);
+
+  /* Surfaces lift, pressable buttons rise, everything else is flat. */
+  --shadow-lift: var(--elevation-lift);
+  --shadow-button: var(--elevation-button);
+  --shadow-button-outline: var(--elevation-outline);
+  --shadow-brand-action: var(--elevation-brand-action);
+  --shadow-pressed: var(--elevation-pressed);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --animate-skeleton: skeleton 2s -1s infinite linear;
+  @keyframes skeleton {
+    to {
+      background-position: -200% 0;
+    }
+  }
+}
+
+/* The raw palette, then the light theme for the directory and its shared controls. */
+:root {
+  color-scheme: light dark;
+  --radius: 0.625rem;
+
+  /* Warm neutrals for light: page, cards, text and lines. */
+  --white: #ffffff;
+  --black: #000000;
+  --stone-50: #fbfaf9;
+  --stone-100: #f3f1ee;
+  --stone-200: #e8e5e0;
+  --stone-500: #8c867d;
+  --stone-600: #6b665f;
+  --stone-700: #55504a;
+  --stone-900: #23211e;
+  /* The same warm neutrals for dark. */
+  --charcoal-50: #eeeeec;
+  --charcoal-200: #b4b3ad;
+  --charcoal-300: #94938d;
+  --charcoal-500: #6f6e68;
+  --charcoal-700: #2c2c29;
+  --charcoal-750: #242422;
+  --charcoal-800: #20201e;
+  --charcoal-850: #191918;
+  --charcoal-900: #111110;
+  /* The one accent, taken from the green in the logo. */
+  --green-50: #e6f0eb;
+  --green-100: #cfe0da;
+  --green-300: #8fd9b0;
+  --green-400: #55c79d;
+  --green-700: #176248;
+  --green-900: #143c33;
+  --green-920: #17332b;
+  --green-940: #152621;
+  --green-970: #0c1714;
+  --green-990: #06150f;
+  /* Status only. */
+  --blue-300: #9cc2ff;
+  --blue-700: #1f4f8f;
+  --rust-700: #8f3a14;
+  --coral-300: #ff9a8a;
+  --coral-400: #ff9f80;
+  --red-700: #a52a1a;
+  /* Sun chart only. */
+  --moonlight-100: #dbe3ff;
+  --moonlight-300: #aebdf0;
+  --violet-200: #d9c4ff;
+  --cream-100: #f3ecd2;
+  --sunlight-100: #ffdf87;
+  --sunlight-200: #ffd88d;
+  --sunlight-300: #ffbb5d;
+  --sunlight-400: #ff9a5c;
+  --sunlight-500: #e89140;
+
+  --background: var(--stone-50);
+  --foreground: var(--stone-900);
+  --card: var(--white);
+  --card-foreground: var(--stone-900);
+  --popover: var(--white);
+  --popover-foreground: var(--stone-900);
+  --primary: var(--green-700);
+  --primary-foreground: var(--white);
+  --secondary: var(--stone-100);
+  --secondary-foreground: var(--stone-900);
+  --muted: var(--stone-100);
+  --muted-foreground: var(--stone-700);
+  --accent: var(--green-50);
+  --accent-foreground: var(--stone-900);
+  --subtle-foreground: var(--stone-600);
+  --destructive: var(--red-700);
+  --destructive-foreground: var(--red-700);
+  --border: var(--stone-200);
+  --input: var(--stone-500);
+  --ring: var(--green-700);
+  --success: var(--green-700);
+  --success-foreground: var(--green-700);
+  --info: var(--blue-700);
+  --info-foreground: var(--blue-700);
+  --warning: var(--rust-700);
+  --warning-foreground: var(--rust-700);
+  --sky: var(--green-900);
+  --sky-foreground: var(--white);
+  --sky-sun: var(--sunlight-200);
+  --sky-muted: var(--green-100);
+  --sky-night: var(--green-970);
+  --night-line: var(--moonlight-300);
+  --night-past: var(--moonlight-100);
+  --night-third: var(--violet-200);
+  --moon: var(--cream-100);
+  --dusk: var(--sunlight-400);
+  --brand: var(--green-900);
+  --brand-foreground: var(--stone-50);
+  --brand-action: var(--white);
+  --brand-action-foreground: var(--green-900);
+  --logo-tile: transparent;
+  /* Facebook's logo colours, the same in both themes. */
+  --facebook: #0866ff;
+  --facebook-foreground: var(--white);
+  --sun-core: var(--sunlight-100);
+  --sun-ring: var(--sunlight-300);
+  --sun-ray: var(--sunlight-500);
+
+  --elevation-lift: 0 1px 2px color-mix(in srgb, var(--black) 6%, transparent);
+  --elevation-button: 0 1px 2px
+    color-mix(in srgb, var(--black) 12%, transparent);
+  --elevation-outline: 0 1px 1px
+    color-mix(in srgb, var(--black) 6%, transparent);
+  --elevation-brand-action: var(--elevation-button);
+  --elevation-pressed: inset 0 1px 2px
+    color-mix(in srgb, var(--black) 12%, transparent);
+  --logo-brightness: 1;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* Dark theme. Sun, night and sky text tokens keep their light values. */
+:root {
+  @variant dark {
+    --background: var(--charcoal-900);
+    --foreground: var(--charcoal-50);
+    --card: var(--charcoal-850);
+    --card-foreground: var(--charcoal-50);
+    --popover: var(--charcoal-800);
+    --popover-foreground: var(--charcoal-50);
+    --primary: var(--green-400);
+    --primary-foreground: var(--green-990);
+    --secondary: var(--charcoal-750);
+    --secondary-foreground: var(--charcoal-50);
+    --muted: var(--charcoal-750);
+    --muted-foreground: var(--charcoal-200);
+    --accent: var(--green-920);
+    --accent-foreground: var(--charcoal-50);
+    --subtle-foreground: var(--charcoal-300);
+    --destructive: var(--coral-300);
+    --destructive-foreground: var(--coral-300);
+    --border: var(--charcoal-700);
+    --input: var(--charcoal-500);
+    --ring: var(--green-400);
+    --success: var(--green-300);
+    --success-foreground: var(--green-300);
+    --info: var(--blue-300);
+    --info-foreground: var(--blue-300);
+    --warning: var(--coral-400);
+    --warning-foreground: var(--coral-400);
+    --sky: var(--green-940);
+    --brand: var(--green-940);
+    --brand-foreground: var(--charcoal-50);
+    --brand-action: var(--green-400);
+    --brand-action-foreground: var(--green-990);
+    --logo-tile: var(--white);
+    --elevation-lift: 0 1px 2px
+      color-mix(in srgb, var(--black) 40%, transparent);
+    --elevation-button: 0 1px 2px
+      color-mix(in srgb, var(--black) 80%, transparent);
+    --elevation-outline: 0 1px 1px
+      color-mix(in srgb, var(--black) 40%, transparent);
+    --elevation-brand-action: var(--elevation-button);
+    --elevation-pressed: inset 0 1px 2px
+      color-mix(in srgb, var(--black) 80%, transparent);
+    --logo-brightness: 0.84;
+  }
+}
+
+.site-shell {
+  width: min(100% - clamp(1.5rem, 6vw, 4rem), 64rem);
+  margin-inline: auto;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+  }
+  body {
+    @apply bg-background text-sm text-foreground antialiased;
+    /* Source Sans and Source Serif run small: keep the x-height readable at 13px. */
+    font-size-adjust: 0.52;
+    caret-color: var(--primary);
+    scrollbar-color: var(--input) transparent;
+  }
+  :lang(ar) {
+    font-family: "Noto Naskh Arabic", serif;
+    font-size-adjust: none;
+    line-height: 1.6;
+  }
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+  a {
+    text-underline-offset: 0.2em;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+  .maplibregl-popup-content {
+    @apply bg-transparent! shadow-none! p-0! rounded-none!;
+  }
+  .maplibregl-popup-tip {
+    @apply hidden!;
+  }
+  .maplibregl-ctrl-attrib {
+    @apply bg-background! text-muted-foreground! border-border! rounded-md! border! shadow-sm!;
+  }
+  .maplibregl-ctrl-attrib a {
+    @apply text-muted-foreground!;
+  }
+  .maplibregl-ctrl-attrib a:hover {
+    @apply text-foreground!;
+  }
+  .maplibregl-ctrl-attrib-button {
+    @apply bg-transparent! dark:invert;
+  }
+}
+
+/* Unlayered, so it wins over the components' own outline utilities. */
+:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+  /* Drop the components' ring, which is a shadow, and keep a raised control's depth. */
+  --tw-ring-shadow: 0 0 transparent;
+}
+.on-brand :focus-visible {
+  outline-color: var(--brand-foreground);
+}
+
+.sky-panel {
+  background: var(--sky);
+  color: var(--sky-foreground);
+}
+
+.sky-panel :focus-visible {
+  outline-color: var(--sky-sun);
+}
+
+/* High contrast drops the night-blue fill but keeps SVG colours, so give the panel system colours. */
+@media (forced-colors: active) {
+  .sky-panel {
+    --sky: Canvas;
+    --sky-foreground: CanvasText;
+    --sky-sun: CanvasText;
+    --sky-muted: CanvasText;
+    --sun-core: Canvas;
+    --sun-ring: CanvasText;
+    --sun-ray: CanvasText;
+    --sky-night: Canvas;
+    --night-line: CanvasText;
+    --night-past: CanvasText;
+    --night-third: CanvasText;
+    --moon: CanvasText;
+    --dusk: transparent;
+  }
+}
+
+/* The sun chart. Day to night: one curve folds into the horizon, the other springs out of it,
+   the sun is carved into a crescent and the sky darkens. Removing data-night runs it back. */
+.sky-panel {
+  --sky-spring: cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+/* Set at the first day/night change, so a page that loads at night starts night blue. */
+.sky-panel[data-live] {
+  transition: background-color 1.4s ease;
+}
+.sky-panel[data-night] {
+  --sky: var(--sky-night);
+}
+.sky-dot {
+  fill: var(--sky);
+  transition: fill 1.4s;
+}
+.sky-line {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sky-day-line {
+  stroke: var(--sky-sun);
+}
+.sky-ahead {
+  stroke: var(--night-line);
+  opacity: 0.38;
+}
+.sky-third {
+  stroke: var(--night-third);
+  stroke-width: 7;
+  opacity: 0.35;
+}
+.sky-past {
+  stroke: var(--night-past);
+}
+.sky-curve {
+  transform: translate(0, 86px) scale(1, 1) translate(0, -86px);
+  transition:
+    transform 0.8s var(--sky-spring) 0.45s,
+    opacity 0.25s 0.45s;
+}
+.sky-curve.sky-night,
+.sky-panel[data-night] .sky-curve.sky-day {
+  transform: translate(0, 86px) scale(1, 0.001) translate(0, -86px);
+  opacity: 0;
+  transition:
+    transform 0.45s cubic-bezier(0.6, 0, 0.9, 0.4),
+    opacity 0.15s 0.35s;
+}
+.sky-panel[data-night] .sky-curve.sky-night {
+  transform: translate(0, 86px) scale(1, 1) translate(0, -86px);
+  opacity: 1;
+  transition:
+    transform 0.85s var(--sky-spring) 0.5s,
+    opacity 0.25s 0.5s;
+}
+.sky-labels {
+  transition:
+    opacity 0.5s 1s,
+    translate 0.6s 1s;
+}
+.sky-labels.sky-night,
+.sky-panel[data-night] .sky-labels.sky-day {
+  opacity: 0;
+  translate: 0 6px;
+  transition:
+    opacity 0.2s,
+    translate 0.2s;
+}
+.sky-panel[data-night] .sky-labels.sky-night {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.6s 1.2s,
+    translate 0.6s var(--sky-spring) 1.2s;
+}
+.sky-star {
+  fill: var(--sky-foreground);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.sky-panel[data-night] .sky-star {
+  opacity: var(--star-opacity);
+  transition: opacity 0.9s calc(0.7s + var(--star-delay));
+}
+.sky-ray {
+  fill: var(--sun-ray);
+  transition:
+    scale 0.6s var(--sky-spring) 0.7s,
+    rotate 0.8s 0.7s,
+    opacity 0.3s 0.7s;
+}
+.sky-panel[data-night] .sky-ray {
+  scale: 0.2;
+  rotate: 90deg;
+  opacity: 0;
+  transition:
+    scale 0.4s,
+    rotate 0.4s,
+    opacity 0.35s;
+}
+.sky-core {
+  fill: var(--sun-core);
+  transition: fill 0.8s 0.4s;
+}
+.sky-panel[data-night] .sky-core {
+  fill: var(--moon);
+}
+.sky-ring {
+  stroke: var(--sun-ring);
+  transition: opacity 0.3s;
+}
+.sky-panel[data-night] .sky-ring {
+  opacity: 0;
+}
+/* Mask luminance, not theme colours: white keeps the disc, black cuts the crescent. */
+.sky-mask-show {
+  fill: white;
+}
+.sky-bite {
+  fill: black;
+  transform: translate(34px, -26px);
+  transition: transform 0.5s;
+}
+.sky-panel[data-night] .sky-bite {
+  transform: translate(7px, -5px);
+  transition: transform 0.8s var(--sky-spring) 0.55s;
+}
+.sky-dusk-stop {
+  stop-color: var(--dusk);
+}
+.sky-glow {
+  opacity: 0;
+}
+.sky-panel[data-flipping] .sky-glow {
+  animation: sky-glow 1.6s ease-in-out;
+}
+@keyframes sky-glow {
+  40% {
+    opacity: 0.75;
+  }
+}
+/* Reduced motion: nothing moves, day and night only crossfade. */
+@media (prefers-reduced-motion: reduce) {
+  .sky-panel[data-live],
+  .sky-panel svg * {
+    transition-property: opacity, fill, background-color !important;
+    transition-duration: 0.4s !important;
+    transition-delay: 0s !important;
+  }
+  .sky-panel .sky-curve {
+    transform: none !important;
+  }
+  .sky-panel .sky-labels {
+    translate: none !important;
+  }
+}
+
+/* "hidden" still lets focus on an off-map marker scroll the map's contents out of place. */
+.maplibregl-map {
+  overflow: clip !important;
+}
+
+/* The map stays light in both themes, so marker focus uses the constant brand green. */
+.maplibregl-marker :focus-visible {
+  outline-color: var(--brand);
+}
+
+/* MapLibre swaps the outline for a faint ring. Outline the box, inside its own background:
+   dark mode inverts the button, and the dark ring colour is faint on the light map. */
+.maplibregl-ctrl-attrib:has(> .maplibregl-ctrl-attrib-button:focus-visible) {
+  outline: 3px solid var(--ring);
+  outline-offset: -3px;
+}
+.maplibregl-ctrl-attrib
+  > .maplibregl-ctrl-attrib-button:focus-visible:focus-visible {
+  box-shadow: none;
+  outline: none;
+}
