@@ -36,22 +36,22 @@ const ban = (files, ...regexes) => ({
 const topics = `^@/components/(?!layout/|(${UI})/)`;
 
 export default [
-  ban(["src/layouts/**"], to("pages|features|sections"), topics),
-  ban(["src/components/**"], to("pages|layouts|sections|layout|features")), // topic folders
-  ban(["src/components/layout/**"], to("pages|layouts|sections"), topics),
-  ban(["src/components/sections/**"], to("pages|layouts|layout")),
+  ban(["**/src/layouts/**"], to("pages|features|sections"), topics),
+  ban(["**/src/components/**"], to("pages|layouts|sections|layout|features")), // topic folders
+  ban(["**/src/components/layout/**"], to("pages|layouts|sections"), topics),
+  ban(["**/src/components/sections/**"], to("pages|layouts|layout")),
   ban(
-    UI.split("|").map((dir) => `src/components/${dir}/**`),
+    UI.split("|").map((dir) => `**/src/components/${dir}/**`),
     to("pages|layouts|sections|layout|features|data|content"),
     `^@/components/(?!(${UI})/)`,
   ),
   ban(
-    ["src/features/**"],
+    ["**/src/features/**"],
     to("pages|layouts|sections|layout|features"),
     String.raw`^\.\./`,
   ),
   ban(
-    ["src/lib/**", "src/data/**"],
+    ["**/src/lib/**", "**/src/data/**"],
     to("pages|layouts|components|features"),
     String.raw`\.astro$`,
   ),

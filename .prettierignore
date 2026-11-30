@@ -2,4 +2,4 @@ dist/
 .astro/
 .wrangler/
 pnpm-lock.yaml
-src/styles/tokens.css
+packages/ui/src/styles/tokens.css

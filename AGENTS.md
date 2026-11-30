@@ -1,7 +1,15 @@
 # ourjamaah.org
 
-The main website for Our Jamaah, a volunteer-run community project: "Bringing Muslims together, one
-jamaah at a time." Astro, deployed on Cloudflare Workers static assets.
+The Our Jamaah websites, a volunteer-run community project: "Bringing Muslims together, one
+jamaah at a time." A pnpm workspace: each site is an Astro app under `apps/` on its own subdomain and
+Cloudflare Worker (static assets), and all of them share the brand and UI in `packages/ui`.
+
+| Path          | Holds                                                                           |
+| ------------- | ------------------------------------------------------------------------------- |
+| `apps/main/`  | ourjamaah.org (Worker `ourjamaah-org`)                                          |
+| `packages/ui` | `@ourjamaah/ui`: BaseLayout, Header, Footer, site metadata, styles, brand files |
+
+To add a site, follow [adding a site](docs/adding-a-site.md).
 
 ## Read first
 
@@ -31,16 +39,18 @@ Node 22.23+ and pnpm 11 (`packageManager` pins it; run `corepack enable` if `pnp
 
 ```sh
 pnpm install
-pnpm dev               # http://localhost:4321, also on the network (--host)
-pnpm verify            # format check, astro check, lint, unused code (knip), build; CI runs this
+pnpm dev               # main app at http://localhost:4321, also on the network (--host)
+pnpm verify            # whole workspace: format check, astro check, lint, unused code (knip), build; CI runs this
 pnpm format            # fix formatting
 pnpm sync:brand        # refresh brand files from ../brand (docs/brand-files.md)
-pnpm deploy:dry-run    # build and check the Worker config without deploying
+pnpm deploy:dry-run    # build the main app and check its Worker config without deploying
+pnpm --filter @ourjamaah/<app> <script>   # run a script in one app
 ```
 
 Run `pnpm verify` before calling work done.
 
 - Before adding or moving components, read [the site structure](docs/site-structure.md).
 - For branches, worktrees, PRs or merging, read [the Git workflow](docs/branch-workflow.md).
-- `src/styles/tokens.css` and the brand images in `public/` are synced copies: never edit them.
-- Hosting: Cloudflare Workers static assets (`wrangler.jsonc`). No deploy or custom domain yet.
+- `packages/ui/src/styles/tokens.css`, the brand images in `packages/ui/public/` and
+  `packages/ui/brand.lock` are synced copies: never edit them.
+- Hosting: one Cloudflare Worker per app (`apps/<app>/wrangler.jsonc`). No deploy or custom domain yet.

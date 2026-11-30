@@ -1,0 +1,16 @@
+{
+  "name": "@ourjamaah/ui",
+  "type": "module",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "version": "0.1.0",
+  "exports": {
+    "./BaseLayout.astro": "./src/BaseLayout.astro",
+    "./Header.astro": "./src/Header.astro",
+    "./Footer.astro": "./src/Footer.astro",
+    "./site": "./src/site.ts"
+  },
+  "peerDependencies": {
+    "astro": "^7.4.13"
+  }
+}

@@ -1,19 +1,22 @@
 # Site structure
 
-A page picks a layout and lists sections; sections are built from components.
+Each app in `apps/` is one site. A page picks a layout and lists sections; sections are built from
+components. Shared pieces live in `packages/ui` and are imported as `@ourjamaah/ui/...`.
 
-| Folder                     | Holds                                                      |
-| -------------------------- | ---------------------------------------------------------- |
-| `src/pages/`               | Routes only: metadata plus a list of sections              |
-| `src/layouts/`             | Page shells (`BaseLayout.astro`: head, meta, favicons)     |
-| `src/components/sections/` | One file per page section                                  |
-| `src/components/`          | Shared components (header, footer, cards)                  |
-| `src/styles/`              | `tokens.css` (synced from brand, never edit) and globals   |
-| `src/site.ts`              | Site name, mission and description                         |
-| `public/`                  | Favicons and OG image (synced from brand) and static files |
+| Folder                                | Holds                                                         |
+| ------------------------------------- | ------------------------------------------------------------- |
+| `apps/<app>/src/pages/`               | Routes only: metadata plus a list of sections                 |
+| `apps/<app>/src/layouts/`             | App-specific page shells, if any                              |
+| `apps/<app>/src/components/sections/` | One file per page section                                     |
+| `apps/<app>/src/components/`          | App-only components (cards)                                   |
+| `packages/ui/src/`                    | `BaseLayout.astro` (head, meta, favicons), `Header`, `Footer` |
+| `packages/ui/src/site.ts`             | Brand name, mission and default description                   |
+| `packages/ui/src/styles/`             | `tokens.css` (synced from brand, never edit) and globals      |
+| `packages/ui/public/`                 | Favicons and OG image (synced from brand)                     |
 
-Imports point down only: pages → layouts and sections → components. `eslint.boundaries.mjs` fails
-the lint on an import against that direction. Use the `@/` alias for imports from `src/`.
+Imports point down only: pages → layouts and sections → components → `@ourjamaah/ui`.
+`eslint.boundaries.mjs` fails the lint on an import against that direction. Use the `@/` alias for
+imports from an app's `src/`.
 
-Extract a component when two sections need the same markup. Keep the header, footer and tokens
-reusable: later Our Jamaah sites will copy them.
+Extract a component when two sections need the same markup. Move it to `packages/ui` when a second
+app needs it.

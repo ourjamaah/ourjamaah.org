@@ -1,0 +1,23 @@
+---
+// Links come from the brand repo's ACCOUNTS.md (live and active accounts only).
+import { site } from "./site";
+
+const links = [
+  { label: "Masjids", href: "https://masjids.ourjamaah.org" },
+  { label: "YouTube", href: "https://www.youtube.com/@ourjamaah" },
+  { label: "GitHub", href: "https://github.com/ourjamaah" },
+];
+---
+
+<footer>
+  <p>{site.mission}</p>
+  <nav aria-label="Our Jamaah">
+    <ul>
+      {links.map(({ label, href }) => (
+        <li>
+          <a href={href}>{label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</footer>
