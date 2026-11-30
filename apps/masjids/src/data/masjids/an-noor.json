@@ -1,0 +1,33 @@
+{
+  "order": 8,
+  "name": "An-Noor",
+  "area": "Wesley Chapel",
+  "address": "2250 Ashley Oaks Circle, Wesley Chapel, FL 33544",
+  "location": {
+    "address": "2250 Ashley Oaks Circle, Wesley Chapel, FL 33544",
+    "lng": -82.361854,
+    "lat": 28.189128
+  },
+  "logo": "an-noor",
+  "website": "https://www.wesleychapelmasjid.org/",
+  "iqama": {
+    "fajr": "06:20",
+    "dhuhr": "13:05",
+    "asr": "16:00",
+    "maghrib": "17:44",
+    "isha": "20:00",
+    "source": {
+      "label": "Masjid An-Noor website prayer times",
+      "url": "https://www.wesleychapelmasjid.org/"
+    },
+    "checked": "2026-11-26"
+  },
+  "jumuah": {
+    "timeIs": "khutbah",
+    "times": ["13:00", "13:30", "14:00", "14:30"],
+    "source": {
+      "label": "Masjid An Noor WhatsApp group schedule (khutbah start)"
+    },
+    "checked": "2026-11-26"
+  }
+}

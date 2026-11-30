@@ -1,0 +1,108 @@
+---
+import { SITE } from "@/data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+
+const { title, description, noindex } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+// Link previews cache the image by URL: raise `v` when the PNG changes.
+const shareImage = new URL("/social-preview.png?v=3", canonical);
+const shareImageAlt =
+  "Iqama times for Tampa Bay masjids, with masjid logos, the five daily prayers, Jumu‘ah, and directions";
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="text-scale" content="scale" />
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex ? (
+  <meta name="robots" content="noindex" />
+) : (
+  <link rel="canonical" href={canonical} />
+)}
+<meta name="color-scheme" content="light dark" />
+<meta
+  name="theme-color"
+  media="(prefers-color-scheme: light)"
+  content="#176248"
+/>
+<meta
+  name="theme-color"
+  media="(prefers-color-scheme: dark)"
+  content="#111110"
+/>
+<script is:inline>
+  // Applies the footer's theme choice before first paint. "auto" follows the phone.
+  (() => {
+    const KEY = "theme";
+    const metas = [...document.querySelectorAll('meta[name="theme-color"]')];
+    const colors = metas.map((meta) => meta.content); // light, then dark
+    const read = () => {
+      try {
+        const saved = localStorage.getItem(KEY);
+        return saved === "light" || saved === "dark" ? saved : "auto";
+      } catch {
+        return "auto";
+      }
+    };
+    const apply = (choice) => {
+      const pinned = ["light", "dark"].indexOf(choice);
+      if (pinned < 0) delete document.documentElement.dataset.theme;
+      else document.documentElement.dataset.theme = choice;
+      metas.forEach((meta, own) => {
+        meta.content = colors[pinned < 0 ? own : pinned];
+      });
+    };
+    const sync = () => apply(read());
+    window.siteTheme = {
+      read,
+      set(choice) {
+        try {
+          if (choice === "auto") localStorage.removeItem(KEY);
+          else localStorage.setItem(KEY, choice);
+        } catch {
+          // Storage is blocked: the choice lasts until the page reloads.
+        }
+        apply(choice);
+      },
+    };
+    sync();
+    addEventListener("storage", sync); // changed in another tab
+    addEventListener("pageshow", sync); // restored by the back button
+  })();
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link
+  rel="alternate"
+  type="text/plain"
+  href="/llms.txt"
+  title="Prayer times as plain text"
+/>
+<link
+  rel="alternate"
+  type="application/json"
+  href="/masjids.json"
+  title="Prayer times as JSON"
+/>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={shareImage} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={shareImageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={shareImage} />
+<meta name="twitter:image:alt" content={shareImageAlt} />

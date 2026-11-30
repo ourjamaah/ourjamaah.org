@@ -1,0 +1,35 @@
+{
+  "name": "ourjamaah",
+  "type": "module",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "version": "0.1.0",
+  "packageManager": "pnpm@11.21.0",
+  "engines": {
+    "node": ">=22.23.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @ourjamaah/main dev",
+    "build": "pnpm --filter @ourjamaah/main build",
+    "deploy:dry-run": "pnpm -r deploy:dry-run",
+    "check": "pnpm -r check",
+    "lint": "eslint .",
+    "unused": "knip",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "sync:brand": "node scripts/sync-brand.mjs",
+    "verify": "pnpm format:check && pnpm test && pnpm check && pnpm lint && pnpm unused && pnpm -r build",
+    "dev:masjids": "pnpm --filter @ourjamaah/masjids dev",
+    "test": "pnpm -r test"
+  },
+  "devDependencies": {
+    "astro": "^7.4.13",
+    "eslint": "^10.16.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "knip": "^6.49.0",
+    "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

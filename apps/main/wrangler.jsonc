@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ourjamaah-org",
+  "account_id": "de011be818652cd288a0b1d934502de3",
+  "compatibility_date": "2026-11-01",
+  // Static assets only: no Worker script, bindings or database.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+  },
+  // The ourjamaah.org custom domain is attached only after the owner approves:
+  // "routes": [{ "pattern": "ourjamaah.org", "custom_domain": true }],
+  "workers_dev": false,
+  // Each PR branch gets a public workers.dev preview.
+  "preview_urls": true,
+  "previews": {},
+}
