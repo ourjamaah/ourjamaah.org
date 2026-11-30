@@ -24,3 +24,23 @@ later Our Jamaah sites can reuse its header, footer and tokens.
   personal emails on the site or in this public repo.
 - The name and logo are all rights reserved; they are not covered by the code licence.
 - Open pull requests only when the owner asks; never push to `main` or deploy without approval.
+
+## Setup and verification
+
+Node 22.23+ and pnpm 11 (`packageManager` pins it; run `corepack enable` if `pnpm` is missing).
+
+```sh
+pnpm install
+pnpm dev               # http://localhost:4321, also on the network (--host)
+pnpm verify            # format check, astro check, lint, unused code (knip), build; CI runs this
+pnpm format            # fix formatting
+pnpm sync:brand        # refresh brand files from ../brand (docs/brand-files.md)
+pnpm deploy:dry-run    # build and check the Worker config without deploying
+```
+
+Run `pnpm verify` before calling work done.
+
+- Before adding or moving components, read [the site structure](docs/site-structure.md).
+- For branches, worktrees, PRs or merging, read [the Git workflow](docs/branch-workflow.md).
+- `src/styles/tokens.css` and the brand images in `public/` are synced copies: never edit them.
+- Hosting: Cloudflare Workers static assets (`wrangler.jsonc`). No deploy or custom domain yet.
