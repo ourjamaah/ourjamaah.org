@@ -1,5 +1,5 @@
 {
-  "name": "ourjamaah.org",
+  "name": "ourjamaah",
   "type": "module",
   "private": true,
   "license": "AGPL-3.0-or-later",
@@ -9,31 +9,25 @@
     "node": ">=22.23.0"
   },
   "scripts": {
-    "dev": "astro dev --host",
-    "build": "astro build",
-    "preview": "astro preview --host",
-    "check": "astro check",
+    "dev": "pnpm --filter @ourjamaah/main dev",
+    "build": "pnpm --filter @ourjamaah/main build",
+    "deploy:dry-run": "pnpm --filter @ourjamaah/main deploy:dry-run",
+    "check": "pnpm -r check",
     "lint": "eslint .",
     "unused": "knip",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "sync:brand": "node scripts/sync-brand.mjs",
-    "deploy:dry-run": "pnpm build && wrangler deploy --dry-run",
-    "verify": "pnpm format:check && pnpm check && pnpm lint && pnpm unused && pnpm build",
-    "astro": "astro"
-  },
-  "dependencies": {
-    "astro": "^7.4.13"
+    "verify": "pnpm format:check && pnpm check && pnpm lint && pnpm unused && pnpm -r build"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
+    "astro": "^7.4.13",
     "eslint": "^10.16.0",
     "eslint-plugin-astro": "^3.2.3",
     "knip": "^6.49.0",
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.74.0",
-    "wrangler": "^4.169.1"
+    "typescript-eslint": "^8.74.0"
   }
 }

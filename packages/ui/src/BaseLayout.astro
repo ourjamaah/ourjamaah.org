@@ -1,7 +1,9 @@
 ---
-import "@/styles/tokens.css";
-import "@/styles/global.css";
-import { site } from "@/site";
+import "./styles/tokens.css";
+import "./styles/global.css";
+import { site } from "./site";
+import Header from "./Header.astro";
+import Footer from "./Footer.astro";
 
 interface Props {
   title?: string;
@@ -33,6 +35,8 @@ const ogImage = new URL("/og-image.png", Astro.site);
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
+    <Header />
     <slot />
+    <Footer />
   </body>
 </html>
