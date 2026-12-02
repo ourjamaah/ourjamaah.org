@@ -8,7 +8,7 @@ Cloudflare Worker (static assets), and all of them share the brand and UI in `pa
 | --------------- | ---------------------------------------------------------------------------------------- |
 | `apps/main/`    | ourjamaah.org (Worker `ourjamaah-org`)                                                   |
 | `apps/masjids/` | masjids.ourjamaah.org, the Tampa Bay masjid directory (Worker `tampa-bay-masjids`, live) |
-| `packages/ui`   | `@ourjamaah/ui`: BaseLayout, Header, Footer, site metadata, styles, brand files          |
+| `packages/ui`   | `@ourjamaah/ui`: BaseLayout, Header, Footer, Container, site data, theme, brand files    |
 
 To add a site, follow [adding a site](docs/adding-a-site.md).
 
@@ -53,9 +53,20 @@ pnpm --filter @ourjamaah/<app> <script>   # run a script in one app
 Run `pnpm verify` before calling work done.
 
 - Before adding or moving components, read [the site structure](docs/site-structure.md).
+- Before any colour, theme or token change, read [the design system](docs/design-system.md).
 - For branches, worktrees, PRs or merging, read [the Git workflow](docs/branch-workflow.md).
 - `packages/ui/src/styles/tokens.css`, the brand images in `packages/ui/public/` and
   `packages/ui/brand.lock` are synced copies: never edit them.
-- Hosting: one Cloudflare Worker per app (`apps/<app>/wrangler.jsonc`). `apps/main` has no deploy or
-  custom domain yet. `apps/masjids` is live but still deploys from the old repo until the owner
+- Hosting: one Cloudflare Worker per app (`apps/<app>/wrangler.jsonc`). `apps/main` is live at
+  https://ourjamaah.org, deployed by hand with `wrangler deploy` from `apps/main`. `apps/masjids` is live but still deploys from the old repo until the owner
   follows [the masjids cutover](docs/masjids-cutover.md); no workflow here deploys anything.
+
+## Agent skills
+
+### Issue tracker
+
+Local markdown under `.scratch/<feature>/`. See `docs/agents/issue-tracker.md`.
+
+### Domain docs
+
+Multi-context: `GLOSSARY-MAP.md` points at each app's `GLOSSARY.md`. See `docs/agents/domain.md`.
