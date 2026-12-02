@@ -1,7 +1,26 @@
 ---
 import { site } from "./site";
+import Container from "./Container.astro";
 ---
 
-<header>
-  <a href="/">{site.name}</a>
+<header class="border-b">
+  <Container class="flex h-16 items-center">
+    <a
+      href="/"
+      class="rounded-md focus-visible:outline-2 focus-visible:outline-offset-4"
+    >
+      <picture>
+        <source
+          srcset="/logo-horizontal-reverse.svg"
+          media="(prefers-color-scheme: dark)"
+        />
+        <img
+          src="/logo-horizontal-color.svg"
+          alt={site.name}
+          width="161"
+          height="32"
+        />
+      </picture>
+    </a>
+  </Container>
 </header>

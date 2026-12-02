@@ -13,6 +13,11 @@ const files = {
   "dist/icon-192.png": "packages/ui/public/icon-192.png",
   "dist/icon-512.png": "packages/ui/public/icon-512.png",
   "dist/og-image-1200.png": "packages/ui/public/og-image.png",
+  "dist/logo-horizontal-color.svg":
+    "packages/ui/public/logo-horizontal-color.svg",
+  "dist/logo-horizontal-reverse.svg":
+    "packages/ui/public/logo-horizontal-reverse.svg",
+  "dist/symbol-reverse.svg": "packages/ui/public/symbol-reverse.svg",
 };
 
 for (const [from, to] of Object.entries(files)) {

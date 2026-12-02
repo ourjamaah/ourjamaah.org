@@ -1,0 +1,140 @@
+/*
+ * The Tailwind v4 theme every Our Jamaah site uses. BaseLayout imports it after tokens.css.
+ * Tier 1 primitives are derived from the brand tokens (tokens.css, synced: never edit it).
+ * Tier 2 semantic tokens use shadcn names; components use only these.
+ * Dark mode follows the system setting. Contrast pairs are listed in docs/design-system.md.
+ */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Scan this package's components too: apps only scan their own folder. */
+@source "../";
+
+/* Tier 1: primitives. Token files only. */
+:root {
+  --navy: var(--oj-navy);
+  --cream: var(--oj-cream);
+  --gold: var(--oj-gold);
+  --white: #fff;
+  --navy-950: color-mix(in srgb, var(--oj-navy) 55%, #000);
+  --navy-900: color-mix(in srgb, var(--oj-navy) 75%, #000);
+  --navy-muted: color-mix(in srgb, var(--oj-navy) 80%, var(--oj-cream));
+  --navy-line: color-mix(in srgb, var(--oj-navy) 80%, var(--oj-cream));
+  --navy-300: color-mix(in srgb, var(--oj-navy) 35%, var(--oj-cream));
+  --cream-200: color-mix(in srgb, var(--oj-cream) 92%, var(--oj-navy));
+  --cream-300: color-mix(in srgb, var(--oj-cream) 80%, var(--oj-navy));
+  --cream-muted: color-mix(in srgb, var(--oj-cream) 75%, var(--oj-navy));
+  --red-700: #b42318;
+  --red-300: #fda29b;
+}
+
+/* Tier 2: semantic, light. */
+:root {
+  color-scheme: light;
+  --radius: 0.75rem;
+  --background: var(--cream);
+  --foreground: var(--navy);
+  --card: var(--white);
+  --card-foreground: var(--navy);
+  --popover: var(--white);
+  --popover-foreground: var(--navy);
+  --primary: var(--navy);
+  --primary-foreground: var(--cream);
+  --secondary: var(--cream-200);
+  --secondary-foreground: var(--navy);
+  --muted: var(--cream-200);
+  --muted-foreground: var(--navy-muted);
+  --accent: var(--gold);
+  --accent-foreground: var(--navy);
+  --destructive: var(--red-700);
+  --destructive-foreground: var(--white);
+  --border: var(--cream-300);
+  --input: var(--navy-muted);
+  --ring: var(--navy);
+  /* Tier 3: the navy brand band (hero). Same in both themes. */
+  --band: var(--navy);
+  --band-foreground: var(--cream);
+  --band-muted: var(--cream-muted);
+  --band-accent: var(--gold);
+}
+
+/* Tier 2: semantic, dark. Same names, new values. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: var(--navy-950);
+    --foreground: var(--cream);
+    --card: var(--navy-900);
+    --card-foreground: var(--cream);
+    --popover: var(--navy-900);
+    --popover-foreground: var(--cream);
+    --primary: var(--gold);
+    --primary-foreground: var(--navy-950);
+    --secondary: var(--navy);
+    --secondary-foreground: var(--cream);
+    --muted: var(--navy-900);
+    --muted-foreground: var(--cream-muted);
+    --accent: var(--gold);
+    --accent-foreground: var(--navy-950);
+    --destructive: var(--red-300);
+    --destructive-foreground: var(--navy-950);
+    --border: var(--navy-line);
+    --input: var(--navy-300);
+    --ring: var(--gold);
+  }
+}
+
+@theme inline {
+  --font-sans: var(--oj-font-body);
+  --font-display: var(--oj-font-display);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* The navy brand band: re-points the semantic tokens so components inside need no overrides. */
+@utility band {
+  --primary: var(--band-accent);
+  --primary-foreground: var(--band);
+  --ring: var(--band-foreground);
+  --muted-foreground: var(--band-muted);
+  background-color: var(--band);
+  color: var(--band-foreground);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  ::selection {
+    @apply bg-accent text-accent-foreground;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-extrabold text-balance;
+  }
+}
