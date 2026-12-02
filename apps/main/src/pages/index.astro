@@ -1,11 +1,17 @@
 ---
 import BaseLayout from "@ourjamaah/ui/BaseLayout.astro";
-import { site } from "@ourjamaah/ui/site";
+import { beaconToken } from "@/data/analytics";
+import Hero from "@/components/sections/Hero.astro";
+import LiveProject from "@/components/sections/LiveProject.astro";
+import NextUp from "@/components/sections/NextUp.astro";
+import GetInvolved from "@/components/sections/GetInvolved.astro";
+import Follow from "@/components/sections/Follow.astro";
 ---
 
-<BaseLayout>
-  <main>
-    <h1>{site.name}</h1>
-    <p>{site.mission}</p>
-  </main>
+<BaseLayout beaconToken={beaconToken}>
+  <Hero />
+  <LiveProject />
+  <NextUp />
+  <GetInvolved />
+  <Follow />
 </BaseLayout>

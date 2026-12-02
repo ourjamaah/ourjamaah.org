@@ -1,4 +1,7 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "ignoreIssues": { "apps/masjids/src/components/ui/**": ["exports", "types"] }
+  "ignoreIssues": {
+    "apps/masjids/src/components/ui/**": ["exports", "types"],
+    "apps/main/src/components/ui/**": ["exports", "types"]
+  }
 }
