@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://masjids.ayoubabed.xyz/sitemap.xml
+Sitemap: https://masjids.ourjamaah.org/sitemap.xml

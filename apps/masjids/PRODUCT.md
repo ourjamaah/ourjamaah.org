@@ -30,7 +30,7 @@ It shows only confirmed times, each with its source and checked date. Anything e
 
 ## Operating Context
 
-- Live address: `masjids.ayoubabed.xyz`.
+- Live address: `masjids.ourjamaah.org` (`masjids.ayoubabed.xyz` redirects here).
 - Grok Bot rechecks times weekly and opens GitHub pull requests; a person approves them.
 - Wrong-time reports arrive by email at `clean.barn3748@fastmail.com`. Nothing is published
   because an email says to.

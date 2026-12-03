@@ -8,6 +8,8 @@
     "directory": "./dist",
     "not_found_handling": "404-page",
   },
+  // masjids.ourjamaah.org is the address. The old one stays attached only so its DNS record and
+  // certificate exist; a Redirect Rule in the ayoubabed.xyz zone 301s it before the Worker runs.
   "routes": [
     { "pattern": "masjids.ayoubabed.xyz", "custom_domain": true },
     { "pattern": "masjids.ourjamaah.org", "custom_domain": true },

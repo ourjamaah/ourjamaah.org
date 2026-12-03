@@ -10,7 +10,7 @@ const tampaToday = new Intl.DateTimeFormat("en-CA", {
   timeZone: "America/New_York",
 }).format(new Date());
 const [
-  source = "https://masjids.ayoubabed.xyz/masjids.json",
+  source = "https://masjids.ourjamaah.org/masjids.json",
   today = tampaToday,
 ] = process.argv.slice(2);
 
