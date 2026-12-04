@@ -8,6 +8,7 @@ export const site = {
   email: "salam@ourjamaah.org",
   links: {
     masjids: "https://masjids.ourjamaah.org",
+    studio: "https://studio.ourjamaah.org",
     youtube: "https://www.youtube.com/@ourjamaah",
     github: "https://github.com/ourjamaah",
   },

@@ -15,6 +15,12 @@ export const projects: Project[] = [
     href: site.links.masjids,
   },
   {
+    name: "Masjid Profile Studio",
+    summary:
+      "Make a circle-safe prayer timetable for your masjid's WhatsApp profile photo.",
+    href: site.links.studio,
+  },
+  {
     name: "Dawah tabling",
     summary:
       "We want to run tables where anyone can ask about Islam and meet Muslims.",
