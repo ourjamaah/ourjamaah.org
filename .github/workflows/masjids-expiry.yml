@@ -1,11 +1,9 @@
 name: Masjids time expiry
 
 # A failure here means: recheck the named masjid's times. GitHub emails the failure.
-# Disabled until cutover: the old tampa-bay-masjids repo still runs this check daily. At cutover,
-# restore the schedule below and delete the `if: false` (docs/masjids-cutover.md).
 on:
-  # schedule:
-  #   - cron: "17 13 * * *" # 8:17 AM in Tampa during winter
+  schedule:
+    - cron: "17 13 * * *" # 8:17 AM in Tampa during winter
   workflow_dispatch:
 
 permissions:
@@ -13,7 +11,6 @@ permissions:
 
 jobs:
   expiry:
-    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 5
     defaults:

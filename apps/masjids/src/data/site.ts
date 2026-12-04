@@ -1,6 +1,6 @@
 export const SITE = {
   name: "Tampa Bay Masjids",
-  url: "https://masjids.ayoubabed.xyz",
+  url: "https://masjids.ourjamaah.org",
   description:
     "Confirmed prayer times (iqama and Jumu‘ah) and directions for Tampa Bay masjids.",
   facebookGroup: "https://www.facebook.com/groups/tampabaymuslims",

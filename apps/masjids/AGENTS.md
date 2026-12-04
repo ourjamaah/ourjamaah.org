@@ -2,9 +2,9 @@
 
 > This app now lives in the Our Jamaah monorepo as `apps/masjids`. Run commands from the repo root
 > (`pnpm verify`, `pnpm --filter @ourjamaah/masjids <script>`); root `AGENTS.md` rules come first.
-> Until [the cutover](../../docs/masjids-cutover.md), production still deploys from the old
-> tampa-bay-masjids repo, so nothing merged here reaches the live site. Statements below about
-> merges deploying describe the old repo.
+> Production deploys from this repo's `main` ([the cutover](../../docs/masjids-cutover.md)); the
+> old tampa-bay-masjids repo is archived. The live address is `masjids.ourjamaah.org`;
+> `masjids.ayoubabed.xyz` redirects to it.
 
 Static Astro directory deployed as Cloudflare Workers static assets. It lists masjid links,
 pins, and confirmed prayer times. See [GLOSSARY.md](GLOSSARY.md) for terms and

@@ -4,6 +4,18 @@ How the owner moves production for masjids.ourjamaah.org from the old repo
 (github.com/Today20092/tampa-bay-masjids) to this monorepo (`apps/masjids`), and how to roll back.
 Only the owner does these steps; agents never deploy or change Cloudflare.
 
+## Status: done 2026-12-02
+
+- Workers Builds is connected to `ourjamaah/ourjamaah.org` with the settings below; the first
+  production build from `main` succeeded on 2026-12-02. The old repo is disconnected.
+- `masjids.ourjamaah.org` is the address. `masjids.ayoubabed.xyz` 301-redirects to it through a
+  Single Redirect in the `ayoubabed.xyz` zone ([analytics.md](../apps/masjids/docs/analytics.md)).
+- The expiry check runs here; the old repo's `Time expiry` workflow is disabled.
+- The old repo is archived. Its unmerged branches are kept there for reference; see
+  `.scratch/masjids-leftover-branches/`.
+
+The rest of this page records how the move was done and how to roll it back.
+
 ## How it deploys today
 
 Cloudflare Workers Builds, connected to the old repo. There is no deploy step in GitHub Actions.

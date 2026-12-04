@@ -18,7 +18,7 @@ To add a site, follow [adding a site](docs/adding-a-site.md).
   rules), `COPY.md` (approved wording), `ACCOUNTS.md` (every official link), `tokens.css` (colours
   and fonts), `dist/` (logos, favicons, social image). Use these; don't invent colours, copy or links.
 - Masjid directory: https://masjids.ourjamaah.org, now `apps/masjids` (imported with its history
-  from github.com/Today20092/tampa-bay-masjids). It keeps its own design (`apps/masjids/DESIGN.md`)
+  from github.com/Today20092/tampa-bay-masjids, now archived). It keeps its own design (`apps/masjids/DESIGN.md`)
   and agent guide (`apps/masjids/AGENTS.md`); read that guide before changing the app.
 
 ## Scope of version 1
@@ -58,8 +58,9 @@ Run `pnpm verify` before calling work done.
 - `packages/ui/src/styles/tokens.css`, the brand images in `packages/ui/public/` and
   `packages/ui/brand.lock` are synced copies: never edit them.
 - Hosting: one Cloudflare Worker per app (`apps/<app>/wrangler.jsonc`). `apps/main` is live at
-  https://ourjamaah.org, deployed by hand with `wrangler deploy` from `apps/main`. `apps/masjids` is live but still deploys from the old repo until the owner
-  follows [the masjids cutover](docs/masjids-cutover.md); no workflow here deploys anything.
+  https://ourjamaah.org, deployed by hand with `wrangler deploy` from `apps/main`. `apps/masjids`
+  deploys through Cloudflare Workers Builds: a merge to `main` that touches it goes live, and each PR
+  gets a preview ([the masjids cutover](docs/masjids-cutover.md)).
 
 ## Agent skills
 

@@ -6,15 +6,15 @@ times. It is made for the Facebook group
 to it.
 
 <p align="center">
-  <a href="https://masjids.ayoubabed.xyz"><img alt="Site: live" src="https://img.shields.io/badge/Site-Live-C4A7E7?style=for-the-badge&amp;labelColor=493267"></a>
-  <a href="https://github.com/Today20092/tampa-bay-masjids/actions/workflows/ci.yml"><img alt="Checks: GitHub Actions status" src="https://img.shields.io/github/actions/workflow/status/Today20092/tampa-bay-masjids/ci.yml?branch=main&amp;style=for-the-badge&amp;label=Checks&amp;logo=githubactions&amp;labelColor=246732"></a>
+  <a href="https://masjids.ourjamaah.org"><img alt="Site: live" src="https://img.shields.io/badge/Site-Live-C4A7E7?style=for-the-badge&amp;labelColor=493267"></a>
+  <a href="https://github.com/ourjamaah/ourjamaah.org/actions/workflows/ci.yml"><img alt="Checks: GitHub Actions status" src="https://img.shields.io/github/actions/workflow/status/ourjamaah/ourjamaah.org/ci.yml?branch=main&amp;style=for-the-badge&amp;label=Checks&amp;logo=githubactions&amp;labelColor=246732"></a>
   <br>
   <a href="https://astro.build"><img alt="Built with Astro 7" src="https://img.shields.io/badge/Astro-7-B5DFE8?style=for-the-badge&amp;logo=astro&amp;labelColor=29626B"></a>
   <a href="https://developers.cloudflare.com/workers/static-assets/"><img alt="Deployed as Cloudflare Workers static assets" src="https://img.shields.io/badge/Cloudflare-Workers-B5DFE8?style=for-the-badge&amp;logo=cloudflare&amp;labelColor=29626B"></a>
 </p>
 
 <p align="center">
-  <a href="https://masjids.ayoubabed.xyz">Open the site</a> ·
+  <a href="https://masjids.ourjamaah.org">Open the site</a> ·
   <a href="docs/official-schedule-sources.md">Find a masjid's source</a> ·
   <a href="docs/decisions.md">Product decisions</a> ·
   <a href="docs/site-structure.md">Code layout</a>
@@ -51,8 +51,8 @@ the build, so a malformed file fails `pnpm verify` instead of reaching the site.
 
 The build generates two public files from those records. Do not edit them by hand.
 
-- [`/masjids.json`](https://masjids.ayoubabed.xyz/masjids.json) holds the directory data.
-- [`/llms.txt`](https://masjids.ayoubabed.xyz/llms.txt) is a short plain-text summary for agents.
+- [`/masjids.json`](https://masjids.ourjamaah.org/masjids.json) holds the directory data.
+- [`/llms.txt`](https://masjids.ourjamaah.org/llms.txt) is a short plain-text summary for agents.
 
 ## Local development
 
