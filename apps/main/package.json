@@ -13,11 +13,21 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/react": "^7.1.9",
+    "@base-ui/react": "^1.9.0",
     "@ourjamaah/ui": "workspace:*",
-    "astro": "^7.4.13"
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.13",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "lucide-react": "^1.84.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "wrangler": "^4.169.1"
   }
 }

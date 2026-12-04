@@ -1,6 +1,6 @@
 ---
 import "./styles/tokens.css";
-import "./styles/global.css";
+import "./styles/theme.css";
 import { site } from "./site";
 import Header from "./Header.astro";
 import Footer from "./Footer.astro";
@@ -8,9 +8,11 @@ import Footer from "./Footer.astro";
 interface Props {
   title?: string;
   description?: string;
+  /** Cloudflare Web Analytics beacon token; omit to render no beacon. */
+  beaconToken?: string;
 }
 
-const { title, description = site.description } = Astro.props;
+const { title, description = site.description, beaconToken } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : site.name;
 const ogImage = new URL("/og-image.png", Astro.site);
 ---
@@ -20,23 +22,50 @@ const ogImage = new URL("/og-image.png", Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#1f3461" />
+    <!-- Meta tags can't read CSS variables: cream and the dark navy background. -->
+    <meta
+      name="theme-color"
+      content="#fdf9ef"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#111d35"
+      media="(prefers-color-scheme: dark)"
+    />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
+    {beaconToken && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: beaconToken })}
+      />
+    )}
   </head>
-  <body>
+  <body class="flex min-h-dvh flex-col">
+    <a
+      href="#main"
+      class="sr-only rounded-md bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50"
+    >
+      Skip to content
+    </a>
     <Header />
-    <slot />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
     <Footer />
   </body>
 </html>

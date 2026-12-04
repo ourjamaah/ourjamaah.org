@@ -1,0 +1,35 @@
+---
+import Container from "@ourjamaah/ui/Container.astro";
+import { site } from "@ourjamaah/ui/site";
+import { buttonVariants } from "@/components/ui/button";
+---
+
+<section
+  id="get-involved"
+  aria-labelledby="involved-heading"
+  class="scroll-mt-4 py-12"
+>
+  <Container>
+    <div class="rounded-2xl bg-secondary p-6 text-secondary-foreground sm:p-10">
+      <h2 id="involved-heading" class="text-3xl">
+        Get involved
+      </h2>
+      <p class="mt-4 max-w-[65ch] text-lg">
+        Our Jamaah is a volunteer-run project that brings Muslims together. We
+        build community tools, run dawah tables, make printables and resources,
+        and share what's happening at local masjids. We started in Tampa Bay
+        with a directory of masjids and prayer times, and we're growing with the
+        people who join us.
+      </p>
+      <p class="mt-4 text-lg">
+        Want to help or get involved? We'd love to hear from you.
+      </p>
+      <a
+        href={`mailto:${site.email}`}
+        class={buttonVariants({ size: "xl", className: "mt-6" })}
+      >
+        Email {site.email}
+      </a>
+    </div>
+  </Container>
+</section>

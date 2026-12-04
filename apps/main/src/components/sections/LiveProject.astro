@@ -1,0 +1,31 @@
+---
+import Container from "@ourjamaah/ui/Container.astro";
+import { buttonVariants } from "@/components/ui/button";
+import { projects } from "@/data/projects";
+
+const live = projects.filter((p) => p.href);
+---
+
+<section aria-labelledby="live-heading" class="py-12">
+  <Container>
+    <h2 id="live-heading" class="text-3xl">
+      Use it today
+    </h2>
+    <ul class="mt-8 grid gap-6">
+      {live.map(({ name, summary, href }) => (
+        <li class="flex flex-col gap-6 rounded-2xl border bg-card p-6 text-card-foreground sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div>
+            <h3 class="text-2xl">Our Jamaah {name}</h3>
+            <p class="mt-2 max-w-[55ch] text-muted-foreground">{summary}</p>
+          </div>
+          <a
+            href={href}
+            class={buttonVariants({ size: "xl", className: "shrink-0" })}
+          >
+            Open {name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</section>
