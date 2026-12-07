@@ -28,7 +28,8 @@ export const projects: Project[] = [
   {
     name: "Printables",
     summary:
-      "We want to make flyers, posters and handouts that masjids can print.",
+      "Free flyers to print for your masjid, starting with an invite to the Tampa Bay Facebook group.",
+    href: "/printables",
   },
   {
     name: "Resources",

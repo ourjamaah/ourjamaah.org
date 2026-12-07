@@ -19,6 +19,13 @@ page is cream (or deep navy in dark mode) with plain sections; colour does work,
 4. **Get involved:** the `COPY.md` about paragraph on a `secondary` panel, with the email button.
 5. **Follow along:** outline buttons for live accounts only.
 
+## Printables page
+
+`/printables` lists flyers from `src/data/printables.ts`. Each print is a card with its preview and
+one download button: the first print (colour) is the primary button, the rest are outline. PDFs
+and previews live in `src/assets/printables/` and get hashed URLs at build, so share the page (or
+`go.ourjamaah.org/flyer`), never a PDF link.
+
 ## Rules
 
 - One primary (filled) button per section; everything else is a text link or outline button.
