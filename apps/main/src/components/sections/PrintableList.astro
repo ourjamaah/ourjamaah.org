@@ -1,0 +1,55 @@
+---
+import { Image } from "astro:assets";
+import Container from "@ourjamaah/ui/Container.astro";
+import { buttonVariants } from "@/components/ui/button";
+import { printables } from "@/data/printables";
+---
+
+<section aria-labelledby="printables-heading" class="py-12">
+  <Container>
+    <h1 id="printables-heading" class="text-4xl text-balance">
+      Printables
+    </h1>
+    <p class="mt-4 max-w-[60ch] text-lg text-muted-foreground">
+      Free flyers to print and put up at your masjid, Islamic centre or Sunday
+      school. Please ask the masjid before you put one up.
+    </p>
+
+    {printables.map(({ name, summary, prints }) => (
+      <article class="mt-10">
+        <h2 class="text-3xl text-balance">{name}</h2>
+        <p class="mt-2 max-w-[60ch] text-muted-foreground">{summary}</p>
+        <ul class="mt-6 grid gap-6 sm:grid-cols-2">
+          {prints.map((p, i) => (
+            <li class="flex flex-col gap-4 rounded-2xl border bg-card p-6 text-card-foreground">
+              <Image
+                src={p.preview}
+                alt={`Preview of the ${p.label.toLowerCase()} ${name.toLowerCase()}`}
+                widths={[320, 480, 640]}
+                sizes="(min-width: 640px) 40vw, 90vw"
+                class="h-auto w-full rounded-lg border"
+              />
+              <div>
+                <h3 class="text-xl">{p.label}</h3>
+                <p class="mt-1 text-muted-foreground">{p.note}</p>
+              </div>
+              <a
+                href={p.pdf}
+                download={p.fileName}
+                class={buttonVariants({
+                  size: "xl",
+                  variant: i === 0 ? "default" : "outline",
+                  className: "mt-auto",
+                })}
+              >
+                Download {p.label.toLowerCase()} PDF
+                <span class="sr-only"> of the {name.toLowerCase()}</span>{" "}
+                <span class="font-normal">({p.sizeMb.toFixed(1)} MB)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </article>
+    ))}
+  </Container>
+</section>

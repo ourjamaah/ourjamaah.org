@@ -1,0 +1,13 @@
+---
+import BaseLayout from "@ourjamaah/ui/BaseLayout.astro";
+import { beaconToken } from "@/data/analytics";
+import PrintableList from "@/components/sections/PrintableList.astro";
+---
+
+<BaseLayout
+  title="Printables"
+  description="Free Our Jamaah flyers to print for your masjid, including an invite to the Tampa Bay Muslims Facebook group."
+  beaconToken={beaconToken}
+>
+  <PrintableList />
+</BaseLayout>
