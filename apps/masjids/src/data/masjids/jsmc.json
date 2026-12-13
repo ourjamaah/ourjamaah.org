@@ -6,28 +6,42 @@
   "website": "https://www.jsmctampa.org/",
   "iqamaPeriods": [
     {
-      "from": "2026-11-29",
-      "to": "2026-11-30",
-      "fajr": "06:00",
+      "from": "2026-12-01",
+      "to": "2026-12-15",
+      "fajr": "06:15",
       "dhuhr": "13:00",
       "asr": "16:00",
       "maghrib": "sunset+5",
       "isha": "19:00",
       "source": {
-        "label": "JSMC November 2026 prayer schedule",
+        "label": "JSMC December 2026 prayer schedule",
         "url": "https://www.jsmctampa.org/prayer-schedule"
       },
-      "checked": "2026-11-29"
+      "checked": "2026-12-13"
+    },
+    {
+      "from": "2026-12-16",
+      "to": "2026-12-31",
+      "fajr": "06:30",
+      "dhuhr": "13:00",
+      "asr": "16:00",
+      "maghrib": "sunset+5",
+      "isha": "19:10",
+      "source": {
+        "label": "JSMC December 2026 prayer schedule",
+        "url": "https://www.jsmctampa.org/prayer-schedule"
+      },
+      "checked": "2026-12-13"
     }
   ],
   "jumuah": {
     "timeIs": "khutbah",
     "times": ["13:30"],
     "source": {
-      "label": "JSMC November 2026 prayer schedule",
+      "label": "JSMC December 2026 prayer schedule",
       "url": "https://www.jsmctampa.org/prayer-schedule"
     },
-    "checked": "2026-11-29"
+    "checked": "2026-12-13"
   },
   "address": "3457 W Kenyon Ave, Tampa, FL 33614",
   "location": {

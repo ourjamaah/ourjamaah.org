@@ -5,17 +5,47 @@
   "area": "Largo",
   "website": "https://www.ispcfl.org/",
   "iqama": {
-    "fajr": "06:05",
-    "dhuhr": "12:35",
-    "asr": "15:30",
-    "maghrib": "17:42",
+    "fajr": "06:15",
+    "dhuhr": "12:45",
+    "asr": "15:35",
+    "maghrib": "sunset+7",
     "isha": "19:30",
     "source": {
       "label": "ISPC website prayer times",
       "url": "https://www.ispcfl.org/"
     },
-    "checked": "2026-11-29"
+    "checked": "2026-12-13"
   },
+  "iqamaPeriods": [
+    {
+      "from": "2026-12-19",
+      "to": "2026-12-25",
+      "fajr": "06:20",
+      "dhuhr": "12:45",
+      "asr": "15:40",
+      "maghrib": "sunset+7",
+      "isha": "19:30",
+      "source": {
+        "label": "ISPC website prayer times",
+        "url": "https://www.ispcfl.org/"
+      },
+      "checked": "2026-12-13"
+    },
+    {
+      "from": "2026-12-26",
+      "to": "2026-12-31",
+      "fajr": "06:20",
+      "dhuhr": "12:50",
+      "asr": "15:40",
+      "maghrib": "sunset+7",
+      "isha": "19:30",
+      "source": {
+        "label": "ISPC website prayer times",
+        "url": "https://www.ispcfl.org/"
+      },
+      "checked": "2026-12-13"
+    }
+  ],
   "jumuah": {
     "timeIs": "start",
     "times": ["13:00"],
@@ -23,7 +53,7 @@
       "label": "ISPC website",
       "url": "https://www.ispcfl.org/"
     },
-    "checked": "2026-11-29"
+    "checked": "2026-12-13"
   },
   "address": "7100 142nd Ave N, Largo, FL 33771",
   "location": {
