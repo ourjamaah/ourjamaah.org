@@ -8,7 +8,7 @@ Agreed on 2026-11-26.
 - **Address:** `masjids.ourjamaah.org`. The first address, `masjids.ayoubabed.xyz`, 301-redirects to it (a Redirect Rule in the `ayoubabed.xyz` zone).
 - **Foundation:** static Astro site on Cloudflare. No database or accounts. [ADR 3](adr/0003-shared-website.md) plans to change this.
 - **Components:** Tailwind 4 and shadcn on Base UI. React only where a component needs it. Registry libraries such as Cnippet are welcome (see [ui-redesign.md](ui-redesign.md)).
-- **Agent edits:** Grok Bot opens GitHub pull requests; a person approves them.
+- **Agent edits:** Grok Bot opens GitHub pull requests; a person approves them. Since 2026-12-13 the scheduled `masjid-times` runs merge their own data PRs after a second agent checks each value ([rules](../AGENTS.md#scheduled-runs)).
 - **Mobile layout:** searchable, pinned masjid first, directions open the phone's maps app. No built-in map yet.
 - **Name and language:** "Tampa Bay Masjids", English with Arabic masjid names where available.
 - **WhatsApp number:** a separate $3/month Ultra Mobile PayGo number, used in the official WhatsApp app. Announcements are shared to Grok Bot by hand. Agents may also read masjid groups through the local OpenWA API, read-only (see AGENTS.md; this replaces "No OpenWA for now").

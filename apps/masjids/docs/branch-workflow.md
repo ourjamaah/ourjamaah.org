@@ -12,10 +12,10 @@ Main-only: one task, one branch, one pull request into `main`. There is no devel
 3. **Verify locally.** Run `pnpm verify`, then let the owner try the change.
 4. **Open a PR only when the owner asks** ("make a PR" or "ship it"), once they consider the work
    ready. Until then, keep commits local: do not push the branch. A PR does not change the live
-   site, but it creates a public preview. Grok Bot is the exception: it delivers its data changes
-   as PRs.
+   site, but it creates a public preview. Grok Bot and the scheduled `masjid-times` runs are the
+   exceptions: they deliver data changes as PRs.
 5. **Get it green.** Watch the PR's checks and fix failures.
-6. **Merge only when the owner asks**: `gh pr merge <number> --auto --merge`. GitHub merges once
+6. **Merge only when the owner asks** (the `masjid-times` runs merge their own checked data PRs): `gh pr merge <number> --auto --merge`. GitHub merges once
    `verify` passes. Data PRs also follow the rules in `AGENTS.md`. To update a local `main`, use
    `git pull --ff-only`. Never force-push it.
 7. **Clean up.** After the merge, remove the worktree through T3 (or `git worktree remove`) when it
