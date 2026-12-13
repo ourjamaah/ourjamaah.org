@@ -31,7 +31,8 @@ It shows only confirmed times, each with its source and checked date. Anything e
 ## Operating Context
 
 - Live address: `masjids.ourjamaah.org` (`masjids.ayoubabed.xyz` redirects here).
-- Grok Bot rechecks times weekly and opens GitHub pull requests; a person approves them.
+- Scheduled runs recheck times four mornings a week and publish checked changes themselves;
+  anything doubtful waits for a person.
 - Wrong-time reports arrive by email at `clean.barn3748@fastmail.com`. Nothing is published
   because an email says to.
 - A time not checked in 14 days, or since the clocks changed, is no longer shown.

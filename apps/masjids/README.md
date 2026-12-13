@@ -71,8 +71,9 @@ Run `pnpm verify` before opening a pull request.
 ## Contributing
 
 Data changes and code changes both go through a pull request to `main`. A merge to `main`
-publishes the site, so a person reviews and merges every PR. Agents, including Grok Bot, prepare
-pull requests but never merge or deploy them.
+publishes the site, so a person reviews and merges every PR, except the
+[scheduled time updates](AGENTS.md#scheduled-runs), which a second agent checks. Other agents,
+including Grok Bot, prepare pull requests but never merge or deploy them.
 
 1. Read the masjid's own public source again on the day you record in `checked`.
 2. Edit only that masjid's file in `src/data/masjids/`.

@@ -60,5 +60,6 @@ be verified and reused on later runs.
    a reviewer still needs to confirm the source and effective schedule.
 4. Return the diff, evidence and check results for human review. If there is no diff, return the
    per-masjid results alone. Data changes go through a pull request with the source and read date
-   for each change. A person reviews and merges it. For a local proposal-only run, stop after
+   for each change. A person reviews and merges it, except for
+   [scheduled runs](../AGENTS.md#scheduled-runs). For a local proposal-only run, stop after
    delivering the diff and check results.

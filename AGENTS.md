@@ -32,7 +32,8 @@ later Our Jamaah sites can reuse its header, footer and tokens.
 - Our Jamaah is community-run and not tied to one person: no personal names, phone numbers or
   personal emails on the site or in this public repo.
 - The name and logo are all rights reserved; they are not covered by the code licence.
-- Open pull requests only when the owner asks; never push to `main` or deploy without approval.
+- Open pull requests only when the owner asks; never push to `main` or deploy without approval. The
+  scheduled `masjid-times` runs are pre-approved ([how they work](apps/masjids/AGENTS.md#scheduled-runs)).
 
 ## Setup and verification
 
