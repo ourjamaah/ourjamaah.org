@@ -12,6 +12,31 @@ export interface Change {
 
 export const CHANGES: Change[] = [
   {
+    date: "2026-12-13",
+    kind: "masjid",
+    text: "ISTABA: Asr iqama time updated, and the changes for the rest of December added.",
+  },
+  {
+    date: "2026-12-13",
+    kind: "masjid",
+    text: "Daarusalam: iqama times updated through the end of December.",
+  },
+  {
+    date: "2026-12-13",
+    kind: "masjid",
+    text: "ISPC: iqama times updated through the end of December.",
+  },
+  {
+    date: "2026-12-13",
+    kind: "masjid",
+    text: "JSMC: added the iqama schedule for December 2026.",
+  },
+  {
+    date: "2026-12-13",
+    kind: "masjid",
+    text: "TMC: Fajr iqama time updated.",
+  },
+  {
     date: "2026-12-03",
     kind: "masjid",
     text: "ISTABA: Fajr and Asr iqama times updated.",
