@@ -13,7 +13,7 @@ import { ladder } from "@/data/event";
       day you'll be on the fourth.
     </p>
     <!-- Steps rise left to right on wide screens, so the order reads as a climb. -->
-    <ol class="mt-10 grid gap-3 sm:grid-cols-5 sm:items-end">
+    <ol class="mt-10 grid max-w-2xl gap-3 lg:max-w-none lg:grid-cols-5 lg:items-end">
       {ladder.map(({ rung, body }, i) => (
         <li
           class="rounded-2xl border bg-card p-5 text-card-foreground"
@@ -31,7 +31,7 @@ import { ladder } from "@/data/event";
 </section>
 
 <style>
-  @media (width >= 40rem) {
+  @media (width >= 64rem) {
     li {
       margin-block-end: var(--rise);
     }

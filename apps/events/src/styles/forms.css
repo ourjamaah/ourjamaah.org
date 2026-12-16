@@ -43,5 +43,6 @@
 .form fieldset input {
   inline-size: 1.25rem;
   block-size: 1.25rem;
+  flex-shrink: 0;
   accent-color: var(--primary);
 }
