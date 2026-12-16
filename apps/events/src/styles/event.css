@@ -19,7 +19,7 @@
 }
 @media (prefers-color-scheme: dark) {
   .rung {
-    --rung-tint: color-mix(in srgb, var(--rung) 30%, var(--navy-950));
+    --rung-tint: color-mix(in srgb, var(--rung) 22%, var(--navy-900));
     --rung-ink: color-mix(in srgb, var(--rung) 45%, #fff);
   }
 }

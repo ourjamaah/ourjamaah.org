@@ -19,7 +19,7 @@ mapping once. Tokens are in `src/styles/event.css`.
 | 5 Let it run without you    | `--rung-5` | `#3a7630` | 5.5:1                            |
 
 Put `class="rung"` and `style="--rung: var(--rung-N)"` on an element to get `--rung-tint` (a pale
-background: navy text on it is 10:1 or more in light mode, cream text 12:1 or more in dark mode) and
+background: navy text on it is 10:1 or more in light mode, cream text 11:1 or more in dark mode) and
 `--rung-ink` (the colour as text or icon: 5.2:1 or more on cream, 8:1 or more on dark navy).
 
 Setup is neutral (`secondary`) and Dhuhr is gold (`accent`) in the schedule.
@@ -32,8 +32,8 @@ the band's gold at 16% opacity and fades out under the text on the left. Only th
 ## Tool logos
 
 Badges from [favicons.page](https://favicons.page) (shape `superellipse`), saved in
-`src/assets/logos/` so the page makes no third-party requests. Each badge follows light or dark
-mode by itself. Show them with `components/Logo.astro`; give it `decorative` when the tool's name is
+`src/assets/logos/` so the page makes no third-party requests. Every badge uses the light
+plate (`--theme light`) in both modes, so they all match. Show them with `components/Logo.astro`; give it `decorative` when the tool's name is
 written beside it. The logos are their owners' trademarks, used to name the tools.
 
 | File             | Source                       | Licence      |
@@ -49,5 +49,5 @@ written beside it. The logos are their owners' trademarks, used to name the tool
 | `gmail.svg`      | thesvg/gmail                 | CC0-1.0      |
 | `whatsapp.svg`   | whatsapp.com (site icon)     | Owner's logo |
 
-To add one: `node <favicons skill>/scripts/favicon.mjs get <domain> --shape superellipse --out
+To add one: `node <favicons skill>/scripts/favicon.mjs get <domain> --shape superellipse --theme light --out
 src/assets/logos/<name>.svg`, then add the name to `src/data/logos.ts`.

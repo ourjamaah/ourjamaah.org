@@ -23,30 +23,33 @@ const markers: Record<number, { text: string; you?: boolean }> = {
     <ol class="mt-10 grid max-w-2xl gap-3 lg:max-w-none lg:grid-cols-5 lg:items-end">
       {ladder.map(({ rung, body, tools }, i) => (
         <li
-          class="rung grid gap-3 rounded-2xl bg-(--rung-tint) p-5"
+          class:list={[
+            "rung grid content-start gap-3 rounded-2xl bg-(--rung-tint) p-5",
+            markers[i]?.you && "ring-2 ring-accent",
+          ]}
           style={`--rung: var(--rung-${i + 1}); --rise: ${i * 2.5}rem`}
         >
-          {markers[i] && (
-            <p
-              class:list={[
-                "w-fit rounded-full px-3 py-1 text-sm font-semibold",
-                markers[i].you
-                  ? "bg-accent text-accent-foreground"
-                  : "bg-background text-foreground",
-              ]}
-            >
-              {markers[i].text}
-            </p>
-          )}
-          <div class="flex items-center gap-3">
+          <div class="flex items-center justify-between gap-2">
             <span
               aria-hidden="true"
               class="grid size-9 shrink-0 place-items-center rounded-full bg-(--rung) font-display font-extrabold text-(--rung-foreground) tabular-nums"
             >
               {i + 1}
             </span>
-            <h3 class="text-lg leading-tight">{rung}</h3>
+            {markers[i] && (
+              <p
+                class:list={[
+                  "rounded-full px-3 py-1 text-sm font-semibold whitespace-nowrap",
+                  markers[i].you
+                    ? "bg-accent text-accent-foreground"
+                    : "bg-background text-foreground",
+                ]}
+              >
+                {markers[i].text}
+              </p>
+            )}
           </div>
+          <h3 class="text-lg leading-tight">{rung}</h3>
           <p class="text-sm">{body}</p>
           <div class="flex gap-2 pt-1">
             {tools.map((name) => (
