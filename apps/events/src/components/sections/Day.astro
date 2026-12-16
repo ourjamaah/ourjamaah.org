@@ -8,13 +8,46 @@ import { schedule } from "@/data/event";
     <h2 id="day-heading" class="text-3xl sm:text-4xl">
       The day
     </h2>
-    <dl class="mt-8 max-w-2xl divide-y border-y">
+    <!-- Each block is as wide as it is long. On wide screens the list below is read by screen readers only. -->
+    <div aria-hidden="true" class="mt-8 hidden sm:block">
+      <div class="flex gap-1">
+        {schedule.map(({ short, minutes, time }) => (
+          <div
+            style={`flex: ${minutes}`}
+            class:list={[
+              "min-w-0 rounded-lg px-3 py-3",
+              short === "Dhuhr"
+                ? "bg-accent text-accent-foreground"
+                : "bg-secondary text-secondary-foreground",
+            ]}
+          >
+            <p
+              class:list={[
+                "text-sm tabular-nums",
+                short !== "Dhuhr" && "opacity-75",
+              ]}
+            >
+              {time}
+            </p>
+            <p class="truncate font-semibold">{short}</p>
+          </div>
+        ))}
+      </div>
+      <p class="mt-2 text-end text-sm tabular-nums text-muted-foreground">
+        Done by 1:30
+      </p>
+    </div>
+    <dl class="mt-6 max-w-2xl divide-y border-y sm:sr-only">
       {schedule.map(({ time, what }) => (
         <div class="grid grid-cols-[4.5rem_1fr] gap-4 py-3 text-lg">
           <dt class="font-semibold tabular-nums">{time}</dt>
           <dd>{what}</dd>
         </div>
       ))}
+      <div class="grid grid-cols-[4.5rem_1fr] gap-4 py-3 text-lg">
+        <dt class="font-semibold tabular-nums">1:30</dt>
+        <dd>Done</dd>
+      </div>
     </dl>
   </Container>
 </section>

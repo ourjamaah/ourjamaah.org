@@ -14,18 +14,21 @@ export const event = {
 
 export const outcomes = [
   {
+    kind: "agent",
     title: "Your own AI agent, installed",
-    body: "T3 Code on your laptop, connected to Codex (free with a ChatGPT account) or Claude (if you pay for it).",
+    body: "T3 Code with Codex (free) or Claude.",
   },
   {
+    kind: "site",
     title: "Your own website, live online",
-    body: "Your agent builds a page for your business, masjid or project, and you publish it free on Cloudflare.",
+    body: "Built by your agent, published free.",
   },
   {
-    title: "A plan to automate one real task",
-    body: "Emails, messages, posts or reports: your agent researches the free options and teaches you the steps.",
+    kind: "schedule",
+    title: "One real task, automated",
+    body: "Emails, messages, posts or reports.",
   },
-];
+] as const;
 
 export const ladder = [
   {
@@ -50,17 +53,39 @@ export const ladder = [
   },
 ];
 
+// minutes sets each block's width in the timeline.
 export const schedule = [
-  { time: "9:30", what: "Setup help: Wi-Fi, logins and installs" },
-  { time: "10:00", what: "Foundations: the tools, good prompts and the words" },
-  { time: "10:40", what: "Your own AI agent: T3 Code with Codex or Claude" },
-  { time: "11:40", what: "Build: your website, live online, and a schedule" },
-  { time: "12:35", what: "Dhuhr and snacks" },
+  {
+    time: "9:30",
+    short: "Setup",
+    minutes: 30,
+    what: "Setup help: Wi-Fi, logins and installs",
+  },
+  {
+    time: "10:00",
+    short: "Foundations",
+    minutes: 40,
+    what: "Foundations: the tools, good prompts and the words",
+  },
+  {
+    time: "10:40",
+    short: "Your agent",
+    minutes: 60,
+    what: "Your own AI agent: T3 Code with Codex or Claude",
+  },
+  {
+    time: "11:40",
+    short: "Build",
+    minutes: 55,
+    what: "Build: your website, live online, and a schedule",
+  },
+  { time: "12:35", short: "Dhuhr", minutes: 20, what: "Dhuhr and snacks" },
   {
     time: "12:55",
+    short: "What's next",
+    minutes: 35,
     what: "Where this is going: live demos, the risks, questions",
   },
-  { time: "1:30", what: "Done" },
 ];
 
 export const faq = [

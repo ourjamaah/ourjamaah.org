@@ -4,6 +4,13 @@ import { site } from "@ourjamaah/ui/site";
 import { buttonVariants } from "@/components/ui/button";
 import { event } from "@/data/event";
 import "@/styles/forms.css";
+import { Laptop, PlugZap, Smartphone } from "lucide-react";
+
+const bring = [
+  { Icon: Laptop, label: "Windows or Mac laptop" },
+  { Icon: PlugZap, label: "Its charger" },
+  { Icon: Smartphone, label: "Your phone" },
+];
 
 const ladder = [
   ["chat", "Chatted with ChatGPT, Claude or Gemini"],
@@ -29,6 +36,15 @@ const freeSeat = `mailto:${site.email}?subject=${encodeURIComponent(`Free seat: 
       <p class="mt-3 text-muted-foreground">
         Six questions, then payment. You'll get the setup steps right after.
       </p>
+      <p class="mt-6 font-semibold">Bring</p>
+      <ul class="mt-3 grid grid-cols-3 gap-3 text-center text-sm">
+        {bring.map(({ Icon, label }) => (
+          <li class="grid justify-items-center gap-2 rounded-xl bg-secondary p-3 text-secondary-foreground">
+            <Icon className="size-7" aria-hidden="true" />
+            {label}
+          </li>
+        ))}
+      </ul>
       <form method="POST" action="/api/register" class="form mt-8 grid gap-6">
         <div class="field">
           <label for="name">Your name</label>

@@ -1,6 +1,7 @@
 ---
 import Container from "@ourjamaah/ui/Container.astro";
-import { event, outcomes } from "@/data/event";
+import OutcomeVisual from "@/components/OutcomeVisual.astro";
+import { outcomes } from "@/data/event";
 ---
 
 <section aria-labelledby="outcomes-heading" class="py-14">
@@ -8,15 +9,12 @@ import { event, outcomes } from "@/data/event";
     <h2 id="outcomes-heading" class="text-3xl sm:text-4xl">
       What you leave with
     </h2>
-    <p class="mt-3 max-w-[60ch] text-lg text-muted-foreground">
-      Three and a half hours, laptops open. You build along with the teacher on
-      the projector, step by step. {event.audience}
-    </p>
-    <ul class="mt-8 divide-y border-y">
-      {outcomes.map(({ title, body }) => (
-        <li class="grid gap-1 py-5 sm:grid-cols-[18rem_1fr] sm:gap-8">
-          <h3 class="text-xl">{title}</h3>
-          <p class="max-w-[60ch] text-muted-foreground">{body}</p>
+    <ul class="mt-8 grid gap-8 md:grid-cols-3 md:gap-6">
+      {outcomes.map(({ kind, title, body }) => (
+        <li>
+          <OutcomeVisual kind={kind} />
+          <h3 class="mt-4 text-xl">{title}</h3>
+          <p class="mt-1 text-muted-foreground">{body}</p>
         </li>
       ))}
     </ul>

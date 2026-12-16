@@ -1,0 +1,48 @@
+---
+// A drawn example of an agent thread: what "put AI to work" looks like on the day.
+import { Check, Globe } from "lucide-react";
+
+const steps = [
+  "Wrote the page",
+  "Saved it to GitHub",
+  "Published it on Cloudflare",
+];
+---
+
+<figure class="w-full max-w-md">
+  <div class="overflow-hidden rounded-2xl border bg-card text-card-foreground shadow-[0_18px_40px_-20px_rgb(0_0_0/0.6)]">
+    <div class="flex items-center gap-2 border-b px-4 py-3">
+      <span class="size-2.5 rounded-full bg-border"></span>
+      <span class="size-2.5 rounded-full bg-border"></span>
+      <span class="size-2.5 rounded-full bg-border"></span>
+      <span class="ms-2 text-sm font-semibold opacity-70">T3 Code</span>
+    </div>
+    <div class="grid gap-4 p-5">
+      <p class="ms-10 rounded-2xl rounded-ee-sm bg-secondary px-4 py-3 text-secondary-foreground">
+        Make a one-page website for my bakery and put it online.
+      </p>
+      <div class="me-6">
+        <p class="font-semibold">Done. Here's what I did:</p>
+        <ul class="mt-2 grid gap-1.5">
+          {steps.map((s) => (
+            <li class="flex items-center gap-2">
+              <Check
+                className="size-4 shrink-0 text-accent"
+                strokeWidth={3}
+                aria-hidden="true"
+              />
+              {s}
+            </li>
+          ))}
+        </ul>
+        <p class="mt-3 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-semibold">
+          <Globe className="size-4" aria-hidden="true" />
+          my-bakery.pages.dev
+        </p>
+      </div>
+    </div>
+  </div>
+  <figcaption class="mt-3 text-sm text-muted-foreground">
+    An example of what you'll do on the day.
+  </figcaption>
+</figure>
