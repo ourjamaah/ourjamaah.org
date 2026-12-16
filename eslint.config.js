@@ -10,6 +10,7 @@ export default [
       "**/.wrangler/",
       "**/prototype/",
       "**/.impeccable/",
+      "**/worker-configuration.d.ts",
     ],
   },
   ...tseslint.configs.recommended,

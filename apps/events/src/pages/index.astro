@@ -1,0 +1,45 @@
+---
+import BaseLayout from "@ourjamaah/ui/BaseLayout.astro";
+import Hero from "@/components/sections/Hero.astro";
+import Outcomes from "@/components/sections/Outcomes.astro";
+import Ladder from "@/components/sections/Ladder.astro";
+import Day from "@/components/sections/Day.astro";
+import Register from "@/components/sections/Register.astro";
+import Faq from "@/components/sections/Faq.astro";
+import { event } from "@/data/event";
+---
+
+<BaseLayout title={event.title} description={event.tagline}>
+  <Hero />
+  <Outcomes />
+  <Ladder />
+  <Day />
+  <Register />
+  <Faq />
+</BaseLayout>
+
+<script>
+  // Live seat count. Without it the page still works: the Worker sends late sign-ups to the waitlist.
+  const res = await fetch("/api/seats").catch(() => null);
+  if (res?.ok) {
+    const { seats, left } = (await res.json()) as {
+      seats: number;
+      left: number;
+    };
+    const label = document.querySelector("[data-seats]");
+    if (label)
+      label.textContent = left
+        ? `${left} of ${seats} seats left.`
+        : "Full. Join the waitlist and we'll tell you if a seat opens.";
+    const submit = document.querySelector("[data-submit]");
+    if (!left && submit) submit.textContent = "Join the waitlist";
+  }
+  // Stop a second tap from sending the form twice.
+  document.querySelector("#register form")?.addEventListener("submit", () => {
+    document.querySelector("[data-submit]")?.setAttribute("disabled", "");
+  });
+  // Coming back from Stripe with the Back button restores the page; let them submit again.
+  addEventListener("pageshow", () =>
+    document.querySelector("[data-submit]")?.removeAttribute("disabled"),
+  );
+</script>

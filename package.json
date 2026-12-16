@@ -20,7 +20,8 @@
     "sync:brand": "node scripts/sync-brand.mjs",
     "verify": "pnpm format:check && pnpm test && pnpm check && pnpm lint && pnpm unused && pnpm -r build",
     "dev:masjids": "pnpm --filter @ourjamaah/masjids dev",
-    "test": "pnpm -r test"
+    "test": "pnpm -r test",
+    "dev:events": "pnpm --filter @ourjamaah/events dev"
   },
   "devDependencies": {
     "astro": "^7.4.13",

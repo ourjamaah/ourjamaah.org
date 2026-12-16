@@ -1,0 +1,29 @@
+---
+import BaseLayout from "@ourjamaah/ui/BaseLayout.astro";
+import Container from "@ourjamaah/ui/Container.astro";
+import Shape from "@/components/sections/Shape.astro";
+import { buttonVariants } from "@/components/ui/button";
+import { event } from "@/data/event";
+---
+
+<BaseLayout title="You're in">
+  <section class="band">
+    <Container class="py-14 sm:py-20">
+      <h1 class="text-5xl leading-tight tracking-[-0.02em]">You're in</h1>
+      <p class="mt-5 max-w-[55ch] text-lg text-muted-foreground sm:text-xl">
+        Your seat at {event.title} is reserved for {event.date}. A confirmation
+        email is on its way.
+      </p>
+      <p class="mt-6 max-w-[55ch] text-lg">
+        Next: set up your laptop before you come. It takes about 15 minutes.
+      </p>
+      <a
+        href="/setup/"
+        class={buttonVariants({ size: "xl", className: "mt-6" })}
+      >
+        Set up your laptop
+      </a>
+    </Container>
+  </section>
+  <Shape />
+</BaseLayout>

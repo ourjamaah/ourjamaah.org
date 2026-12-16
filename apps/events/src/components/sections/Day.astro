@@ -1,0 +1,20 @@
+---
+import Container from "@ourjamaah/ui/Container.astro";
+import { schedule } from "@/data/event";
+---
+
+<section aria-labelledby="day-heading" class="py-14">
+  <Container>
+    <h2 id="day-heading" class="text-3xl sm:text-4xl">
+      The day
+    </h2>
+    <dl class="mt-8 max-w-2xl divide-y border-y">
+      {schedule.map(({ time, what }) => (
+        <div class="grid grid-cols-[4.5rem_1fr] gap-4 py-3 text-lg">
+          <dt class="font-semibold tabular-nums">{time}</dt>
+          <dd>{what}</dd>
+        </div>
+      ))}
+    </dl>
+  </Container>
+</section>
