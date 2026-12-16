@@ -10,6 +10,10 @@ Every Our Jamaah site built on `@ourjamaah/ui` gets one theme from
   `theme.css`. Vendored shadcn files in `components/ui/` are the exception.
 - Brand colours come from `tokens.css`, synced from the brand repo. Never edit it; derive new
   shades in `theme.css` with `color-mix()`.
+- The brand (navy, cream, gold, the fonts and the logo) is what ties every Our Jamaah site, event
+  and print together. It is not the only palette: a site or event may add its own colours in one
+  app-level token file, with their contrast pairs in that app's `DESIGN.md` (example:
+  `apps/events/src/styles/event.css`). Components use those tokens, never raw hex.
 - Gold is for small accents and the band's main button, never for body text on cream (2.5:1).
 - Dark mode follows the system setting (`prefers-color-scheme`); there is no toggle. Tailwind's
   `dark:` variant uses the same media query.

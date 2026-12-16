@@ -1,3 +1,5 @@
+import type { LogoName } from "./logos";
+
 // The one event this site sells. Edit the details here; pages and the Worker read them.
 export const event = {
   title: "Put AI to Work",
@@ -15,76 +17,109 @@ export const event = {
 export const outcomes = [
   {
     kind: "agent",
+    rung: 3,
     title: "Your own AI agent, installed",
     body: "T3 Code with Codex (free) or Claude.",
   },
   {
     kind: "site",
+    rung: 4,
     title: "Your own website, live online",
     body: "Built by your agent, published free.",
   },
   {
     kind: "schedule",
+    rung: 5,
     title: "One real task, automated",
     body: "Emails, messages, posts or reports.",
   },
 ] as const;
 
-export const ladder = [
+// Each rung has its own colour (--rung-1 to --rung-5 in styles/event.css).
+export const ladder: { rung: string; body: string; tools: LogoName[] }[] = [
   {
     rung: "Chat",
-    body: "ChatGPT or Claude on the website. Where most people are.",
+    body: "ChatGPT, Claude or Gemini on the website. Where most people are.",
+    tools: ["chatgpt", "claude", "gemini"],
   },
   {
     rung: "Make things in chat",
     body: "Artifacts and Canvas build a page or tool for you, but it lives in their app.",
+    tools: ["claude", "chatgpt"],
   },
   {
     rung: "An agent on your computer",
     body: "It works with your real files and apps, and installs what it needs.",
+    tools: ["t3code", "chatgpt", "claude"],
   },
   {
     rung: "Put it online yourself",
     body: "Git, GitHub and Cloudflare: your own site at your own address.",
+    tools: ["github", "cloudflare"],
   },
   {
     rung: "Let it run without you",
     body: "Browser automation, schedules, email and messages.",
+    tools: ["gmail", "whatsapp"],
   },
 ];
 
-// minutes sets each block's width in the timeline.
-export const schedule = [
+// minutes sets each block's width in the timeline; rungs are the ladder rungs it covers.
+export const schedule: {
+  time: string;
+  title: string;
+  minutes: number;
+  rungs: number[];
+  what: string;
+  tools: LogoName[];
+}[] = [
   {
     time: "9:30",
-    short: "Setup",
+    title: "Doors open",
     minutes: 30,
-    what: "Setup help: Wi-Fi, logins and installs",
+    rungs: [],
+    what: "Get on the Wi-Fi, sign in to your accounts and finish any installs from the setup page. Helpers come to you.",
+    tools: [],
   },
   {
     time: "10:00",
-    short: "Foundations",
+    title: "Foundations",
     minutes: 40,
-    what: "Foundations: the tools, good prompts and the words",
+    rungs: [1, 2],
+    what: "Which AI tools exist and what's free, how to ask well, and the words you'll hear all day: agent, terminal, git, hosting. The habit that matters most: ask the AI to explain things and teach you.",
+    tools: ["chatgpt", "claude", "gemini"],
   },
   {
     time: "10:40",
-    short: "Your agent",
+    title: "Your agent",
     minutes: 60,
-    what: "Your own AI agent: T3 Code with Codex or Claude",
+    rungs: [3],
+    what: 'Open T3 Code, sign in with Codex or Claude, and give your agent its first real jobs on your own computer, in "teach me" mode and "just do it" mode.',
+    tools: ["t3code", "chatgpt", "claude"],
   },
   {
     time: "11:40",
-    short: "Build",
+    title: "Build",
     minutes: 55,
-    what: "Build: your website, live online, and a schedule",
+    rungs: [4, 5],
+    what: "Your agent writes your website, saves it to GitHub and publishes it on Cloudflare at your own address. Then you set up one task that runs on a schedule.",
+    tools: ["github", "cloudflare"],
   },
-  { time: "12:35", short: "Dhuhr", minutes: 20, what: "Dhuhr and snacks" },
+  {
+    time: "12:35",
+    title: "Dhuhr",
+    minutes: 20,
+    rungs: [],
+    what: "Prayer and snacks.",
+    tools: [],
+  },
   {
     time: "12:55",
-    short: "What's next",
+    title: "What's next",
     minutes: 35,
-    what: "Where this is going: live demos, the risks, questions",
+    rungs: [5],
+    what: "Live demos of agents drafting emails and WhatsApp messages, working through websites and running whole workflows. Then what we've built this way, the risks and limits, and your questions.",
+    tools: ["gmail", "whatsapp"],
   },
 ];
 

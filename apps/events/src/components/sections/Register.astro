@@ -5,9 +5,11 @@ import { buttonVariants } from "@/components/ui/button";
 import { event } from "@/data/event";
 import "@/styles/forms.css";
 import { Laptop, PlugZap, Smartphone } from "lucide-react";
+import Logo from "@/components/Logo.astro";
+import type { LogoName } from "@/data/logos";
 
-const bring = [
-  { Icon: Laptop, label: "Windows or Mac laptop" },
+const bring: { Icon: typeof Laptop; label: string; logos?: LogoName[] }[] = [
+  { Icon: Laptop, label: "Windows or Mac laptop", logos: ["windows", "apple"] },
   { Icon: PlugZap, label: "Its charger" },
   { Icon: Smartphone, label: "Your phone" },
 ];
@@ -39,10 +41,17 @@ const freeSeat = `mailto:${site.email}?subject=${encodeURIComponent(`Free seat: 
         </p>
         <p class="mt-6 font-semibold">Bring</p>
         <ul class="mt-3 grid grid-cols-3 gap-3 text-center text-sm lg:grid-cols-1 lg:text-start">
-          {bring.map(({ Icon, label }) => (
-            <li class="grid justify-items-center gap-2 rounded-xl bg-secondary p-3 text-secondary-foreground lg:flex lg:items-center lg:gap-3">
-              <Icon className="size-7" aria-hidden="true" />
+          {bring.map(({ Icon, label, logos }) => (
+            <li class="grid content-start justify-items-center gap-2 rounded-xl bg-secondary p-3 text-secondary-foreground lg:flex lg:items-center lg:gap-3">
+              <Icon className="size-7 shrink-0" aria-hidden="true" />
               {label}
+              {logos && (
+                <span class="flex gap-1.5 lg:ms-auto">
+                  {logos.map((name) => (
+                    <Logo name={name} size={22} decorative />
+                  ))}
+                </span>
+              )}
             </li>
           ))}
         </ul>

@@ -10,9 +10,9 @@ import { outcomes } from "@/data/event";
       What you leave with
     </h2>
     <ul class="mt-8 grid gap-8 md:grid-cols-3 md:gap-6">
-      {outcomes.map(({ kind, title, body }) => (
+      {outcomes.map(({ kind, rung, title, body }) => (
         <li>
-          <OutcomeVisual kind={kind} />
+          <OutcomeVisual kind={kind} rung={rung} />
           <h3 class="mt-4 text-xl">{title}</h3>
           <p class="mt-1 text-muted-foreground">{body}</p>
         </li>

@@ -15,6 +15,8 @@ that handles the forms, the Stripe webhook and the admin list. Data lives in D1.
 | `src/pages/`               | `/` event page, `/thanks/`, `/waitlist/`, `/setup/` checklist                                                  |
 | `src/components/sections/` | One file per section                                                                                           |
 | `src/styles/forms.css`     | Shared form look; wrap a form in `.form`                                                                       |
+| `src/styles/event.css`     | The event's own palette (one colour per ladder rung) and the hero pattern; see `DESIGN.md`                     |
+| `src/assets/logos/`        | Tool logo badges, shown with `components/Logo.astro`; sources in `DESIGN.md`                                   |
 | `worker/index.ts`          | `/api/seats`, `/api/register`, `/api/details`, `/api/stripe-webhook`, `/admin`, `/admin.csv`, daily data purge |
 | `worker/stripe.ts`         | Stripe signature check (Web Crypto, no SDK)                                                                    |
 | `migrations/`              | D1 schema                                                                                                      |

@@ -1,6 +1,13 @@
 ---
 import Container from "@ourjamaah/ui/Container.astro";
+import Logo from "@/components/Logo.astro";
 import { ladder } from "@/data/event";
+
+// Markers on the climb: where most people are, and where you'll be (same wording as the flyer).
+const markers: Record<number, { text: string; you?: boolean }> = {
+  0: { text: "Most people" },
+  3: { text: "You, by 1:30", you: true },
+};
 ---
 
 <section aria-labelledby="ladder-heading" class="py-14">
@@ -14,16 +21,38 @@ import { ladder } from "@/data/event";
     </p>
     <!-- Steps rise left to right on wide screens, so the order reads as a climb. -->
     <ol class="mt-10 grid max-w-2xl gap-3 lg:max-w-none lg:grid-cols-5 lg:items-end">
-      {ladder.map(({ rung, body }, i) => (
+      {ladder.map(({ rung, body, tools }, i) => (
         <li
-          class="rounded-2xl border bg-card p-5 text-card-foreground"
-          style={`--rise: ${i * 2.5}rem`}
+          class="rung grid gap-3 rounded-2xl bg-(--rung-tint) p-5"
+          style={`--rung: var(--rung-${i + 1}); --rise: ${i * 2.5}rem`}
         >
-          <p class="font-display text-sm font-extrabold tabular-nums text-muted-foreground">
-            Rung {i + 1}
-          </p>
-          <h3 class="mt-1 text-lg">{rung}</h3>
-          <p class="mt-2 text-sm text-muted-foreground">{body}</p>
+          {markers[i] && (
+            <p
+              class:list={[
+                "w-fit rounded-full px-3 py-1 text-sm font-semibold",
+                markers[i].you
+                  ? "bg-accent text-accent-foreground"
+                  : "bg-background text-foreground",
+              ]}
+            >
+              {markers[i].text}
+            </p>
+          )}
+          <div class="flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              class="grid size-9 shrink-0 place-items-center rounded-full bg-(--rung) font-display font-extrabold text-(--rung-foreground) tabular-nums"
+            >
+              {i + 1}
+            </span>
+            <h3 class="text-lg leading-tight">{rung}</h3>
+          </div>
+          <p class="text-sm">{body}</p>
+          <div class="flex gap-2 pt-1">
+            {tools.map((name) => (
+              <Logo name={name} size={28} />
+            ))}
+          </div>
         </li>
       ))}
     </ol>

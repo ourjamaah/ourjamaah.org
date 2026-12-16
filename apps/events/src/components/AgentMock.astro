@@ -1,6 +1,7 @@
 ---
 // A drawn example of an agent thread: what "put AI to work" looks like on the day.
 import { Check, Globe } from "lucide-react";
+import Logo from "@/components/Logo.astro";
 
 const steps = [
   "Wrote the page",
@@ -15,7 +16,10 @@ const steps = [
       <span class="size-2.5 rounded-full bg-border"></span>
       <span class="size-2.5 rounded-full bg-border"></span>
       <span class="size-2.5 rounded-full bg-border"></span>
-      <span class="ms-2 text-sm font-semibold opacity-70">T3 Code</span>
+      <span class="ms-2 flex items-center gap-2 text-sm font-semibold">
+        <Logo name="t3code" size={18} decorative />
+        T3 Code
+      </span>
     </div>
     <div class="grid gap-4 p-5">
       <p class="ms-10 rounded-2xl rounded-ee-sm bg-secondary px-4 py-3 text-secondary-foreground">
