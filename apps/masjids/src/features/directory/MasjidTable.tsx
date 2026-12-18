@@ -18,7 +18,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import type { Masjid } from "@/lib/masjid-schema";
-import { PRAYERS, type Schedule } from "@/lib/schedule";
+import { jumuahLead, PRAYERS, type Schedule } from "@/lib/schedule";
 import { markerFor, shownFor, type Shown, type View } from "@/lib/shown";
 import { formatTime, type Now } from "@/lib/time";
 import type { Upcoming } from "@/lib/upcoming";
@@ -112,36 +112,29 @@ function RowDetail({ masjid, schedule, view }: Row & { view: View }) {
 
 function UpcomingRow({
   masjid,
-  schedule,
   miles,
+  schedule,
   event,
-  shown,
-  pinned,
-  onPin,
-}: Row & {
-  event: Upcoming;
-  shown: Shown;
-  pinned: boolean;
-  onPin: () => void;
-}) {
+  view,
+}: Row & { event: Upcoming; view: View }) {
+  const label =
+    view === "jumuah"
+      ? schedule.jumuah?.timeIs
+        ? jumuahLead(schedule.jumuah.timeIs)
+        : ""
+      : event.label;
+  const status =
+    event.when === "Tomorrow" || event.when === "Now" ? event.when : "";
+  const clock = event.time.endsWith("M");
   return (
     <>
-      <div className="flex flex-wrap items-center gap-x-1">
+      <div className="flex items-center gap-1 @max-[21rem]/directory:gap-0">
         <CollapsibleTrigger
           data-key={FOCUS.row(masjid.id)}
-          className="group/row flex min-h-14 min-w-0 flex-1 basis-56 flex-wrap items-center gap-x-2 gap-y-1 text-left"
+          className="group/row flex min-h-14 min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 text-left @max-[21rem]/directory:gap-x-1"
         >
-          <span className="flex w-[5.25rem] shrink-0 flex-col">
-            <span className="font-heading text-xl font-semibold leading-tight tracking-tight tabular-nums text-primary">
-              {event.time.split(" ")[0]}{" "}
-              <span className="font-sans text-xs font-semibold">
-                {event.time.split(" ").slice(1).join(" ")}
-              </span>
-            </span>
-            <span className="text-xs text-muted-foreground">{event.when}</span>
-          </span>
           <MasjidMark masjid={masjid} variant="upcoming" />
-          <span className="min-w-0 flex-1 basis-20 wrap-anywhere">
+          <span className="min-w-0 flex-1 basis-24 wrap-break-word">
             <span className="block font-bold">
               {masjid.name}{" "}
               <ChevronDownIcon
@@ -153,29 +146,38 @@ function UpcomingRow({
               masjid={masjid}
               venue={event.venue}
               miles={miles}
+              className="flex-wrap @max-[21rem]/directory:text-[0.75rem]"
               areaClassName="whitespace-normal"
             />
-            <span className="block text-xs font-semibold text-foreground">
-              {event.label}
+          </span>
+          <span className="ml-auto max-w-full text-right @max-[21rem]/directory:max-w-20">
+            <span
+              className={cn(
+                "block font-heading font-semibold leading-tight tracking-tight tabular-nums text-primary",
+                clock ? "text-xl" : "text-base",
+              )}
+            >
+              {clock ? (
+                <>
+                  {event.time.slice(0, -3)}{" "}
+                  <span className="font-sans text-xs">
+                    {event.time.slice(-2)}
+                  </span>
+                </>
+              ) : (
+                event.time
+              )}
+            </span>
+            <span className="block text-xs text-muted-foreground first-letter:uppercase">
+              {[status, label].filter(Boolean).join(" · ")}
             </span>
           </span>
         </CollapsibleTrigger>
-        <div className="ml-auto flex items-center">
-          <Directions masjid={masjid} venue={event.venue} iconOnly />
-          <PinButton masjid={masjid} pinned={pinned} onPin={onPin} iconOnly />
-        </div>
+        <Directions masjid={masjid} venue={event.venue} iconOnly quiet />
       </div>
       {event.venue && (
         <p className="text-sm font-semibold">At {event.venue.name}</p>
       )}
-      {shown.times === "jumuah" &&
-        schedule.jumuah &&
-        schedule.jumuah.times.length > 1 && (
-          <p className="text-sm text-muted-foreground">
-            All services · {schedule.jumuah.times.map(formatTime).join(" · ")}
-          </p>
-        )}
-      <MasjidNote masjid={masjid} />
     </>
   );
 }
@@ -183,6 +185,7 @@ function UpcomingRow({
 export function MasjidTable({
   rows,
   contactsOnly = false,
+  earlier,
   view,
   now,
   openId,
@@ -192,6 +195,7 @@ export function MasjidTable({
 }: {
   rows: Row[];
   contactsOnly?: boolean;
+  earlier?: { rows: Row[]; expanded: boolean; toggle: () => void };
   view: View;
   now: Now | null;
   openId: string | null;
@@ -203,16 +207,16 @@ export function MasjidTable({
   const caption = view === "daily" ? "Daily iqama times" : "Jumu‘ah times";
   const sticky = "sticky left-0 z-10";
 
-  return (
-    <div className="@container/directory">
+  function mobileList(items: Row[], title: string) {
+    return (
       <Card
-        render={<ul aria-label={contactsOnly ? "Other masjids" : caption} />}
+        render={<ul aria-label={title} />}
         className={cn(
           "divide-y",
           !contactsOnly && "@min-[42rem]/directory:hidden",
         )}
       >
-        {rows.map((row) => {
+        {items.map((row) => {
           const { masjid, schedule } = row;
           const open = openId === masjid.id;
           const shown = shownFor(masjid, schedule, view);
@@ -224,7 +228,10 @@ export function MasjidTable({
               open={open}
               onOpenChange={() => onToggle(masjid.id)}
               render={<li />}
-              className="flex flex-col gap-1 px-3 py-2.5"
+              className={cn(
+                "flex flex-col gap-1 px-3 py-2.5",
+                row.event && "pr-1 @max-[21rem]/directory:pl-2",
+              )}
             >
               {contactsOnly || !row.event ? (
                 <>
@@ -270,13 +277,7 @@ export function MasjidTable({
                   )}
                 </>
               ) : (
-                <UpcomingRow
-                  {...row}
-                  event={row.event}
-                  shown={shown}
-                  pinned={pinned}
-                  onPin={() => onPin(masjid.id)}
-                />
+                <UpcomingRow {...row} event={row.event} view={view} />
               )}
               {shown.change && (
                 <p className="text-sm font-semibold">{shown.change}</p>
@@ -287,7 +288,16 @@ export function MasjidTable({
               <CollapsibleContent>
                 <div className="rounded-lg bg-background p-3">
                   {row.event && (
-                    <div className="mb-3">
+                    <div className="mb-3 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-x-2 text-sm">
+                        <span>{row.event.when}</span>
+                        <PinButton
+                          masjid={masjid}
+                          pinned={pinned}
+                          onPin={() => onPin(masjid.id)}
+                        />
+                      </div>
+                      <MasjidNote masjid={masjid} />
                       {shown.times === "daily" ? (
                         <DailyGrid daily={schedule.daily} />
                       ) : (
@@ -307,6 +317,34 @@ export function MasjidTable({
           );
         })}
       </Card>
+    );
+  }
+  const current = earlier ? rows.filter((row) => row.event) : rows;
+  return (
+    <div className="@container/directory">
+      {current.length > 0 &&
+        mobileList(current, contactsOnly ? "Other masjids" : caption)}
+      {earlier && (
+        <div className="@min-[42rem]/directory:hidden">
+          <button
+            type="button"
+            className="group flex min-h-11 cursor-pointer items-center gap-2 text-sm text-muted-foreground"
+            aria-expanded={earlier.expanded}
+            aria-controls="earlier-services"
+            onClick={earlier.toggle}
+          >
+            Earlier today · {earlier.rows.length}{" "}
+            {earlier.rows.length === 1 ? "masjid" : "masjids"}
+            <ChevronDownIcon
+              aria-hidden="true"
+              className="size-4 group-aria-expanded:rotate-180"
+            />
+          </button>
+          <div id="earlier-services" hidden={!earlier.expanded}>
+            {earlier.expanded && mobileList(earlier.rows, "Earlier today")}
+          </div>
+        </div>
+      )}
       {!contactsOnly && (
         <Table
           className="text-xs"

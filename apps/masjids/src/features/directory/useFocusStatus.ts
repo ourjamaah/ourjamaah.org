@@ -11,7 +11,7 @@ const visibleTarget = (key: string) =>
 export function useFocusStatus(placed: boolean) {
   const [status, setStatus] = useState("");
   const [linked, setLinked] = useState<string | null>(null);
-  const pending = useRef<string | null>(null);
+  const pending = useRef<{ key: string; fallback?: string } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   // A linked masjid is scrolled to once the pins and the time have placed it.
@@ -26,7 +26,10 @@ export function useFocusStatus(placed: boolean) {
   // Runs after every render: the target may not exist until this one.
   useEffect(() => {
     if (!pending.current) return;
-    visibleTarget(pending.current)?.focus();
+    const { key, fallback } = pending.current;
+    (
+      visibleTarget(key) ?? (fallback ? visibleTarget(fallback) : undefined)
+    )?.focus();
     pending.current = null;
   });
 
@@ -46,8 +49,8 @@ export function useFocusStatus(placed: boolean) {
       visibleTarget(key)?.focus();
     },
     /** Focus once the next render is on screen; null leaves focus alone. */
-    focusNext(key: string | null) {
-      if (key) pending.current = key;
+    focusNext(key: string | null, fallback?: string) {
+      if (key) pending.current = { key, fallback };
     },
     /** Scroll to and focus a linked masjid's row. */
     arriveAt: setLinked,
