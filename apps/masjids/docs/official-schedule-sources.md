@@ -56,8 +56,7 @@ Ramadan pages still showed 1447 (2026).
   wraps from 1 January into December. `check-drift.mjs` does not wrap, so it can report missing values in
   early January.
 - Keys use a 365-day year. In a leap year the app subtracts 1 from every day after day 59, so 28 and
-  29 February share key 59 and 1 March stays 60. `check-drift.mjs` does not do this; it matters from
-  29 February 2028.
+  29 February share key 59 and 1 March stays 60. The checker uses this mapping.
 - **The keys carry no year.** On 2026-12-13 the spring clock change sat at day 67 (8 March), the 2026 date;
   in 2027 it is day 73 (14 March). So keys after 31 December can be last year’s times. Use this feed only
   to 31 December, then read it again in January. `iqamasLastUpdatedAt` does not show which days changed.
@@ -78,4 +77,16 @@ Ramadan pages still showed 1447 (2026).
 
 ## Drift check
 
-`node scripts/check-drift.mjs [YYYY-MM-DD]` reads each record's shown iqama and Jumu‘ah times and compares them with the timetable its own source cites, when that source is on `timing.athanplus.com` or `themasjidapp.org`. It fetches each page once, reads only the day in question, and never writes a file. A difference, a page that cannot be read, or a feed without a value for a published prayer exits 1; Maghrib stored as `sunset` wording, and any record whose source is not on those hosts, is listed as not compared or skipped rather than passed. A feed value is a lead to recheck by hand, not a confirmed time.
+Run `node scripts/check-drift.mjs [YYYY-MM-DD]` from the app. It reads Athan+ for the selected day and checks The Masjid App even when the directory's times have expired. It writes nothing. Exit 1 means review a difference, hold or unreadable source.
+
+The checker reads one public page per mapped masjid in `scripts/masjid-app.mjs`. It also recognizes numeric prayer URLs cited in records. When checking official websites, follow new widget links and verify the publisher, address and campus before using a schedule. Report new mappings for review separately from data updates.
+
+- Compare current Friday starts or iqamas according to the record's label. Confirm the label on the official site.
+- Review changed or uncovered iqama periods through the earliest of 62 days ahead, the day before a clock change and 31 December. Missing days stop the scan. Preserve sunset wording and check it separately.
+- Treat HOLD values as leads only. Confirm the year, dates and values independently before updating any record. Never publish times for a coming-soon location.
+
+### Finding new schedules
+
+The same command checks a small set of public profiles around Tampa Bay and deduplicates their nearby listings by numeric ID. A CANDIDATE means the listing has iqama data. Verify the link from the masjid's website, current location and times before adding a mapping. Nearby results are limited, so keep checking official sites too. If the widget shows an old date, the checker can compare a current profile with the same ID and reports the alternate URL.
+
+On 18 December 2026, additional listings including Abu Bakr, Al-Qassam, Brandon, Gunn Highway, TMC, Dunedin and Masjid Umar had no published iqamas. The Pinellas County listing had an older address. Keep existing official sources until new schedules can be confirmed.
