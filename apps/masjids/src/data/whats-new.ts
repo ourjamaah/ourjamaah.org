@@ -14,6 +14,11 @@ export const CHANGES: Change[] = [
   {
     date: "2026-12-18",
     kind: "fixed",
+    text: "A masjid whose next time is not confirmed now looks like the rest of the list, with “Check with the masjid” in place of the time and its schedule one tap away.",
+  },
+  {
+    date: "2026-12-18",
+    kind: "fixed",
     text: "The page no longer jumps while it loads. Opening the sun arc plays the sun’s path up to now, and pinned cards glide into place.",
   },
   {

@@ -19,7 +19,14 @@ import {
 } from "@/components/ui/table";
 import type { Masjid } from "@/lib/masjid-schema";
 import { jumuahLead, PRAYERS, type Schedule } from "@/lib/schedule";
-import { markerFor, shownFor, type Shown, type View } from "@/lib/shown";
+import {
+  markerFor,
+  shownFor,
+  type Shown,
+  type Venue,
+  type View,
+} from "@/lib/shown";
+import { CHECK } from "@/lib/wording";
 import { formatTime, type Now } from "@/lib/time";
 import type { Upcoming } from "@/lib/upcoming";
 import { cn } from "@/lib/utils";
@@ -116,16 +123,21 @@ function UpcomingRow({
   schedule,
   event,
   view,
-}: Row & { event: Upcoming; view: View }) {
-  const label =
-    view === "jumuah"
+  venue,
+}: Row & { event: Upcoming | null; view: View; venue?: Venue }) {
+  // No confirmed next time (a Friday whose Jumu‘ah has expired): same row, no time to show.
+  const label = !event
+    ? schedule.next.kind === "unconfirmed" && schedule.next.what === "Jumu‘ah"
+      ? "Jumu‘ah time unconfirmed"
+      : "Next time unconfirmed"
+    : view === "jumuah"
       ? schedule.jumuah?.timeIs
         ? jumuahLead(schedule.jumuah.timeIs)
         : ""
       : event.label;
   const status =
-    event.when === "Tomorrow" || event.when === "Now" ? event.when : "";
-  const clock = event.time.endsWith("M");
+    event?.when === "Tomorrow" || event?.when === "Now" ? event.when : "";
+  const clock = Boolean(event?.time.endsWith("M"));
   return (
     <>
       <div className="flex items-center gap-1 @max-[21rem]/directory:gap-0">
@@ -144,7 +156,7 @@ function UpcomingRow({
             </span>
             <PlaceLine
               masjid={masjid}
-              venue={event.venue}
+              venue={venue}
               miles={miles}
               className="flex-wrap @max-[21rem]/directory:text-[0.75rem]"
               areaClassName="whitespace-normal"
@@ -157,7 +169,11 @@ function UpcomingRow({
                 clock ? "text-xl" : "text-base",
               )}
             >
-              {clock ? (
+              {!event ? (
+                <span className="font-sans text-sm text-muted-foreground">
+                  {CHECK}
+                </span>
+              ) : clock ? (
                 <>
                   {event.time.slice(0, -3)}{" "}
                   <span className="font-sans text-xs">
@@ -173,9 +189,9 @@ function UpcomingRow({
             </span>
           </span>
         </CollapsibleTrigger>
-        <Directions masjid={masjid} venue={event.venue} iconOnly quiet />
+        <Directions masjid={masjid} venue={venue} iconOnly quiet />
       </div>
-      {event.venue && (
+      {event?.venue && (
         <p className="text-sm font-semibold">At {event.venue.name}</p>
       )}
     </>
@@ -207,7 +223,7 @@ export function MasjidTable({
   const caption = view === "daily" ? "Daily iqama times" : "Jumu‘ah times";
   const sticky = "sticky left-0 z-10";
 
-  function mobileList(items: Row[], title: string) {
+  function mobileList(items: Row[], title: string, past = false) {
     return (
       <Card
         render={<ul aria-label={title} />}
@@ -222,6 +238,7 @@ export function MasjidTable({
           const shown = shownFor(masjid, schedule, view);
           const marker = markerFor(now, shown, "times");
           const pinned = pins.includes(masjid.id);
+          const compact = !contactsOnly && !past;
           return (
             <Collapsible
               key={masjid.id}
@@ -230,10 +247,10 @@ export function MasjidTable({
               render={<li />}
               className={cn(
                 "flex flex-col gap-1 px-3 py-2.5",
-                row.event && "pr-1 @max-[21rem]/directory:pl-2",
+                compact && "pr-1 @max-[21rem]/directory:pl-2",
               )}
             >
-              {contactsOnly || !row.event ? (
+              {!compact ? (
                 <>
                   {/* The icons overlay the button's first line, so the location keeps the full width. */}
                   <div className="relative">
@@ -277,7 +294,12 @@ export function MasjidTable({
                   )}
                 </>
               ) : (
-                <UpcomingRow {...row} event={row.event} view={view} />
+                <UpcomingRow
+                  {...row}
+                  event={row.event ?? null}
+                  view={view}
+                  venue={row.event ? row.event.venue : shown.venue}
+                />
               )}
               {shown.change && (
                 <p className="text-sm font-semibold">{shown.change}</p>
@@ -287,10 +309,10 @@ export function MasjidTable({
               )}
               <CollapsibleContent>
                 <div className="rounded-lg bg-background p-3">
-                  {row.event && (
+                  {compact && (
                     <div className="mb-3 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-x-2 text-sm">
-                        <span>{row.event.when}</span>
+                        <span>{row.event?.when}</span>
                         <PinButton
                           masjid={masjid}
                           pinned={pinned}
@@ -341,7 +363,8 @@ export function MasjidTable({
             />
           </button>
           <div id="earlier-services" hidden={!earlier.expanded}>
-            {earlier.expanded && mobileList(earlier.rows, "Earlier today")}
+            {earlier.expanded &&
+              mobileList(earlier.rows, "Earlier today", true)}
           </div>
         </div>
       )}
