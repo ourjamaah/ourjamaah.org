@@ -181,8 +181,8 @@ export function PinnedCard({
                 data-key={FOCUS.row(masjid.id)}
                 className="group/details flex min-h-11 w-full items-center gap-3 rounded-md text-left"
               >
-                <span className="shrink-0 rounded-md bg-card text-card-foreground @max-[15rem]/hero:hidden">
-                  <MasjidMark masjid={masjid} />
+                <span className="shrink-0 rounded-md bg-card text-card-foreground">
+                  <MasjidMark masjid={masjid} variant="pinned" />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span id={headingId} className="block">

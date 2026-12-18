@@ -1,14 +1,24 @@
 import { MosqueIcon } from "lucide-react";
 import type { Masjid } from "@/lib/masjid-schema";
 
-export function MasjidMark({ masjid }: { masjid: Masjid }) {
+const sizes = { upcoming: 32, list: 44, pinned: 48, detail: 64 } as const;
+
+export function MasjidMark({
+  masjid,
+  variant = "list",
+}: {
+  masjid: Masjid;
+  variant?: keyof typeof sizes;
+}) {
+  const size = sizes[variant];
   if (!masjid.logo) {
     return (
       <span
         aria-hidden="true"
-        className="grid size-11 shrink-0 place-items-center rounded-sm bg-muted text-muted-foreground"
+        style={{ width: size, height: size }}
+        className="grid shrink-0 place-items-center rounded-sm bg-muted text-primary"
       >
-        <MosqueIcon className="size-6" />
+        <MosqueIcon size={size / 2} />
       </span>
     );
   }
@@ -17,9 +27,10 @@ export function MasjidMark({ masjid }: { masjid: Masjid }) {
     <img
       src={`/masjid-logos/${masjid.logo}.png`}
       alt=""
-      width={44}
-      height={44}
-      className="size-11 shrink-0 rounded-sm bg-logo-tile object-contain brightness-(--logo-brightness)"
+      style={{ width: size, height: size }}
+      width={size}
+      height={size}
+      className="shrink-0 rounded-sm bg-logo-tile object-contain brightness-(--logo-brightness)"
     />
   );
 }
