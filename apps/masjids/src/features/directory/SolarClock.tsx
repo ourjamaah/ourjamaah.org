@@ -126,12 +126,12 @@ export function SolarClock({
       <CollapsibleTrigger className="group/sun w-full min-h-11 cursor-pointer rounded-lg px-3 py-2 text-left hover:bg-sky-foreground/5">
         <span className="flex flex-wrap items-center gap-2 sm:gap-5">
           <span className="min-w-0 flex-1 basis-28 wrap-break-word">
-            <span className="flex items-center gap-1.5 text-xs font-semibold text-sky-muted">
+            <span className="flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-sky-muted">
               <HeaderIcon
                 aria-hidden="true"
                 className="size-4 shrink-0 text-sky-sun"
               />
-              Calculated for {local ? "your location" : "Tampa"}
+              {local ? "Calculated near you" : "Calculated for Tampa"}
             </span>
             <span className="mt-1 block text-balance text-base leading-tight sm:font-heading font-semibold text-sky-sun tabular-nums sm:text-xl">
               {!data
@@ -159,9 +159,9 @@ export function SolarClock({
       <CollapsibleContent>
         <SkyChart data={data} motion={motion} />
         <div className="mt-1 border-t border-sky-muted/25 px-2 pt-2 pb-2 sm:px-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs text-sky-muted">
-              {local ? "Your location · device time zone" : "Tampa, Florida"}
+          <div className="flex items-center justify-between gap-2">
+            <p className="min-w-0 truncate text-xs text-sky-muted">
+              {local ? "Your location" : "Tampa, Florida"}
               {data && ` · ${formatDate(data.date)}`}
             </p>
             <Button
@@ -169,7 +169,7 @@ export function SolarClock({
               size="touch"
               onClick={switchPlace}
               disabled={finding}
-              className="text-sky-foreground hover:bg-sky-foreground/10 hover:text-sky-foreground"
+              className="shrink-0 text-sky-foreground hover:bg-sky-foreground/10 hover:text-sky-foreground"
             >
               {finding ? (
                 // The button's own label says what is happening.
