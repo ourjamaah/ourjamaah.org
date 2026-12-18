@@ -11,12 +11,13 @@
   "nameSource": "https://www.dunedinmasjid.org/",
   "website": "https://www.dunedinmasjid.org/",
   "jumuah": {
+    "timeIs": "khutbah",
     "times": ["13:30"],
     "source": {
-      "label": "Al-Salam Mosque website",
-      "url": "https://www.dunedinmasjid.org/"
+      "label": "Al-Salam Mosque prayer services",
+      "url": "https://www.dunedinmasjid.org/services/1/masjid-al-salaam-prayer-services"
     },
-    "checked": "2026-12-13"
+    "checked": "2026-12-18"
   },
   "address": "1218 New York Ave, Dunedin, FL 34698",
   "location": {
