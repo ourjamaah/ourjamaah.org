@@ -132,15 +132,13 @@ function UpcomingRow({
           className="group/row flex min-h-14 min-w-0 flex-1 basis-40 flex-wrap items-center gap-x-2 gap-y-1 text-left"
         >
           <span className="flex w-[5.25rem] shrink-0 flex-col">
-            <span className="font-heading text-xl font-semibold leading-tight tracking-tight tabular-nums">
+            <span className="font-heading text-xl font-semibold leading-tight tracking-tight tabular-nums text-primary">
               {event.time.split(" ")[0]}{" "}
               <span className="font-sans text-xs font-semibold">
                 {event.time.split(" ").slice(1).join(" ")}
               </span>
             </span>
-            <span className="text-xs font-semibold text-primary">
-              {event.when}
-            </span>
+            <span className="text-xs text-muted-foreground">{event.when}</span>
           </span>
           <span className="min-w-0 flex-1 basis-20 wrap-anywhere">
             <span className="block font-bold">
@@ -156,7 +154,7 @@ function UpcomingRow({
               miles={miles}
               areaClassName="whitespace-normal"
             />
-            <span className="block text-xs font-semibold text-primary">
+            <span className="block text-xs font-semibold text-foreground">
               {event.label}
             </span>
           </span>

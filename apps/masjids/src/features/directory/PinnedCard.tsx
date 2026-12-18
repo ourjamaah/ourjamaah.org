@@ -176,7 +176,6 @@ export function PinnedCard({
         )}
         <div className="mt-4 flex w-full flex-wrap items-center justify-between gap-2">
           <div className="min-w-0 flex-1 basis-40">
-            {" "}
             <h3 className="w-full font-heading text-xl font-bold">
               <CollapsibleTrigger
                 data-key={FOCUS.row(masjid.id)}
@@ -206,7 +205,7 @@ export function PinnedCard({
               className="text-sm text-sky-muted"
               areaClassName="whitespace-normal"
             />
-          </div>{" "}
+          </div>
           <a
             className={cn(
               buttonVariants({ size: "touch" }),

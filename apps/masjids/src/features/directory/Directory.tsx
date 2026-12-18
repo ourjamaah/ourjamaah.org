@@ -288,13 +288,12 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
               </p>
             </div>
             <div className="mt-2 flex flex-wrap items-center gap-2">
-              {" "}
               <Button
                 variant="toggle"
                 size="touch"
                 data-key={FOCUS.nearest}
                 aria-pressed={nearest.on}
-                className="text-sm font-semibold"
+                className="text-sm font-semibold aria-pressed:bg-primary aria-pressed:text-primary-foreground"
                 onClick={nearest.toggle}
               >
                 {nearest.finding ? (
@@ -314,7 +313,8 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
                 <Button
                   variant="toggle"
                   size="touch"
-                  className="text-sm"
+                  className="text-sm font-semibold aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+                  data-key={FOCUS.later}
                   aria-pressed={later}
                   onClick={() => setLater(!later)}
                 >
@@ -356,7 +356,10 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
               <Button
                 variant="link"
                 size="touch"
-                onClick={() => setLater(false)}
+                onClick={() => {
+                  setLater(false);
+                  feedback.focusNext(FOCUS.later);
+                }}
               >
                 Show all times
               </Button>

@@ -173,8 +173,8 @@ icons (Directions, Pin) are not green.
 - **Facebook** (`facebook`, `facebook-foreground`): Facebook's logo only.
 - **Logo tile** (`logo-tile`): a small tile behind each masjid logo. Transparent in light mode;
   white in dark mode so dark lettering stays readable. Dark mode also dims logos to 84% brightness.
-- **Sun chart** (`sky*`, `sun-*`, `sky-night`, `night-*`, `moon`, `dusk`): the sun panel and nothing
-  else. By night it uses a deeper sky.
+- **Sky** (`sky`, `sky-foreground`, `sky-muted`, `sky-sun`) supports the pinned prayer card and the solar panel. The night, moon, dusk and ray tokens belong to the chart.
+- **Map** follows the same saved or system preference. OpenFreeMap supplies Positron for light mode and Dark for dark mode. Markers use the primary and card tokens with a two-tone focus outline.
 
 ### Status
 

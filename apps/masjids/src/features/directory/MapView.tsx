@@ -95,8 +95,10 @@ export default function MapView({
           ref={mapRef}
           center={[-82.38, 28.1]}
           zoom={9.7}
-          theme="light"
-          styles={{ light: "https://tiles.openfreemap.org/styles/positron" }}
+          styles={{
+            dark: "https://tiles.openfreemap.org/styles/dark",
+            light: "https://tiles.openfreemap.org/styles/positron",
+          }}
           cooperativeGestures
         >
           <MapControls position="top-right" className="[&_button]:size-11" />
@@ -166,7 +168,11 @@ export default function MapView({
             <div className="flex flex-wrap gap-1">
               <Directions
                 masjid={active.masjid}
-                venue={activeShown.venue}
+                venue={
+                  active.schedule.next.kind === "jumuah"
+                    ? active.schedule.jumuah?.venue
+                    : activeShown.venue
+                }
                 prominent
               />
               <PinButton
