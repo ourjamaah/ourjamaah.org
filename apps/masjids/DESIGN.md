@@ -337,7 +337,7 @@ with `--diff` before overwriting one, so those adjustments are not lost.
 
 Use the marks published by the organizations below. Keep the visible masjid name beside each mark.
 Use the event organizer’s mark for USF Jumu‘ah. A listing without a logo, such as Omar or Abu
-Bakr, shows a mosque icon in a muted tile of the same size.
+Bakr, shows a green mosque icon in a muted tile of the same size. Marks are 32px in upcoming rows, 44px in regular listings, 48px on pinned cards and 64px on individual pages.
 
 | Listing | Source |
 | --- | --- |
@@ -347,3 +347,11 @@ Bakr, shows a mosque icon in a muted tile of the same size.
 | Daarusalam | [Islamic Society of New Tampa](https://www.newtampamasjid.org/) |
 | IC of Wesley Chapel | [Islamic Community of Wesley Chapel](https://icwc.us/) |
 | An-Noor | [Masjid An-Noor](https://www.wesleychapelmasjid.org/) |
+| Al-Salaam | [www.dunedinmasjid.org](https://www.dunedinmasjid.org/) |
+| Al-Sunnah | [isspmosque.com](https://isspmosque.com/) |
+| Brandon Masjid | [www.brandonmasjid.org](https://www.brandonmasjid.org/) |
+| ISPC | [www.ispcfl.org](https://www.ispcfl.org/) |
+| ISRA | [www.isramasjid.org](https://www.isramasjid.org/) |
+| ISSB | [issb.net](https://issb.net/) |
+| JSMC | [www.jsmctampa.org](https://www.jsmctampa.org/) |
+| Gunn Highway | [www.tampamasjid.org](https://www.tampamasjid.org/) |

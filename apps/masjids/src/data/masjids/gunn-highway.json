@@ -3,6 +3,7 @@
   "name": "Gunn Highway",
   "aliases": ["Islamic Center of Gunn Highway"],
   "area": "Tampa",
+  "logo": "gunn-highway",
   "website": "https://www.tampamasjid.org/",
   "jumuah": {
     "times": ["13:45"],

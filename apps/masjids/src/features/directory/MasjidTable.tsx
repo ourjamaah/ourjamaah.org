@@ -129,7 +129,7 @@ function UpcomingRow({
       <div className="flex flex-wrap items-center gap-x-1">
         <CollapsibleTrigger
           data-key={FOCUS.row(masjid.id)}
-          className="group/row flex min-h-14 min-w-0 flex-1 basis-40 flex-wrap items-center gap-x-2 gap-y-1 text-left"
+          className="group/row flex min-h-14 min-w-0 flex-1 basis-56 flex-wrap items-center gap-x-2 gap-y-1 text-left"
         >
           <span className="flex w-[5.25rem] shrink-0 flex-col">
             <span className="font-heading text-xl font-semibold leading-tight tracking-tight tabular-nums text-primary">
@@ -140,6 +140,7 @@ function UpcomingRow({
             </span>
             <span className="text-xs text-muted-foreground">{event.when}</span>
           </span>
+          <MasjidMark masjid={masjid} variant="upcoming" />
           <span className="min-w-0 flex-1 basis-20 wrap-anywhere">
             <span className="block font-bold">
               {masjid.name}{" "}
