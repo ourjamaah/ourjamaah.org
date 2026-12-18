@@ -15,7 +15,7 @@ import { formatMiles } from "@/lib/distance";
 import { directionsUrl, masjidPath, masjidUrl, reportUrl } from "@/lib/links";
 import type { Masjid } from "@/lib/masjid-schema";
 import { jumuahLead, type Schedule } from "@/lib/schedule";
-import type { Shown, Venue, View } from "@/lib/shown";
+import type { Venue, View } from "@/lib/shown";
 import { formatDate } from "@/lib/time";
 import { cn } from "@/lib/utils";
 import { JUMUAH_ONLY } from "@/lib/wording";
@@ -71,22 +71,20 @@ export function Directions({
  */
 export function PlaceLine({
   masjid,
-  shown,
+  venue,
   miles,
-  view,
   className,
   areaClassName,
 }: {
   masjid: Masjid;
-  shown: Shown;
+  venue?: Venue;
   miles?: number;
-  view: View;
   className?: string;
   areaClassName?: string;
 }) {
   if (!masjid.area && miles === undefined) return null;
   // Distance is to the masjid's map point, which is not where an off-site Jumu‘ah meets.
-  const to = view === "jumuah" && shown.venue ? " to masjid" : "";
+  const to = venue ? " to masjid" : "";
   return (
     <span
       className={cn(

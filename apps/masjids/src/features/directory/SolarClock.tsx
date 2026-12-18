@@ -143,9 +143,9 @@ export function SolarClock({
             className="size-4 shrink-0 group-aria-expanded/sun:rotate-180"
           />
         </span>
-        <SkyChart data={data} motion={motion} />
       </CollapsibleTrigger>
       <CollapsibleContent>
+        <SkyChart data={data} motion={motion} />
         <div className="mt-1 border-t border-sky-muted/25 px-2 pt-2 pb-2 sm:px-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-xs text-sky-muted">

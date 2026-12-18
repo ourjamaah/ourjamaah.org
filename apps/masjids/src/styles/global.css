@@ -521,13 +521,14 @@
   overflow: clip !important;
 }
 
-/* The map stays light in both themes, so marker focus uses the constant brand green. */
+/* A contrasting halo keeps focus visible over roads and labels in either map style. */
 .maplibregl-marker :focus-visible {
-  outline-color: var(--brand);
+  outline-color: var(--ring);
+  box-shadow: 0 0 0 6px var(--background);
 }
 
 /* MapLibre swaps the outline for a faint ring. Outline the box, inside its own background:
-   dark mode inverts the button, and the dark ring colour is faint on the light map. */
+   the button is inverted in dark mode. */
 .maplibregl-ctrl-attrib:has(> .maplibregl-ctrl-attrib-button:focus-visible) {
   outline: 3px solid var(--ring);
   outline-offset: -3px;

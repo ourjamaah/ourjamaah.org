@@ -14,6 +14,11 @@ export const CHANGES: Change[] = [
   {
     date: "2026-12-18",
     kind: "improved",
+    text: "Compare upcoming prayers in time order, filter for a later start and pin a masjid to see its next prayer first. The map now follows your light or dark theme.",
+  },
+  {
+    date: "2026-12-18",
+    kind: "improved",
     text: "Confirmed times appear first. Open Other masjids for directions and links, or search for any masjid.",
   },
   {

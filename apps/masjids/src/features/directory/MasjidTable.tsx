@@ -21,6 +21,7 @@ import type { Masjid } from "@/lib/masjid-schema";
 import { PRAYERS, type Schedule } from "@/lib/schedule";
 import { markerFor, shownFor, type Shown, type View } from "@/lib/shown";
 import { formatTime, type Now } from "@/lib/time";
+import type { Upcoming } from "@/lib/upcoming";
 import { cn } from "@/lib/utils";
 import {
   ArabicName,
@@ -41,6 +42,7 @@ export interface Row {
   schedule: Schedule;
   /** Straight-line miles from the visitor, only while sorted by distance */
   miles?: number;
+  event?: Upcoming | null;
 }
 
 /** The Jumu‘ah column already says Jumu‘ah, so only the daily view names a Jumu‘ah-only masjid. */
@@ -108,6 +110,75 @@ function RowDetail({ masjid, schedule, view }: Row & { view: View }) {
   );
 }
 
+function UpcomingRow({
+  masjid,
+  schedule,
+  miles,
+  event,
+  shown,
+  pinned,
+  onPin,
+}: Row & {
+  event: Upcoming;
+  shown: Shown;
+  pinned: boolean;
+  onPin: () => void;
+}) {
+  return (
+    <>
+      <div className="flex flex-wrap items-center gap-x-1">
+        <CollapsibleTrigger
+          data-key={FOCUS.row(masjid.id)}
+          className="group/row flex min-h-14 min-w-0 flex-1 basis-40 flex-wrap items-center gap-x-2 gap-y-1 text-left"
+        >
+          <span className="flex w-[5.25rem] shrink-0 flex-col">
+            <span className="font-heading text-xl font-semibold leading-tight tracking-tight tabular-nums text-primary">
+              {event.time.split(" ")[0]}{" "}
+              <span className="font-sans text-xs font-semibold">
+                {event.time.split(" ").slice(1).join(" ")}
+              </span>
+            </span>
+            <span className="text-xs text-muted-foreground">{event.when}</span>
+          </span>
+          <span className="min-w-0 flex-1 basis-20 wrap-anywhere">
+            <span className="block font-bold">
+              {masjid.name}{" "}
+              <ChevronDownIcon
+                aria-hidden="true"
+                className="inline size-3.5 text-subtle-foreground group-aria-expanded/row:rotate-180"
+              />
+            </span>
+            <PlaceLine
+              masjid={masjid}
+              venue={event.venue}
+              miles={miles}
+              areaClassName="whitespace-normal"
+            />
+            <span className="block text-xs font-semibold text-foreground">
+              {event.label}
+            </span>
+          </span>
+        </CollapsibleTrigger>
+        <div className="ml-auto flex items-center">
+          <Directions masjid={masjid} venue={event.venue} iconOnly />
+          <PinButton masjid={masjid} pinned={pinned} onPin={onPin} iconOnly />
+        </div>
+      </div>
+      {event.venue && (
+        <p className="text-sm font-semibold">At {event.venue.name}</p>
+      )}
+      {shown.times === "jumuah" &&
+        schedule.jumuah &&
+        schedule.jumuah.times.length > 1 && (
+          <p className="text-sm text-muted-foreground">
+            All services · {schedule.jumuah.times.map(formatTime).join(" · ")}
+          </p>
+        )}
+      <MasjidNote masjid={masjid} />
+    </>
+  );
+}
+
 export function MasjidTable({
   rows,
   contactsOnly = false,
@@ -152,48 +223,59 @@ export function MasjidTable({
               open={open}
               onOpenChange={() => onToggle(masjid.id)}
               render={<li />}
-              className="flex flex-col gap-2 px-3 py-3"
+              className="flex flex-col gap-1 px-3 py-2.5"
             >
-              {/* The icons overlay the button's first line, so the location keeps the full width. */}
-              <div className="relative">
-                <CollapsibleTrigger
-                  className="group/row flex w-full flex-col items-stretch gap-1 text-left font-semibold"
-                  data-key={FOCUS.row(masjid.id)}
-                >
-                  <span className={HEAD.list.row}>
-                    <HeadName masjid={masjid} size="list" />
-                  </span>
-                  <PlaceLine
-                    masjid={masjid}
-                    shown={shown}
-                    miles={row.miles}
-                    view={view}
-                    areaClassName="group-aria-expanded/row:whitespace-normal"
-                  />
-                  <MasjidNote masjid={masjid} />
-                </CollapsibleTrigger>
-                {/* With enlarged text there is no room beside the name. */}
-                <HeadActions
-                  masjid={masjid}
-                  size="list"
-                  venue={shown.venue}
+              {contactsOnly || !row.event ? (
+                <>
+                  {/* The icons overlay the button's first line, so the location keeps the full width. */}
+                  <div className="relative">
+                    <CollapsibleTrigger
+                      className="group/row flex w-full flex-col items-stretch gap-1 text-left font-semibold"
+                      data-key={FOCUS.row(masjid.id)}
+                    >
+                      <span className={HEAD.row}>
+                        <HeadName masjid={masjid} />
+                      </span>
+                      <PlaceLine
+                        masjid={masjid}
+                        venue={shown.venue}
+                        miles={row.miles}
+                        areaClassName="group-aria-expanded/row:whitespace-normal"
+                      />
+                      <MasjidNote masjid={masjid} />
+                    </CollapsibleTrigger>
+                    {/* With enlarged text there is no room beside the name. */}
+                    <HeadActions
+                      masjid={masjid}
+
+                      venue={shown.venue}
+                      pinned={pinned}
+                      onPin={() => onPin(masjid.id)}
+                    />
+                  </div>
+                  {contactsOnly && !masjid.comingSoon ? (
+                    masjid.jumuahOnly && <p className="text-sm">Jumu‘ah only</p>
+                  ) : shown.times === "daily" ? (
+                    <DailyGrid daily={schedule.daily} />
+                  ) : (
+                    <p className="text-sm">
+                      <JumuahOrCheck
+                        masjid={masjid}
+                        schedule={schedule}
+                        shown={shown}
+                        prefixed={namesJumuahOnly(masjid, view)}
+                      />
+                    </p>
+                  )}
+                </>
+              ) : (
+                <UpcomingRow
+                  {...row}
+                  event={row.event}
+                  shown={shown}
                   pinned={pinned}
                   onPin={() => onPin(masjid.id)}
                 />
-              </div>
-              {contactsOnly && !masjid.comingSoon ? (
-                masjid.jumuahOnly && <p className="text-sm">Jumu‘ah only</p>
-              ) : shown.times === "daily" ? (
-                <DailyGrid daily={schedule.daily} />
-              ) : (
-                <p className="text-sm">
-                  <JumuahOrCheck
-                    masjid={masjid}
-                    schedule={schedule}
-                    shown={shown}
-                    prefixed={namesJumuahOnly(masjid, view)}
-                  />
-                </p>
               )}
               {shown.change && (
                 <p className="text-sm font-semibold">{shown.change}</p>
@@ -203,6 +285,20 @@ export function MasjidTable({
               )}
               <CollapsibleContent>
                 <div className="rounded-lg bg-background p-3">
+                  {row.event && (
+                    <div className="mb-3">
+                      {shown.times === "daily" ? (
+                        <DailyGrid daily={schedule.daily} />
+                      ) : (
+                        <JumuahOrCheck
+                          masjid={masjid}
+                          schedule={schedule}
+                          shown={shown}
+                          prefixed={namesJumuahOnly(masjid, view)}
+                        />
+                      )}
+                    </div>
+                  )}
                   <RowDetail {...row} view={view} />
                 </div>
               </CollapsibleContent>
@@ -281,12 +377,18 @@ export function MasjidTable({
                           {masjid.name}
                           <PlaceLine
                             masjid={masjid}
-                            shown={shown}
+                            venue={row.event?.venue ?? shown.venue}
                             miles={row.miles}
-                            view={view}
                             className="block sm:text-sm"
                             areaClassName="whitespace-normal"
                           />
+                          {row.event && (
+                            <span className="block text-xs font-semibold whitespace-normal text-primary">
+                              {row.event.label} · {row.event.time}{" "}
+                              {row.event.when && "· " + row.event.when}
+                              {row.event.venue && " at " + row.event.venue.name}
+                            </span>
+                          )}
                           {shown.change && (
                             <span className="block font-semibold whitespace-normal">
                               {shown.change}
@@ -303,7 +405,10 @@ export function MasjidTable({
                     <Cells {...row} view={view} shown={shown} />
                     <TableCell className="pr-3 text-right">
                       <div className="flex justify-end">
-                        <Directions masjid={masjid} venue={shown.venue} />
+                        <Directions
+                          masjid={masjid}
+                          venue={row.event?.venue ?? shown.venue}
+                        />
                         <PinButton
                           masjid={masjid}
                           pinned={pinned}

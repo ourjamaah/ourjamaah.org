@@ -18,6 +18,8 @@ import type { Masjid } from "@/lib/masjid-schema";
 import { byDistance } from "@/lib/distance";
 import { FOCUS } from "@/lib/focus";
 import { readPins, writePins } from "@/lib/pins";
+import { upcoming } from "@/lib/upcoming";
+import { formatWeekdayDate } from "@/lib/time";
 import { scheduleFor } from "@/lib/schedule";
 import {
   closeSearch,
@@ -48,6 +50,7 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
   const { query, searchOpen, openId, pins } = visit;
   const [chosenView, setChosenView] = useState<View | null>(null);
   const [showOthers, setShowOthers] = useState(false);
+  const [later, setLater] = useState(false);
   const nearest = useNearest();
   const feedback = useFocusStatus(now !== null);
 
@@ -58,6 +61,7 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
       const id = linkedId(window.location.hash, ids);
       if (!id) return;
       setVisit((v) => openLinked(v, id));
+      setLater(false);
       feedback.arriveAt(id);
     };
     arrive();
@@ -74,13 +78,30 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
   const { searching, showSearch, pinned, rows } = listing(visit, all);
   const confirmed: Row[] = [];
   const others: Row[] = [];
+  const filtering = later && !searching && (view === "daily" || now?.friday);
   const dates: string[] = [];
   for (const row of rows) {
     const shown = shownFor(row.masjid, row.schedule, view);
     if (shown.times === "unconfirmed") others.push(row);
-    else confirmed.push(row);
+    else if (now) {
+      const event = upcoming(
+        row.masjid,
+        row.schedule,
+        view,
+        now,
+        filtering ? 30 : 0,
+      );
+      if (filtering && !event) continue;
+      confirmed.push({ ...row, event });
+    }
     if (shown.checked) dates.push(shown.checked);
   }
+  if (!nearest.here)
+    confirmed.sort(
+      (a, b) =>
+        (a.event?.rank ?? Number.MAX_SAFE_INTEGER) -
+        (b.event?.rank ?? Number.MAX_SAFE_INTEGER),
+    );
   const checked = checkedRange(dates);
   const linkedOrOpen = others.some(({ masjid }) => masjid.id === openId);
   const expanded = showOthers || linkedOrOpen;
@@ -97,6 +118,7 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
   };
 
   function search(value: string) {
+    setLater(false);
     setVisit(searchVisit(visit, value));
     feedback.sayLater(searchStatus(masjids, value));
   }
@@ -104,6 +126,7 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
   function pin(id: string, fromMap = false) {
     const masjid = masjids.find((m) => m.id === id);
     if (!masjid) return;
+    setLater(false);
     const next = pinVisit(visit, masjid, fromMap);
     // Unpinning moves focus to the same button in the directory.
     if (!fromMap && !searching && pins.includes(id)) {
@@ -119,30 +142,45 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <ToggleGroup
-        aria-label="Prayer schedule"
-        value={[view]}
-        // Pressing the active choice again must not leave neither selected.
-        onValueChange={([value]) => value && setChosenView(value as View)}
-        size="touch"
-        variant="underline"
-        className="w-full gap-4 rounded-none! border-b sm:w-fit"
-      >
-        {(
-          [
-            ["daily", "Daily"],
-            ["jumuah", "Jumu‘ah"],
-          ] as const
-        ).map(([value, label]) => (
-          <ToggleGroupItem key={value} value={value} className="flex-1">
-            {label}
-          </ToggleGroupItem>
-        ))}
-      </ToggleGroup>
+    <div className="flex flex-col gap-4 sm:gap-5">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 border-b">
+        <ToggleGroup
+          aria-label="Prayer schedule"
+          value={[view]}
+          // Pressing the active choice again must not leave neither selected.
+          onValueChange={([value]) => {
+            if (value) {
+              setChosenView(value as View);
+              setLater(false);
+            }
+          }}
+          size="touch"
+          variant="underline"
+          className="max-w-full flex-wrap gap-2 rounded-none!"
+        >
+          {(
+            [
+              ["daily", "Daily"],
+              ["jumuah", "Jumu‘ah"],
+            ] as const
+          ).map(([value, label]) => (
+            <ToggleGroupItem key={value} value={value} className="flex-1 px-2!">
+              {label}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+        {now && (
+          <span className="text-sm text-muted-foreground">
+            {formatWeekdayDate(now.date)}
+          </span>
+        )}
+      </div>
       {now && pinned.length > 0 && (
         <section aria-labelledby="pinned-heading" className="space-y-3">
-          <h2 id="pinned-heading" className="text-base font-semibold">
+          <h2
+            id="pinned-heading"
+            className="font-heading text-xl font-semibold"
+          >
             Pinned masjids
           </h2>
           <div className="grid gap-3 md:grid-cols-2">
@@ -160,8 +198,6 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
           </div>
         </section>
       )}
-
-      <SolarClock location={nearest} />
 
       <AreaMap
         rows={all}
@@ -242,15 +278,22 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
         <div className="flex flex-col gap-4">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-              <h2 className="text-lg font-semibold tracking-tight">
-                {view === "daily" ? "Daily iqama times" : "Jumu‘ah times"}
+              <h2 className="font-heading text-2xl font-semibold tracking-tight">
+                {view === "daily" ? "Daily iqamas" : "Jumu‘ah"}
               </h2>
+              <p role="status" className="text-sm text-muted-foreground">
+                {confirmed.length}{" "}
+                {confirmed.length === 1 ? "masjid" : "masjids"} ·{" "}
+                {nearest.here ? "Nearest first" : "Earliest first"}
+              </p>
+            </div>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
               <Button
                 variant="toggle"
                 size="touch"
                 data-key={FOCUS.nearest}
                 aria-pressed={nearest.on}
-                className="font-semibold"
+                className="text-sm font-semibold aria-pressed:bg-primary aria-pressed:text-primary-foreground"
                 onClick={nearest.toggle}
               >
                 {nearest.finding ? (
@@ -266,6 +309,18 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
                 )}
                 Nearest
               </Button>
+              {!searching && (view === "daily" || now?.friday) && (
+                <Button
+                  variant="toggle"
+                  size="touch"
+                  className="text-sm font-semibold aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+                  data-key={FOCUS.later}
+                  aria-pressed={later}
+                  onClick={() => setLater(!later)}
+                >
+                  Starts in 30+ min
+                </Button>
+              )}
             </div>
             {/* Only a failure or an old position is shown: the button and the miles show the rest. */}
             <div
@@ -295,7 +350,22 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
           {confirmed.length > 0 && (
             <MasjidTable rows={confirmed} {...tableProps} />
           )}
-          {now && !searching && !confirmed.length && (
+          {filtering && !confirmed.length && (
+            <p className="text-sm">
+              No matching upcoming times.{" "}
+              <Button
+                variant="link"
+                size="touch"
+                onClick={() => {
+                  setLater(false);
+                  feedback.focusNext(FOCUS.later);
+                }}
+              >
+                Show all times
+              </Button>
+            </p>
+          )}
+          {now && !filtering && !searching && !confirmed.length && (
             <p className="text-sm text-muted-foreground">
               No confirmed {view === "daily" ? "daily iqama" : "Jumu‘ah"} times
               for these masjids yet.
@@ -323,7 +393,8 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
           )}
           {checked && (
             <p className="text-xs text-muted-foreground">
-              Times checked {checked}. Tap a masjid for its source.
+              Tampa time · Checked {checked}. Tap a masjid for its schedule and
+              source.
             </p>
           )}
           {now && others.length > 0 && (
@@ -340,7 +411,7 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
                     setShowOthers(!expanded);
                   }}
                 >
-                  Other masjids ({others.length})
+                  Times unconfirmed ({others.length})
                   <ChevronDownIcon
                     aria-hidden="true"
                     className="group-aria-expanded:rotate-180"
@@ -362,6 +433,7 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
           )}
         </div>
       )}
+      <SolarClock location={nearest} />
       <div className="py-2">
         <ShareButton className="w-full sm:w-fit" />
       </div>

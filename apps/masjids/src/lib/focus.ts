@@ -8,6 +8,7 @@ export const FOCUS = {
   searchInput: "directory-search-input",
   openSearch: "open-search",
   nearest: "nearest",
+  later: "later",
 } as const;
 
 /** The list and the table can both render a key; only one of them is on screen. */
