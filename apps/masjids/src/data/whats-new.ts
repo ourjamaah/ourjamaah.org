@@ -13,6 +13,11 @@ export interface Change {
 export const CHANGES: Change[] = [
   {
     date: "2026-12-18",
+    kind: "improved",
+    text: "Confirmed times appear first. Open Other masjids for directions and links, or search for any masjid.",
+  },
+  {
+    date: "2026-12-18",
     kind: "masjid",
     text: "Al-Salaam: the Friday time now shows when the khutbah begins.",
   },
