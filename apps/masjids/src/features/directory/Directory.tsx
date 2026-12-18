@@ -189,6 +189,7 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
           </span>
         )}
       </div>
+      <SolarClock location={nearest} />
       {now && pinned.length > 0 && (
         <section aria-labelledby="pinned-heading" className="space-y-3">
           <h2
@@ -473,7 +474,6 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
           )}
         </div>
       )}
-      <SolarClock location={nearest} />
       <div className="py-2">
         <ShareButton className="w-full sm:w-fit" />
       </div>
