@@ -201,9 +201,8 @@ export function PinnedCard({
             </h3>
             <PlaceLine
               masjid={masjid}
-              shown={{ ...shown, venue }}
+              venue={venue}
               miles={miles}
-              view={venue ? "jumuah" : view}
               className="text-sm text-sky-muted"
               areaClassName="whitespace-normal"
             />
