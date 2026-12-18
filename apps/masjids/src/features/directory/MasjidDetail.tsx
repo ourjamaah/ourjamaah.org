@@ -30,18 +30,24 @@ export function Directions({
   masjid,
   venue,
   prominent = false,
+  quiet = false,
   iconOnly = false,
 }: {
   masjid: Masjid;
   venue?: Venue;
   prominent?: boolean;
+  quiet?: boolean;
   iconOnly?: boolean;
 }) {
   return (
     <a
       className={cn(
         buttonVariants({
-          variant: prominent ? "default" : iconOnly ? "outline" : "ghost",
+          variant: prominent
+            ? "default"
+            : iconOnly && !quiet
+              ? "outline"
+              : "ghost",
           size: "touch",
         }),
         iconOnly

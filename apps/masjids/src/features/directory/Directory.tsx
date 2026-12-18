@@ -50,6 +50,7 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
   const { query, searchOpen, openId, pins } = visit;
   const [chosenView, setChosenView] = useState<View | null>(null);
   const [showOthers, setShowOthers] = useState(false);
+  const [showEarlier, setShowEarlier] = useState(false);
   const [later, setLater] = useState(false);
   const nearest = useNearest();
   const feedback = useFocusStatus(now !== null);
@@ -102,6 +103,11 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
         (a.event?.rank ?? Number.MAX_SAFE_INTEGER) -
         (b.event?.rank ?? Number.MAX_SAFE_INTEGER),
     );
+  const earlier =
+    view === "jumuah" && now?.friday && !searching
+      ? confirmed.filter((row) => !row.event)
+      : [];
+  const earlierOpen = earlier.some((row) => row.masjid.id === openId);
   const checked = checkedRange(dates);
   const linkedOrOpen = others.some(({ masjid }) => masjid.id === openId);
   const expanded = showOthers || linkedOrOpen;
@@ -111,6 +117,7 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
     openId,
     pins,
     onToggle: (id: string) => {
+      if (earlierOpen) setShowEarlier(true);
       if (linkedOrOpen && !searching) setShowOthers(true);
       setVisit(toggleOpen(visit, id));
     },
@@ -128,17 +135,24 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
     if (!masjid) return;
     setLater(false);
     const next = pinVisit(visit, masjid, fromMap);
-    // Unpinning moves focus to the same button in the directory.
+    // Reveal the group containing the unpinned masjid before restoring focus.
     if (!fromMap && !searching && pins.includes(id)) {
       const row = all.find((item) => item.masjid.id === id);
       if (row && shownFor(masjid, row.schedule, view).times === "unconfirmed")
         setShowOthers(true);
+      else if (
+        row &&
+        now?.friday &&
+        view === "jumuah" &&
+        !upcoming(masjid, row.schedule, view, now)
+      )
+        setShowEarlier(true);
     }
     setVisit(next.visit);
     writePins(next.visit.pins);
     feedback.say(next.status);
     // Pinning moves a masjid between the cards and the table; focus follows it.
-    feedback.focusNext(next.focus);
+    feedback.focusNext(next.focus, FOCUS.row(id));
   }
 
   return (
@@ -275,16 +289,27 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
       {rows.length === 0 && !searching ? (
         <p className="text-xs text-muted-foreground">Every masjid is pinned.</p>
       ) : (
-        <div className="flex flex-col gap-4">
+        <div className="@container/results flex flex-col gap-4">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
               <h2 className="font-heading text-2xl font-semibold tracking-tight">
                 {view === "daily" ? "Daily iqamas" : "Jumu‘ah"}
               </h2>
               <p role="status" className="text-sm text-muted-foreground">
-                {confirmed.length}{" "}
-                {confirmed.length === 1 ? "masjid" : "masjids"} ·{" "}
-                {nearest.here ? "Nearest first" : "Earliest first"}
+                {!searching && (
+                  <span className="@min-[42rem]/results:hidden">
+                    {confirmed.filter((row) => row.event).length} upcoming
+                  </span>
+                )}
+                <span
+                  className={
+                    searching ? undefined : "hidden @min-[42rem]/results:inline"
+                  }
+                >
+                  {confirmed.length}{" "}
+                  {confirmed.length === 1 ? "masjid" : "masjids"} ·{" "}
+                  {nearest.here ? "Nearest first" : "Earliest first"}
+                </span>
               </p>
             </div>
             <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -348,7 +373,22 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
             </div>
           </div>
           {confirmed.length > 0 && (
-            <MasjidTable rows={confirmed} {...tableProps} />
+            <MasjidTable
+              rows={confirmed}
+              {...tableProps}
+              earlier={
+                earlier.length
+                  ? {
+                      rows: earlier,
+                      expanded: showEarlier || earlierOpen,
+                      toggle: () => {
+                        if (earlierOpen) setVisit({ ...visit, openId: null });
+                        setShowEarlier(!(showEarlier || earlierOpen));
+                      },
+                    }
+                  : undefined
+              }
+            />
           )}
           {filtering && !confirmed.length && (
             <p className="text-sm">

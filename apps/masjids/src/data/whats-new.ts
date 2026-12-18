@@ -13,6 +13,11 @@ export interface Change {
 export const CHANGES: Change[] = [
   {
     date: "2026-12-18",
+    kind: "improved",
+    text: "On phones, tap an upcoming prayer to see the countdown, full schedule, notes and Pin. Earlier Friday services are grouped under Earlier today.",
+  },
+  {
+    date: "2026-12-18",
     kind: "new",
     text: "Pinned masjids show a different scene each week. The sky changes with the next prayer, with special artwork for Ramadan, Eid and the first days of Dhul Hijjah.",
   },
