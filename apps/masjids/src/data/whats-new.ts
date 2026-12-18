@@ -13,6 +13,11 @@ export interface Change {
 export const CHANGES: Change[] = [
   {
     date: "2026-12-18",
+    kind: "fixed",
+    text: "The page no longer jumps while it loads. Opening the sun arc plays the sun’s path up to now, and pinned cards glide into place.",
+  },
+  {
+    date: "2026-12-18",
     kind: "improved",
     text: "See the sun or night arc above the masjid list. Tap it for the full chart and calculated prayer starts.",
   },

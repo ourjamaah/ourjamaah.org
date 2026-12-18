@@ -299,7 +299,10 @@ with `--diff` before overwriting one, so those adjustments are not lost.
 - **Spinner**: inside Nearest and Use my location while they work.
 - **Skeleton**: the box behind "Loading map…".
 - **Collapsible**: pinned masjid and narrow-list row whose arrow and name open details in place,
-  and the sun panel. The height eases open; reduced motion skips it.
+  and the sun panel. The height eases open on one ease-out curve (`--ease-out-expo`) and fades;
+  reduced motion keeps only the fade. Opening the sun panel replays the sun's glide to now, and its
+  compact arc keeps its room while open so the heading never rewraps. Pinned cards hold their room
+  before the first paint and glide when one is pinned or unpinned.
 - **Table**: row header is a disclosure button; `containerProps` names the scrolling region.
 - **Empty**: no search results and the missing page.
 
