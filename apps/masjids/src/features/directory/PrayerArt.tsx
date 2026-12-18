@@ -1,4 +1,5 @@
 import { useId } from "react";
+import type { Masjid } from "@/lib/masjid-schema";
 import type { PRAYERS } from "@/lib/schedule";
 
 type Prayer = (typeof PRAYERS)[number];
@@ -92,6 +93,137 @@ function Lanterns() {
   );
 }
 
+function Ramadan() {
+  return (
+    <g>
+      <path
+        fill="var(--sky)"
+        d="M10 99V85h14v-7h13v10h9V72h4v9h9v18Zm96 0V78h9V64h5v20h9V71h5v10h16v18Z"
+      />
+      <path d="M12 100V91h20v-5h23V73h7V57h-2v-4h3l2-11 2 11h3v4h-2v16h7v-4h36v14h10v6h28v11ZM76 68c-3-12 13-16 17-24 5 8 20 12 17 24Z" />
+      <path
+        fill="var(--sky-sun)"
+        d="M88 98V83q0-4 5-7 5 3 5 7v15Zm-9-7v-9l2-3 2 3v9zm24 0v-9l2-3 2 3v9zM45 34a17 17 0 1 0 14 27 17 17 0 0 1-14-27Z"
+      />
+      <path stroke="var(--sky-sun)" d="M43 0v35m72-35v34M76 69h34" />
+      <path fill="var(--sky-sun)" d="m115 30 2 6 6 2-6 2-2 6-2-6-6-2 6-2z" />
+    </g>
+  );
+}
+
+function Eid() {
+  return (
+    <g>
+      <path
+        fill="none"
+        stroke="var(--sky)"
+        strokeWidth="1.5"
+        d="M4 20Q80 79 156 20"
+      />
+      {Array.from({ length: 11 }, (_, i) => {
+        const x = 20 + i * 12;
+        const y = 49.5 - 29.5 * ((x - 80) / 76) ** 2;
+        return (
+          <path
+            key={x}
+            transform={`translate(${x} ${y}) rotate(${(80 - x) * 0.5})`}
+            fill={["var(--dusk)", "var(--sky)", "var(--sky-sun)"][i % 3]}
+            d="M-5 0H5L0 11Z"
+          />
+        );
+      })}
+      <path d="M0 100V79h21v-5h9V60l3-9 3 9v14h8v5h72v-5h8V60l3-9 3 9v14h9v5h21v21Z" />
+      <path
+        fill="var(--sky)"
+        d="M45 78q-4-7 11-15 15 8 11 15zm20 0q-1-7 15-18 16 11 15 18zm28 0q-4-7 11-15 15 8 11 15z"
+      />
+      {[32, 56, 80, 104, 128].map((x) => (
+        <path
+          key={x}
+          transform={`translate(${x} 0)`}
+          fill="var(--sky-sun)"
+          d="M-6 98v-9q0-4 6-7 6 3 6 7v9Z"
+        />
+      ))}
+    </g>
+  );
+}
+
+function DhulHijjah() {
+  return (
+    <g>
+      <path
+        fill="var(--sky)"
+        opacity=".7"
+        d="M0 80l33-20 17 10 17-6 24 8 33-21 36 24v25H0Z"
+      />
+      <path d="M0 90l22-16 17 4 14-5 30 9 34-12 28 9 15-4v25H0Z" />
+      <path fill="var(--sky-muted)" d="M0 88h160v60H0Z" />
+      <path fill="var(--moon)" d="M0 96h160v52H0Z" />
+      {[25, 135].map((x) => (
+        <path
+          key={x}
+          transform={`translate(${x} 0)`}
+          fill="var(--moon)"
+          d="M-4 90V65h-2v-3h3V50l3-10 3 10v12h3v3H4v25Z"
+        />
+      ))}
+      {[24, 38, 52, 108, 122, 136].map((x) => (
+        <path
+          key={x}
+          transform={`translate(${x} 0)`}
+          d="M-5 95v-9q5-10 10 0v9Z"
+        />
+      ))}
+      <path fill="var(--sky-muted)" d="M14 118l48-15 52 1 32 18-59 10Z" />
+      <path d="M49 65l37-12 27 11v44l-27 11-37-10Z" />
+      <path fill="var(--sky)" d="M86 53l27 11v44l-27 11Z" />
+      <path
+        fill="var(--sky-sun)"
+        d="M49 72l37-12 27 11v4L86 64 49 76Zm24 12 8-2v19l-8 1Z"
+      />
+      <path
+        stroke="var(--sky-sun)"
+        fill="none"
+        strokeDasharray="3 3"
+        d="M49 80l37-12 27 11"
+      />
+    </g>
+  );
+}
+
+// This calendar only picks decorative artwork. Prayer times always come from the masjid.
+const calendar = new Intl.DateTimeFormat("en-US", {
+  calendar: "islamic-umalqura",
+  timeZone: "UTC",
+  month: "numeric",
+  day: "numeric",
+});
+
+function seasonalScene(date: string, masjid: Pick<Masjid, "eid" | "ramadan">) {
+  const eid = masjid.eid?.find(
+    (e) => Math.abs(Date.parse(e.date) - Date.parse(date)) <= 14 * 86400000,
+  );
+  if (eid?.date === date) return Eid;
+  if (masjid.ramadan?.some((r) => r.from <= date && date <= r.to))
+    return Ramadan;
+  if (eid) {
+    if (date > eid.date) return null;
+    if (eid.eid === "fitr") return Ramadan;
+    return Date.parse(eid.date) - Date.parse(date) <= 9 * 86400000
+      ? DhulHijjah
+      : null;
+  }
+  if (calendar.resolvedOptions().calendar !== "islamic-umalqura") return null;
+  const parts = calendar.formatToParts(Date.parse(date));
+  const month = Number(parts.find((p) => p.type === "month")?.value);
+  const day = Number(parts.find((p) => p.type === "day")?.value);
+  if (month === 9) return Ramadan;
+  if ((month === 10 && day === 1) || (month === 12 && day === 10)) return Eid;
+  if (month === 12 && day < 10) return DhulHijjah;
+  return null;
+}
+
 const scenes = [Skyway, Courtyard, Marina, Lanterns];
 
 // Use Tampa's calendar date as a day number. DST and New Year's Day never reset the cycle.
@@ -102,9 +234,17 @@ function weeklyScene(date: string) {
   return scenes[weeks % scenes.length];
 }
 
-export function PrayerArt({ date, prayer }: { date: string; prayer: Prayer }) {
+export function PrayerArt({
+  date,
+  prayer,
+  masjid,
+}: {
+  date: string;
+  prayer: Prayer;
+  masjid: Pick<Masjid, "eid" | "ramadan">;
+}) {
   const id = useId();
-  const Scene = weeklyScene(date);
+  const Scene = seasonalScene(date, masjid) ?? weeklyScene(date);
   const [top, mid, horizon, y] = skies[prayer];
   const arch =
     "M14 145V76Q14 43 48 27Q67 18 80 5Q93 18 112 27Q146 43 146 76V145Z";
@@ -138,7 +278,7 @@ export function PrayerArt({ date, prayer }: { date: string; prayer: Prayer }) {
         fill="currentColor"
       >
         <rect width="160" height="102" fill={`url(#${id}sky)`} />
-        {prayer === "Isha" ? (
+        {prayer === "Isha" && Scene === Ramadan ? null : prayer === "Isha" ? (
           <path
             fill="var(--moon)"
             transform={
@@ -177,18 +317,25 @@ export function PrayerArt({ date, prayer }: { date: string; prayer: Prayer }) {
           />
         )}
         <path fill="var(--sky)" d="M0 98h160v50H0Z" />
-        <Scene />
-        <path
-          fill="var(--sky-muted)"
-          opacity=".48"
-          d="M12 104h60l-25 2zm80 3h60l-40 2zm-56 9h51l-22 2zm39 12h62l-40 2zm-45 9h62l-31 2Z"
-        />
-        <path
-          fill="var(--sky-sun)"
-          transform={`translate(${x} 0)`}
-          d="M-23 101h46l-25 2zm5 7h28l-15 2zm10 5h24l-9 2zm-8 8h20l-13 2zm10 6h10l-5 2Z"
-        />
-        <path d="M0 148v-43q14 6 21 18l-1-18 10 22q5-11 21-14l-14 16 17-3-14 10 36 12Zm160 0v-49l-20 22 2-16-13 20-11-9 4 15-18-5 9 11-36 11Z" />
+        {Scene === DhulHijjah ? (
+          <DhulHijjah />
+        ) : (
+          <>
+            {" "}
+            <Scene />
+            <path
+              fill="var(--sky-muted)"
+              opacity=".48"
+              d="M12 104h60l-25 2zm80 3h60l-40 2zm-56 9h51l-22 2zm39 12h62l-40 2zm-45 9h62l-31 2Z"
+            />
+            <path
+              fill="var(--sky-sun)"
+              transform={`translate(${x} 0)`}
+              d="M-23 101h46l-25 2zm5 7h28l-15 2zm10 5h24l-9 2zm-8 8h20l-13 2zm10 6h10l-5 2Z"
+            />
+            <path d="M0 148v-43q14 6 21 18l-1-18 10 22q5-11 21-14l-14 16 17-3-14 10 36 12Zm160 0v-49l-20 22 2-16-13 20-11-9 4 15-18-5 9 11-36 11Z" />
+          </>
+        )}
       </g>
     </svg>
   );

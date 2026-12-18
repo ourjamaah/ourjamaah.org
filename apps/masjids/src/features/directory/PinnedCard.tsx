@@ -152,6 +152,7 @@ export function PinnedCard({
             </div>
             <div className="flex w-[40%] max-w-36 shrink-0 justify-end @max-[15rem]/hero:hidden forced-colors:hidden">
               <PrayerArt
+                masjid={masjid}
                 date={now.date}
                 prayer={
                   view === "jumuah" ||

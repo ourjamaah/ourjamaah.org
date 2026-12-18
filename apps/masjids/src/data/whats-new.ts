@@ -14,7 +14,7 @@ export const CHANGES: Change[] = [
   {
     date: "2026-12-18",
     kind: "new",
-    text: "Pinned masjids show a different scene each week. The sky changes with the next prayer.",
+    text: "Pinned masjids show a different scene each week. The sky changes with the next prayer, with special artwork for Ramadan, Eid and the first days of Dhul Hijjah.",
   },
   {
     date: "2026-12-18",
