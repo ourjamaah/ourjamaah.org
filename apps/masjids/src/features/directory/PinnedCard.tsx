@@ -32,28 +32,11 @@ import {
   SourceAndActions,
 } from "./MasjidDetail";
 import { MasjidMark } from "./MasjidMark";
+import { PrayerArt } from "./PrayerArt";
 import { SpecialTimes } from "./SpecialTimes";
 import { Check, DailyGrid, Replaced } from "./Times";
 
 const PRAYER_ICONS = [SunriseIcon, SunIcon, CloudSunIcon, SunsetIcon, MoonIcon];
-
-/** A doorway arch over a setting sun. Faint enough that text stays readable on it. */
-function ArchSun() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 160 140"
-      className="pointer-events-none absolute top-12 right-0 -z-10 w-[39%] max-w-40 @max-[16rem]/hero:hidden text-sky-sun forced-colors:hidden"
-    >
-      <path d="M66 99a30 30 0 1 1 60 0Z" fill="currentColor" opacity="0.94" />
-      <g fill="none" stroke="currentColor" strokeWidth="1.5">
-        <path d="M30 140V88Q34 42 96 12Q158 42 162 88" opacity="0.55" />
-        <path d="M42 140V90Q46 54 96 28Q146 54 150 90" opacity="0.25" />
-        <path d="M42 106H158M62 116H140M82 126H118" opacity="0.4" />
-      </g>
-    </svg>
-  );
-}
 
 /** Every time the masjid has confirmed, one per line, with Jumu‘ah beside them. */
 function FullSchedule({
@@ -134,7 +117,6 @@ export function PinnedCard({
       className="group/card grid gap-0 overflow-hidden md:row-span-2 md:grid-rows-subgrid md:gap-y-0"
     >
       <div className="sky-panel @container/hero relative isolate flex min-w-0 flex-col items-start gap-1 p-4 wrap-break-word">
-        <ArchSun />
         <div className="flex w-full items-start justify-between gap-2">
           <p className="min-w-0 pt-3 text-xs font-bold tracking-wider text-sky-sun uppercase">
             {next ? `Next · ${next.label}` : "Prayer times"}
@@ -144,27 +126,45 @@ export function PinnedCard({
           </div>
         </div>
         {next ? (
-          <>
-            <p
-              className={cn(
-                "max-w-full font-heading leading-tight font-semibold tabular-nums",
-                // "After sunset" and the like need a smaller size on a phone.
-                next.time.length > 8 ? "text-3xl" : "text-5xl",
+          <div className="flex w-full items-center justify-between gap-1">
+            <div className="min-w-0 flex-1">
+              <p
+                className={cn(
+                  "max-w-full font-heading leading-tight font-semibold tabular-nums",
+                  // "After sunset" and the like need a smaller size on a phone.
+                  next.time.length > 8 ? "text-3xl" : "text-5xl",
+                )}
+              >
+                {next.time.endsWith("M") ? (
+                  <>
+                    {next.time.slice(0, -3)}{" "}
+                    <span className="font-sans text-xl">
+                      {next.time.slice(-2)}
+                    </span>
+                  </>
+                ) : (
+                  next.time
+                )}
+              </p>
+              {next.when && (
+                <p className="text-sm text-sky-muted">{next.when}</p>
               )}
-            >
-              {next.time.endsWith("M") ? (
-                <>
-                  {next.time.slice(0, -3)}{" "}
-                  <span className="font-sans text-xl">
-                    {next.time.slice(-2)}
-                  </span>
-                </>
-              ) : (
-                next.time
-              )}
-            </p>
-            {next.when && <p className="text-sm text-sky-muted">{next.when}</p>}
-          </>
+            </div>
+            <div className="flex w-[40%] max-w-36 shrink-0 justify-end @max-[15rem]/hero:hidden forced-colors:hidden">
+              <PrayerArt
+                date={now.date}
+                prayer={
+                  view === "jumuah" ||
+                  masjid.jumuahOnly ||
+                  schedule.next.kind === "jumuah"
+                    ? "Dhuhr"
+                    : schedule.next.kind === "prayer"
+                      ? schedule.next.prayer
+                      : "Fajr"
+                }
+              />
+            </div>
+          </div>
         ) : (
           <p className="text-xl font-bold">
             {shown.times === "unconfirmed"
