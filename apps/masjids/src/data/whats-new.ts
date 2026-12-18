@@ -13,6 +13,11 @@ export interface Change {
 export const CHANGES: Change[] = [
   {
     date: "2026-12-18",
+    kind: "new",
+    text: "Pinned masjids show a different scene each week. The sky changes with the next prayer, with special artwork for Ramadan, Eid and the first days of Dhul Hijjah.",
+  },
+  {
+    date: "2026-12-18",
     kind: "improved",
     text: "Look for your masjid’s logo beside upcoming prayers, on pinned cards and on its own page.",
   },
