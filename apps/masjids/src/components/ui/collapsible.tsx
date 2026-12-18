@@ -30,7 +30,7 @@ export function CollapsiblePanel({
   return (
     <CollapsiblePrimitive.Panel
       className={cn(
-        "flow-root h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-200 has-focus-visible:overflow-visible data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none",
+        "flow-root h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity] duration-350 ease-out-expo has-focus-visible:overflow-visible data-ending-style:h-0 data-ending-style:opacity-0 data-ending-style:duration-220 data-ending-style:ease-in-out data-starting-style:h-0 data-starting-style:opacity-0 motion-reduce:transition-[opacity]",
         className,
       )}
       data-slot="collapsible-panel"

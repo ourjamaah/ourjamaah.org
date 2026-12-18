@@ -84,7 +84,16 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  /* One arrival curve for the directory: quick to answer, long to settle. */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --animate-skeleton: skeleton 2s -1s infinite linear;
+  --animate-arrive: arrive 0.5s var(--ease-out-expo) both;
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+  }
   @keyframes skeleton {
     to {
       background-position: -200% 0;
@@ -537,4 +546,63 @@
   > .maplibregl-ctrl-attrib-button:focus-visible:focus-visible {
   box-shadow: none;
   outline: none;
+}
+
+/* The pinned cards' room while the page learns the time. Rows come from the saved pins
+   (MasjidDirectory.astro); a card is about 20rem tall. */
+.pinned-placeholder {
+  --pin-card: 20rem;
+  display: none;
+}
+:root[style*="--pin-rows"] .pinned-placeholder {
+  display: block;
+  height: calc(
+    1.75rem + 0.75rem + var(--pin-rows) * (var(--pin-card) + 0.75rem) - 0.75rem
+  );
+  position: relative;
+}
+/* The heading's line stays clear; the cards' block, in their own fill, pulses below it. */
+:root[style*="--pin-rows"] .pinned-placeholder::after {
+  content: "";
+  position: absolute;
+  inset: 2.5rem 0 0;
+  border-radius: var(--radius-xl);
+  background: color-mix(in oklab, var(--sky) 22%, transparent);
+  animation: placeholder-pulse 1.2s ease-in-out infinite alternate;
+}
+@media (min-width: 48rem) {
+  :root[style*="--pin-rows"] .pinned-placeholder {
+    height: calc(
+      1.75rem + 0.75rem + var(--pin-rows-md) * (var(--pin-card) + 0.75rem) -
+        0.75rem
+    );
+  }
+}
+@keyframes placeholder-pulse {
+  to {
+    opacity: 0.55;
+  }
+}
+@keyframes arrive-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-arrive {
+    animation-name: arrive-fade;
+  }
+  .pinned-placeholder::after {
+    animation: none !important;
+  }
+}
+
+/* Pinning and unpinning (Directory pin): cards glide to their new places, the rest crossfades. */
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: var(--ease-out-expo);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
 }
