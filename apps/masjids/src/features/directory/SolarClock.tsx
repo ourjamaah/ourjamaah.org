@@ -62,7 +62,7 @@ export function SolarClock({
     () => instant && solarDay(instant, place),
     [instant, place],
   );
-  const { motion, changed } = useSkyMotion(data?.isNight);
+  const { motion, changed, replay } = useSkyMotion(data?.isNight);
   const HeaderIcon = data?.isNight ? MoonIcon : SunIcon;
   const tonight = data?.isNight ? data.night : null;
   const next = data?.nextPrayer;
@@ -110,7 +110,10 @@ export function SolarClock({
   return (
     <Card
       render={
-        <Collapsible render={<section aria-labelledby="solar-heading" />} />
+        <Collapsible
+          render={<section aria-labelledby="solar-heading" />}
+          onOpenChange={(open) => open && replay()}
+        />
       }
       className="sky-panel border-0 p-1"
       data-night={data?.isNight || undefined}
@@ -132,22 +135,24 @@ export function SolarClock({
             </span>
             <span className="mt-1 block text-balance text-base leading-tight sm:font-heading font-semibold text-sky-sun tabular-nums sm:text-xl">
               {!data
-                ? "Calculating prayer starts…"
+                ? "Calculating…"
                 : next
                   ? `${next.label} starts in ${countdown?.replace(" ", "\u00a0")}`
                   : "Next prayer start unavailable"}
             </span>
-            {started && (
-              <span className="mt-1 block text-xs text-sky-muted">
-                {started}
-              </span>
-            )}
+            {/* Held open before the time is known, so the card keeps its height. */}
+            <span className="mt-1 block text-xs text-sky-muted">
+              {started ?? "\u00a0"}
+            </span>
           </span>
-          {data && <SkyPreview data={data} />}
+          {/* Keeps its room while open, so the text above never rewraps; the full chart takes over below. */}
+          <span className="aspect-2/1 w-[37%] max-w-48 shrink-0 transition-[opacity,translate] duration-300 ease-out-expo group-aria-expanded/sun:translate-y-3 group-aria-expanded/sun:opacity-0 motion-reduce:translate-y-0! forced-colors:hidden">
+            {data && <SkyPreview data={data} />}
+          </span>
           <span className="sr-only">Sun and prayer times</span>
           <ChevronDownIcon
             aria-hidden="true"
-            className="size-4 shrink-0 group-aria-expanded/sun:rotate-180"
+            className="size-4 shrink-0 transition-transform duration-350 ease-out-expo group-aria-expanded/sun:rotate-180"
           />
         </span>
       </CollapsibleTrigger>

@@ -46,7 +46,7 @@ export function SkyPreview({ data }: { data: SolarData }) {
     <svg
       aria-hidden="true"
       viewBox="-10 -30 500 250"
-      className="w-[37%] max-w-48 shrink-0 group-aria-expanded/sun:hidden forced-colors:hidden"
+      className="block size-full animate-arrive"
     >
       <defs>
         <clipPath id={id}>
@@ -115,17 +115,23 @@ export function SkyPreview({ data }: { data: SolarData }) {
 type Motion = { kind: "glide" | "flip"; ms: number };
 
 /**
- * The marker's animation: a glide to now when the page first knows the time, then a flip at each
- * day/night change. `changed` stays false until the first flip, so a fresh page never fades in.
+ * The marker's animation: a glide to now when the page first knows the time and on each `replay`
+ * (the panel opening), then a flip at each day/night change. `changed` stays false until the first
+ * flip, so a fresh page never fades in.
  */
 export function useSkyMotion(isNight: boolean | undefined) {
   const [motion, setMotion] = useState<Motion | null>(null);
   const [changed, setChanged] = useState(false);
+  const [replays, setReplays] = useState(0);
   const wasNight = useRef<boolean>(undefined);
 
   useLayoutEffect(() => {
     if (isNight === undefined) return;
-    const kind = wasNight.current === undefined ? "glide" : "flip";
+    // The first run, or a replay (day or night unchanged), glides; a change flips.
+    const kind =
+      wasNight.current === undefined || wasNight.current === isNight
+        ? "glide"
+        : "flip";
     wasNight.current = isNight;
     if (kind === "flip") setChanged(true);
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -144,9 +150,9 @@ export function useSkyMotion(isNight: boolean | undefined) {
     setMotion({ kind, ms: 0 });
     frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);
-  }, [isNight]);
+  }, [isNight, replays]);
 
-  return { motion, changed };
+  return { motion, changed, replay: () => setReplays((n) => n + 1) };
 }
 
 function Marks({

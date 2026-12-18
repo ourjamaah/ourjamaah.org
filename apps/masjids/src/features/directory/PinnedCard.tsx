@@ -114,6 +114,8 @@ export function PinnedCard({
   return (
     <Card
       render={<Collapsible render={<section aria-labelledby={headingId} />} />}
+      // Lets the cards glide when one joins or leaves the group (Directory pin).
+      style={{ viewTransitionName: `pin-${masjid.id}` }}
       className="group/card grid gap-0 overflow-hidden md:row-span-2 md:grid-rows-subgrid md:gap-y-0"
     >
       <div className="sky-panel @container/hero relative isolate flex min-w-0 flex-col items-start gap-1 p-4 wrap-break-word">

@@ -5,6 +5,7 @@ import {
   XIcon,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { Button } from "@/components/ui/button";
 import { Empty, EmptyContent, EmptyDescription } from "@/components/ui/empty";
 import {
@@ -133,6 +134,20 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
   function pin(id: string, fromMap = false) {
     const masjid = masjids.find((m) => m.id === id);
     if (!masjid) return;
+    // A card joins or leaves the pinned group: glide between the two layouts instead of jumping.
+    if (
+      document.startViewTransition &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      document
+        .startViewTransition(() => flushSync(() => move(masjid, fromMap)))
+        // A hidden tab skips the glide; the pin still applies.
+        .ready.catch(() => {});
+    else move(masjid, fromMap);
+  }
+
+  function move(masjid: Masjid, fromMap: boolean) {
+    const id = masjid.id;
     setLater(false);
     const next = pinVisit(visit, masjid, fromMap);
     // Reveal the group containing the unpinned masjid before restoring focus.
@@ -156,7 +171,9 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
   }
 
   return (
-    <div className="flex flex-col gap-4 sm:gap-5">
+    // Until the time is known the list is empty; a screen's height keeps the footer from
+    // showing and then being pushed away.
+    <div className={`flex flex-col gap-4 sm:gap-5 ${now ? "" : "min-h-svh"}`}>
       <div className="flex flex-wrap items-center justify-between gap-x-4 border-b">
         <ToggleGroup
           aria-label="Prayer schedule"
@@ -184,14 +201,19 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
           ))}
         </ToggleGroup>
         {now && (
-          <span className="text-sm text-muted-foreground">
+          <span className="animate-arrive text-sm text-muted-foreground">
             {formatWeekdayDate(now.date)}
           </span>
         )}
       </div>
       <SolarClock location={nearest} />
+      {/* Sized from the saved pins before the first paint (MasjidDirectory.astro). */}
+      {!now && <div aria-hidden="true" className="pinned-placeholder" />}
       {now && pinned.length > 0 && (
-        <section aria-labelledby="pinned-heading" className="space-y-3">
+        <section
+          aria-labelledby="pinned-heading"
+          className="animate-arrive space-y-3"
+        >
           <h2
             id="pinned-heading"
             className="font-heading text-xl font-semibold"
