@@ -12,6 +12,11 @@ export interface Change {
 
 export const CHANGES: Change[] = [
   {
+    date: "2026-12-18",
+    kind: "masjid",
+    text: "Omar: Fajr iqama time updated.",
+  },
+  {
     date: "2026-12-13",
     kind: "masjid",
     text: "ISTABA: Asr iqama time updated, and the changes for the rest of December added.",

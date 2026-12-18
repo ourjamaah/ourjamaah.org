@@ -9,7 +9,7 @@
     "lat": 28.032582
   },
   "iqama": {
-    "fajr": "06:10",
+    "fajr": "06:20",
     "dhuhr": "14:00",
     "asr": "16:15",
     "maghrib": "sunset",
@@ -17,13 +17,13 @@
     "source": {
       "label": "Masjid Omar Alerts WhatsApp group description and announcement"
     },
-    "checked": "2026-11-26"
+    "checked": "2026-12-18"
   },
   "jumuah": {
     "times": ["14:15"],
     "source": {
-      "label": "Masjid WhatsApp group photo"
+      "label": "Masjid Omar Alerts WhatsApp group description"
     },
-    "checked": "2026-11-26"
+    "checked": "2026-12-18"
   }
 }
