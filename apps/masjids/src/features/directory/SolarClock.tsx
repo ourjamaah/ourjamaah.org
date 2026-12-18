@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/collapsible";
 import { solarDay, TAMPA_SKY } from "@/lib/solar-day";
 import { formatDate } from "@/lib/time";
-import { SkyChart, useSkyMotion } from "./SkyChart";
+import { SkyChart, SkyPreview, useSkyMotion } from "./SkyChart";
 import type { useNearest } from "./useNearest";
 
 const eventIcons = {
@@ -83,7 +83,7 @@ export function SolarClock({
   const started =
     data &&
     previous &&
-    `${previous.label} ${previous.key === "sunrise" ? "was" : "started"} ${data.clock.format(previous.time)} · `;
+    `${previous.label} ${previous.key === "sunrise" ? "was" : "started"} ${data.clock.format(previous.time)}`;
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
@@ -120,24 +120,31 @@ export function SolarClock({
       <h2 id="solar-heading" className="sr-only">
         Sun and prayer times
       </h2>
-      <CollapsibleTrigger className="group/sun w-full cursor-pointer rounded-lg p-2 text-left hover:bg-sky-foreground/10">
-        <span className="flex items-center gap-3">
-          <HeaderIcon
-            aria-hidden="true"
-            className="size-5 shrink-0 text-sky-sun"
-          />
-          <span className="min-w-0 flex-1">
-            <span className="block font-semibold text-sky-sun tabular-nums">
+      <CollapsibleTrigger className="group/sun w-full min-h-11 cursor-pointer rounded-lg px-3 py-2 text-left hover:bg-sky-foreground/5">
+        <span className="flex flex-wrap items-center gap-2 sm:gap-5">
+          <span className="min-w-0 flex-1 basis-28 wrap-break-word">
+            <span className="flex items-center gap-1.5 text-xs font-semibold text-sky-muted">
+              <HeaderIcon
+                aria-hidden="true"
+                className="size-4 shrink-0 text-sky-sun"
+              />
+              Calculated for {local ? "your location" : "Tampa"}
+            </span>
+            <span className="mt-1 block text-balance text-base leading-tight sm:font-heading font-semibold text-sky-sun tabular-nums sm:text-xl">
               {!data
                 ? "Calculating prayer starts…"
                 : next
-                  ? `${next.label} starts in ${countdown}`
+                  ? `${next.label} starts in ${countdown?.replace(" ", "\u00a0")}`
                   : "Next prayer start unavailable"}
             </span>
-            <span className="block text-xs text-sky-muted">
-              {started}Calculated for {local ? "your location" : "Tampa"}
-            </span>
+            {started && (
+              <span className="mt-1 block text-xs text-sky-muted">
+                {started}
+              </span>
+            )}
           </span>
+          {data && <SkyPreview data={data} />}
+          <span className="sr-only">Sun and prayer times</span>
           <ChevronDownIcon
             aria-hidden="true"
             className="size-4 shrink-0 group-aria-expanded/sun:rotate-180"

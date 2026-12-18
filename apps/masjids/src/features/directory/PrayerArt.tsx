@@ -224,6 +224,31 @@ function seasonalScene(date: string, masjid: Pick<Masjid, "eid" | "ramadan">) {
   return null;
 }
 
+// The directory-wide sky has no masjid-specific calendar. Use the same
+// decorative calendar as the pinned cards, with a Tampa skyline by default.
+export function SolarLandscape({ date }: { date: string }) {
+  const Scene = seasonalScene(date, {}) ?? Skyway;
+  if (Scene === DhulHijjah)
+    return (
+      <g
+        transform="translate(152 47) scale(1.1)"
+        color="var(--sky-night)"
+        fill="currentColor"
+      >
+        <DhulHijjah />
+      </g>
+    );
+  return (
+    <g
+      transform="translate(128 54) scale(1.4)"
+      color="var(--sky-muted)"
+      fill="currentColor"
+    >
+      <Scene />
+    </g>
+  );
+}
+
 const scenes = [Skyway, Courtyard, Marina, Lanterns];
 
 // Use Tampa's calendar date as a day number. DST and New Year's Day never reset the cycle.

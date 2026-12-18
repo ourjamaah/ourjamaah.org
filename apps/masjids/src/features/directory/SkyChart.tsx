@@ -1,4 +1,10 @@
-import { type CSSProperties, useLayoutEffect, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   FLIP_MS,
   flipPoint,
@@ -7,6 +13,7 @@ import {
   HORIZON,
   type solarDay,
 } from "@/lib/solar-day";
+import { SolarLandscape } from "./PrayerArt";
 
 type SolarData = ReturnType<typeof solarDay>;
 
@@ -27,6 +34,83 @@ const stars = [
   [104, 46, 0.9],
   [372, 64, 0.9],
 ];
+
+/** The same paths as the full chart, with the elapsed part drawn solid. */
+export function SkyPreview({ data }: { data: SolarData }) {
+  const id = useId();
+  const night = data.isNight ? data.night : null;
+  const path = night?.path ?? data.path;
+  const marker = night ? night.point(data.instant) : data.sun;
+  if (!path) return null;
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="-10 -30 500 250"
+      className="w-[37%] max-w-48 shrink-0 group-aria-expanded/sun:hidden forced-colors:hidden"
+    >
+      <defs>
+        <clipPath id={id}>
+          <rect x="0" y="-30" width={marker?.x ?? 0} height="250" />
+        </clipPath>
+      </defs>
+      {night &&
+        stars.map(([x, y, r]) => (
+          <circle
+            key={x}
+            cx={x}
+            cy={y + 15}
+            r={r * 2}
+            fill="var(--night-past)"
+            opacity=".7"
+          />
+        ))}
+      <g
+        stroke={night ? "var(--night-line)" : "var(--sky-sun)"}
+        strokeWidth="4"
+        fill="none"
+        strokeLinecap="round"
+      >
+        <polyline points={path} strokeDasharray="4 14" opacity=".7" />
+        <polyline points={path} clipPath={`url(#${id})`} />
+      </g>
+      <path
+        d={`M16 ${HORIZON}H464`}
+        stroke="var(--sky-muted)"
+        strokeWidth="2"
+        opacity=".25"
+      />
+      <SolarLandscape date={data.date} />
+      <path
+        d="M56 194H424M99 206H381"
+        stroke="var(--sky-muted)"
+        strokeWidth="3"
+        opacity=".45"
+        strokeLinecap="round"
+      />
+      {marker && (
+        <g transform={`translate(${marker.x} ${marker.y})`}>
+          <circle r="28" fill="var(--sky)" />
+          {night ? (
+            <path
+              fill="var(--moon)"
+              d="M5-22a22 22 0 1 0 16 30A20 20 0 0 1 5-22Z"
+            />
+          ) : (
+            <>
+              <circle r="17" fill="var(--sun-core)" />
+              <path
+                d="M0-23V-30M0 23V30M23 0H30M-23 0H-30M16 16l5 5M-16-16l-5-5M16-16l5-5M-16 16l-5 5"
+                stroke="var(--sky-sun)"
+                strokeWidth="4"
+                strokeLinecap="round"
+              />
+            </>
+          )}
+        </g>
+      )}
+    </svg>
+  );
+}
 
 type Motion = { kind: "glide" | "flip"; ms: number };
 
@@ -133,7 +217,7 @@ export function SkyChart({
 
   return (
     <svg
-      viewBox="0 -20 480 160"
+      viewBox="0 -34 480 178"
       className="max-h-44 w-full overflow-visible"
       aria-hidden="true"
     >

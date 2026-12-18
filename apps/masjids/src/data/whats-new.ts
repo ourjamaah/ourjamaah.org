@@ -14,6 +14,11 @@ export const CHANGES: Change[] = [
   {
     date: "2026-12-18",
     kind: "improved",
+    text: "See the sun or night arc above the masjid list. Tap it for the full chart and calculated prayer starts.",
+  },
+  {
+    date: "2026-12-18",
+    kind: "improved",
     text: "On phones, tap an upcoming prayer to see the countdown, full schedule, notes and Pin. Earlier Friday services are grouped under Earlier today.",
   },
   {
