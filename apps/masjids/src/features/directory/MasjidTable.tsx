@@ -110,6 +110,7 @@ function RowDetail({ masjid, schedule, view }: Row & { view: View }) {
 
 export function MasjidTable({
   rows,
+  contactsOnly = false,
   view,
   now,
   openId,
@@ -118,6 +119,7 @@ export function MasjidTable({
   onPin,
 }: {
   rows: Row[];
+  contactsOnly?: boolean;
   view: View;
   now: Now | null;
   openId: string | null;
@@ -132,8 +134,11 @@ export function MasjidTable({
   return (
     <div className="@container/directory">
       <Card
-        render={<ul aria-label={caption} />}
-        className="divide-y @min-[42rem]/directory:hidden"
+        render={<ul aria-label={contactsOnly ? "Other masjids" : caption} />}
+        className={cn(
+          "divide-y",
+          !contactsOnly && "@min-[42rem]/directory:hidden",
+        )}
       >
         {rows.map((row) => {
           const { masjid, schedule } = row;
@@ -176,7 +181,9 @@ export function MasjidTable({
                   onPin={() => onPin(masjid.id)}
                 />
               </div>
-              {shown.times === "daily" ? (
+              {contactsOnly && !masjid.comingSoon ? (
+                masjid.jumuahOnly && <p className="text-sm">Jumu‘ah only</p>
+              ) : shown.times === "daily" ? (
                 <DailyGrid daily={schedule.daily} />
               ) : (
                 <p className="text-sm">
@@ -203,129 +210,131 @@ export function MasjidTable({
           );
         })}
       </Card>
-      <Table
-        className="text-xs"
-        containerProps={{
-          role: "region",
-          "aria-label": `${caption} table`,
-          tabIndex: 0,
-          className:
-            "hidden rounded-xl border bg-card shadow-lift [container-type:inline-size] @min-[42rem]/directory:block",
-        }}
-      >
-        <TableCaption className="sr-only">{caption}</TableCaption>
-        <TableHeader className="bg-muted">
-          <TableRow className="hover:bg-muted">
-            <TableHead
-              scope="col"
-              className={cn(
-                sticky,
-                "h-10 bg-muted pr-1 pl-3 font-semibold sm:h-11 sm:pl-5",
-              )}
-            >
-              Masjid
-            </TableHead>
-            {columns.map((name) => (
+      {!contactsOnly && (
+        <Table
+          className="text-xs"
+          containerProps={{
+            role: "region",
+            "aria-label": `${caption} table`,
+            tabIndex: 0,
+            className:
+              "hidden rounded-xl border bg-card shadow-lift [container-type:inline-size] @min-[42rem]/directory:block",
+          }}
+        >
+          <TableCaption className="sr-only">{caption}</TableCaption>
+          <TableHeader className="bg-muted">
+            <TableRow className="hover:bg-muted">
               <TableHead
-                key={name}
                 scope="col"
                 className={cn(
-                  "h-10 px-1 text-center font-semibold sm:h-11",
-                  view === "daily" && "w-12 sm:w-[12%]",
+                  sticky,
+                  "h-10 bg-muted pr-1 pl-3 font-semibold sm:h-11 sm:pl-5",
                 )}
               >
-                {name}
+                Masjid
               </TableHead>
-            ))}
-            <TableHead scope="col" className="pr-3 text-right">
-              <span className="sr-only">Actions</span>
-            </TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {rows.map((row) => {
-            const { masjid } = row;
-            const open = openId === masjid.id;
-            const shown = shownFor(masjid, row.schedule, view);
-            const marker = markerFor(now, shown, "times");
-            const pinned = pins.includes(masjid.id);
-            return (
-              <Fragment key={masjid.id}>
-                <TableRow className="hover:bg-transparent has-aria-expanded:bg-transparent">
-                  <TableHead
-                    scope="row"
-                    className={cn(sticky, "bg-card p-0 whitespace-normal")}
-                  >
-                    <button
-                      type="button"
-                      className="group/row flex min-h-12 w-full min-w-22 cursor-pointer items-center gap-1 py-1.5 pr-2 pl-2 text-left text-xs font-semibold hover:bg-muted aria-expanded:bg-muted sm:min-h-14 sm:gap-2 sm:pl-4 sm:text-sm -outline-offset-3!"
-                      aria-expanded={open}
-                      data-key={FOCUS.row(masjid.id)}
-                      aria-controls={open ? `detail-${masjid.id}` : undefined}
-                      onClick={() => onToggle(masjid.id)}
+              {columns.map((name) => (
+                <TableHead
+                  key={name}
+                  scope="col"
+                  className={cn(
+                    "h-10 px-1 text-center font-semibold sm:h-11",
+                    view === "daily" && "w-12 sm:w-[12%]",
+                  )}
+                >
+                  {name}
+                </TableHead>
+              ))}
+              <TableHead scope="col" className="pr-3 text-right">
+                <span className="sr-only">Actions</span>
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {rows.map((row) => {
+              const { masjid } = row;
+              const open = openId === masjid.id;
+              const shown = shownFor(masjid, row.schedule, view);
+              const marker = markerFor(now, shown, "times");
+              const pinned = pins.includes(masjid.id);
+              return (
+                <Fragment key={masjid.id}>
+                  <TableRow className="hover:bg-transparent has-aria-expanded:bg-transparent">
+                    <TableHead
+                      scope="row"
+                      className={cn(sticky, "bg-card p-0 whitespace-normal")}
                     >
-                      <ChevronDownIcon
-                        aria-hidden="true"
-                        className="size-4 shrink-0 group-aria-expanded/row:rotate-180"
-                      />
-                      <MasjidMark masjid={masjid} />
-                      <span>
-                        {masjid.name}
-                        <PlaceLine
-                          masjid={masjid}
-                          shown={shown}
-                          miles={row.miles}
-                          view={view}
-                          className="block sm:text-sm"
-                          areaClassName="whitespace-normal"
+                      <button
+                        type="button"
+                        className="group/row flex min-h-12 w-full min-w-22 cursor-pointer items-center gap-1 py-1.5 pr-2 pl-2 text-left text-xs font-semibold hover:bg-muted aria-expanded:bg-muted sm:min-h-14 sm:gap-2 sm:pl-4 sm:text-sm -outline-offset-3!"
+                        aria-expanded={open}
+                        data-key={FOCUS.row(masjid.id)}
+                        aria-controls={open ? `detail-${masjid.id}` : undefined}
+                        onClick={() => onToggle(masjid.id)}
+                      >
+                        <ChevronDownIcon
+                          aria-hidden="true"
+                          className="size-4 shrink-0 group-aria-expanded/row:rotate-180"
                         />
-                        {shown.change && (
-                          <span className="block font-semibold whitespace-normal">
-                            {shown.change}
-                          </span>
-                        )}
-                        {marker && (
-                          <span className="block font-normal text-warning-foreground">
-                            {marker}
-                          </span>
-                        )}
-                      </span>
-                    </button>
-                  </TableHead>
-                  <Cells {...row} view={view} shown={shown} />
-                  <TableCell className="pr-3 text-right">
-                    <div className="flex justify-end">
-                      <Directions masjid={masjid} venue={shown.venue} />
-                      <PinButton
-                        masjid={masjid}
-                        pinned={pinned}
-                        onPin={() => onPin(masjid.id)}
-                        compact
-                      />
-                    </div>
-                  </TableCell>
-                </TableRow>
-                {open && (
-                  <TableRow
-                    id={`detail-${masjid.id}`}
-                    className="hover:bg-transparent"
-                  >
-                    <TableCell
-                      colSpan={columns.length + 2}
-                      className="bg-background p-0 whitespace-normal"
-                    >
-                      <div className="sticky left-0 w-[100cqw] p-5">
-                        <MasjidNote masjid={masjid} />
-                        <RowDetail {...row} view={view} />
+                        <MasjidMark masjid={masjid} />
+                        <span>
+                          {masjid.name}
+                          <PlaceLine
+                            masjid={masjid}
+                            shown={shown}
+                            miles={row.miles}
+                            view={view}
+                            className="block sm:text-sm"
+                            areaClassName="whitespace-normal"
+                          />
+                          {shown.change && (
+                            <span className="block font-semibold whitespace-normal">
+                              {shown.change}
+                            </span>
+                          )}
+                          {marker && (
+                            <span className="block font-normal text-warning-foreground">
+                              {marker}
+                            </span>
+                          )}
+                        </span>
+                      </button>
+                    </TableHead>
+                    <Cells {...row} view={view} shown={shown} />
+                    <TableCell className="pr-3 text-right">
+                      <div className="flex justify-end">
+                        <Directions masjid={masjid} venue={shown.venue} />
+                        <PinButton
+                          masjid={masjid}
+                          pinned={pinned}
+                          onPin={() => onPin(masjid.id)}
+                          compact
+                        />
                       </div>
                     </TableCell>
                   </TableRow>
-                )}
-              </Fragment>
-            );
-          })}
-        </TableBody>
-      </Table>
+                  {open && (
+                    <TableRow
+                      id={`detail-${masjid.id}`}
+                      className="hover:bg-transparent"
+                    >
+                      <TableCell
+                        colSpan={columns.length + 2}
+                        className="bg-background p-0 whitespace-normal"
+                      >
+                        <div className="sticky left-0 w-[100cqw] p-5">
+                          <MasjidNote masjid={masjid} />
+                          <RowDetail {...row} view={view} />
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </Fragment>
+              );
+            })}
+          </TableBody>
+        </Table>
+      )}
     </div>
   );
 }

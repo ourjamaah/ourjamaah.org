@@ -1,4 +1,9 @@
-import { LocateFixedIcon, SearchIcon, XIcon } from "lucide-react";
+import {
+  ChevronDownIcon,
+  LocateFixedIcon,
+  SearchIcon,
+  XIcon,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Empty, EmptyContent, EmptyDescription } from "@/components/ui/empty";
@@ -42,6 +47,7 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
   const [visit, setVisit] = useState<Visit>(FIRST_VISIT);
   const { query, searchOpen, openId, pins } = visit;
   const [chosenView, setChosenView] = useState<View | null>(null);
+  const [showOthers, setShowOthers] = useState(false);
   const nearest = useNearest();
   const feedback = useFocusStatus(now !== null);
 
@@ -66,11 +72,29 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
     nearest.here,
   );
   const { searching, showSearch, pinned, rows } = listing(visit, all);
-  const checked = checkedRange(
-    rows.flatMap(
-      (row) => shownFor(row.masjid, row.schedule, view).checked ?? [],
-    ),
-  );
+  const confirmed: Row[] = [];
+  const others: Row[] = [];
+  const dates: string[] = [];
+  for (const row of rows) {
+    const shown = shownFor(row.masjid, row.schedule, view);
+    if (shown.times === "unconfirmed") others.push(row);
+    else confirmed.push(row);
+    if (shown.checked) dates.push(shown.checked);
+  }
+  const checked = checkedRange(dates);
+  const linkedOrOpen = others.some(({ masjid }) => masjid.id === openId);
+  const expanded = showOthers || linkedOrOpen;
+  const tableProps = {
+    view,
+    now,
+    openId,
+    pins,
+    onToggle: (id: string) => {
+      if (linkedOrOpen && !searching) setShowOthers(true);
+      setVisit(toggleOpen(visit, id));
+    },
+    onPin: (id: string) => pin(id),
+  };
 
   function search(value: string) {
     setVisit(searchVisit(visit, value));
@@ -81,6 +105,12 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
     const masjid = masjids.find((m) => m.id === id);
     if (!masjid) return;
     const next = pinVisit(visit, masjid, fromMap);
+    // Unpinning moves focus to the same button in the directory.
+    if (!fromMap && !searching && pins.includes(id)) {
+      const row = all.find((item) => item.masjid.id === id);
+      if (row && shownFor(masjid, row.schedule, view).times === "unconfirmed")
+        setShowOthers(true);
+    }
     setVisit(next.visit);
     writePins(next.visit.pins);
     feedback.say(next.status);
@@ -262,17 +292,16 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
               )}
             </div>
           </div>
-          {rows.length ? (
-            <MasjidTable
-              rows={rows}
-              view={view}
-              now={now}
-              openId={openId}
-              pins={pins}
-              onToggle={(id) => setVisit(toggleOpen(visit, id))}
-              onPin={(id) => pin(id)}
-            />
-          ) : (
+          {confirmed.length > 0 && (
+            <MasjidTable rows={confirmed} {...tableProps} />
+          )}
+          {now && !searching && !confirmed.length && (
+            <p className="text-sm text-muted-foreground">
+              No confirmed {view === "daily" ? "daily iqama" : "Jumu‘ah"} times
+              for these masjids yet.
+            </p>
+          )}
+          {!rows.length && (
             <Empty className="gap-4 p-4 md:py-4">
               <EmptyDescription className="text-foreground">
                 No masjid matches your search.
@@ -296,6 +325,40 @@ export default function Directory({ masjids }: { masjids: Masjid[] }) {
             <p className="text-xs text-muted-foreground">
               Times checked {checked}. Tap a masjid for its source.
             </p>
+          )}
+          {now && others.length > 0 && (
+            <div className="space-y-2">
+              {!searching && (
+                <Button
+                  variant="outline"
+                  size="touch"
+                  className="group h-auto min-h-11 w-full justify-between whitespace-normal"
+                  aria-expanded={expanded}
+                  aria-controls="other-masjids"
+                  onClick={() => {
+                    if (linkedOrOpen) setVisit({ ...visit, openId: null });
+                    setShowOthers(!expanded);
+                  }}
+                >
+                  Other masjids ({others.length})
+                  <ChevronDownIcon
+                    aria-hidden="true"
+                    className="group-aria-expanded:rotate-180"
+                  />
+                </Button>
+              )}
+              <div id="other-masjids" hidden={!searching && !expanded}>
+                {(searching || expanded) && (
+                  <>
+                    <p className="pb-3 text-sm text-muted-foreground">
+                      Check with the masjid for{" "}
+                      {view === "daily" ? "daily iqama" : "Jumu‘ah"} times.
+                    </p>
+                    <MasjidTable rows={others} {...tableProps} contactsOnly />
+                  </>
+                )}
+              </div>
+            </div>
           )}
         </div>
       )}
