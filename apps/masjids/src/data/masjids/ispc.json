@@ -46,15 +46,19 @@
       "checked": "2026-12-13"
     }
   ],
-  "jumuah": {
-    "timeIs": "start",
-    "times": ["13:00"],
-    "source": {
-      "label": "ISPC website",
-      "url": "https://www.ispcfl.org/"
-    },
-    "checked": "2026-12-13"
-  },
+  "jumuahPeriods": [
+    {
+      "from": "2026-12-18",
+      "to": "2026-12-31",
+      "timeIs": "start",
+      "times": ["13:00"],
+      "source": {
+        "label": "ISPC website",
+        "url": "https://www.ispcfl.org/"
+      },
+      "checked": "2026-12-18"
+    }
+  ],
   "address": "7100 142nd Ave N, Largo, FL 33771",
   "location": {
     "address": "7100 142nd Ave N, Largo, FL 33771",
