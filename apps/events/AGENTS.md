@@ -32,17 +32,20 @@ that handles the forms, the Stripe webhook and the admin list. Data lives in D1.
 
 The Payment Link itself stops at 20 payments, so the last seat can't sell twice.
 
-## Before the first deploy (owner approval needed)
+## Live setup
 
-1. In Stripe: a $15 product, a Payment Link limited to 20 payments with promotion codes on and
-   "after payment" set to `https://events.ourjamaah.org/thanks/`, a 100%-off promotion code for
-   free seats, and a webhook to `https://events.ourjamaah.org/api/stripe-webhook` for
-   `checkout.session.completed`. Put the link in `wrangler.jsonc` `PAYMENT_LINK`.
-2. `wrangler d1 create ourjamaah-events`, put the id in `wrangler.jsonc`, then
-   `wrangler d1 migrations apply DB --remote`.
-3. `wrangler secret put STRIPE_WEBHOOK_SECRET` and `wrangler secret put ADMIN_PASSWORD`.
-4. Set up Cloudflare Email Sending for `events@ourjamaah.org`.
-5. Uncomment the route, then `wrangler deploy`.
+Live at https://events.ourjamaah.org since 2026-12-18, deployed by hand with `wrangler deploy` from
+`apps/events` (the owner approves each deploy).
+
+- Stripe (the Alpha Bravo Media account): product "Put AI to Work: workshop seat", a Payment Link
+  limited to 20 payments with promotion codes on and redirect to `/thanks/`, the 100%-off promotion
+  code `AIWORK-FREESEAT` (this product only) for free seats, and the webhook destination
+  `ourjamaah-events` for `checkout.session.completed`. Checkouts from the account's other links reach
+  the webhook too; the Worker ignores ones without a matching registration id.
+- D1 `ourjamaah-events`; migrations go out with `wrangler d1 migrations apply DB --remote`.
+- Secrets `STRIPE_WEBHOOK_SECRET` and `ADMIN_PASSWORD` (the owner's password manager holds the admin
+  login).
+- Cloudflare Email Sending is on for ourjamaah.org.
 
 ## Commands
 

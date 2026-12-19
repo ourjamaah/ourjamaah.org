@@ -16,8 +16,7 @@
     {
       "binding": "DB",
       "database_name": "ourjamaah-events",
-      // Replace with the id from `wrangler d1 create ourjamaah-events` before the first deploy.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "d63ffe4f-7664-4207-ae09-53171d11de64",
       "migrations_dir": "migrations",
     },
   ],
@@ -31,13 +30,12 @@
     "FROM_EMAIL": "events@ourjamaah.org",
     // The Stripe Payment Link: $15, limited to 20 payments, promotion codes on,
     // after payment redirect to https://events.ourjamaah.org/thanks/.
-    "PAYMENT_LINK": "https://buy.stripe.com/REPLACE_ME",
+    "PAYMENT_LINK": "https://buy.stripe.com/5kQdR9bHj6gx0sm9pIcjS05",
     // 60 days after the event.
     "PURGE_AFTER": "2027-03-31",
   },
   // Secrets (wrangler secret put): STRIPE_WEBHOOK_SECRET, ADMIN_PASSWORD.
-  // Leave the route commented until the owner approves it.
-  // "routes": [{ "pattern": "events.ourjamaah.org", "custom_domain": true }],
+  "routes": [{ "pattern": "events.ourjamaah.org", "custom_domain": true }],
   // No workers.dev or preview URLs: they would expose /admin and real data outside the domain.
   "workers_dev": false,
   "preview_urls": false,
