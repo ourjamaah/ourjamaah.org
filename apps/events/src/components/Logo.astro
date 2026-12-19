@@ -1,0 +1,31 @@
+---
+// A tool's logo badge from src/assets/logos (fetched from favicons.page; sources in DESIGN.md).
+// Light plates in both modes, so every badge looks the same on any background.
+import { logos, type LogoName } from "@/data/logos";
+
+const files = import.meta.glob<string>("../assets/logos/*.svg", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+
+interface Props {
+  name: LogoName;
+  size?: number;
+  // Leave the alt text empty when the tool's name is already written beside the logo.
+  decorative?: boolean;
+  class?: string;
+}
+const { name, size = 28, decorative = false, class: className } = Astro.props;
+---
+
+<img
+  src={files[`../assets/logos/${name}.svg`]}
+  width={size}
+  height={size}
+  alt={decorative ? "" : logos[name]}
+  title={decorative ? undefined : logos[name]}
+  loading="lazy"
+  decoding="async"
+  class:list={["shrink-0", className]}
+/>

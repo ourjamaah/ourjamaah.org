@@ -1,0 +1,153 @@
+---
+import Container from "@ourjamaah/ui/Container.astro";
+import { buttonVariants } from "@/components/ui/button";
+import "@/styles/forms.css";
+
+const checks = (name: string, options: string[]) =>
+  options.map((o) => ({ name, value: o }));
+const apps = checks("apps", [
+  "Gmail",
+  "Outlook",
+  "WhatsApp Business",
+  "Facebook Page",
+  "Instagram",
+  "Canva",
+  "QuickBooks",
+  "Excel or Google Sheets",
+  "Shopify",
+]);
+const worries = checks("worries", [
+  "Privacy",
+  "It gets things wrong",
+  "Jobs",
+  "Cost",
+  "Halal or ethics",
+  "Too hard to learn",
+]);
+const radios = [
+  {
+    name: "owner",
+    legend: "Do you run a business?",
+    options: ["Yes", "No"],
+  },
+  {
+    name: "paid_ai",
+    legend: "Do you pay for an AI?",
+    options: ["No", "ChatGPT", "Claude", "Gemini", "Another one"],
+  },
+  {
+    name: "heard",
+    legend: "How did you hear about this?",
+    options: [
+      "Facebook group",
+      "WhatsApp",
+      "Masjid flyer",
+      "Bayaan Academy",
+      "A friend",
+      "Somewhere else",
+    ],
+  },
+  {
+    name: "followup",
+    legend: "Interested in a part 2, or help setting this up for you?",
+    options: ["Yes", "Maybe", "No"],
+  },
+];
+---
+
+<section aria-labelledby="shape-heading" class="py-14">
+  <Container>
+    <div class="max-w-2xl rounded-2xl border bg-card p-6 text-card-foreground sm:p-10">
+      <h2 id="shape-heading" class="text-3xl">
+        Help shape the course
+      </h2>
+      <p class="mt-3 text-muted-foreground">
+        Optional, about 2 minutes. Your answers decide the examples we build on
+        the day.
+      </p>
+      <p
+        data-saved
+        role="status"
+        hidden
+        class="mt-4 rounded-md bg-secondary p-3 font-semibold text-secondary-foreground"
+      ></p>
+      <form method="POST" action="/api/details" class="form mt-8 grid gap-6">
+        <div class="field">
+          <label for="task">One task you'd love AI to do for you</label>
+          <textarea id="task" name="task" rows="3" maxlength="1000"></textarea>
+        </div>
+        <div class="field">
+          <label for="work">What do you do? (job, business or studies)</label>
+          <input
+            id="work"
+            name="work"
+            maxlength="200"
+            autocomplete="organization-title"
+          />
+        </div>
+        <div class="field">
+          <label for="team">
+            If you run a business, how many people work in it?
+          </label>
+          <input id="team" name="team" maxlength="50" inputmode="numeric" />
+        </div>
+        <fieldset>
+          <legend>
+            Apps you use every week{" "}
+            <span class="font-normal text-muted-foreground">(tick any)</span>
+          </legend>
+          {apps.map(({ name, value }) => (
+            <label>
+              <input type="checkbox" name={name} value={value} /> {value}
+            </label>
+          ))}
+        </fieldset>
+        <fieldset>
+          <legend>
+            What worries you about AI?{" "}
+            <span class="font-normal text-muted-foreground">(tick any)</span>
+          </legend>
+          {worries.map(({ name, value }) => (
+            <label>
+              <input type="checkbox" name={name} value={value} /> {value}
+            </label>
+          ))}
+        </fieldset>
+        {radios.map(({ name, legend, options }) => (
+          <fieldset>
+            <legend>{legend}</legend>
+            {options.map((o) => (
+              <label>
+                <input type="radio" name={name} value={o} /> {o}
+              </label>
+            ))}
+          </fieldset>
+        ))}
+        <div class="field">
+          <label for="access">
+            Anything we should know so you can take part fully?
+          </label>
+          <input id="access" name="access" maxlength="300" />
+        </div>
+        <button
+          type="submit"
+          class={buttonVariants({ size: "xl", className: "w-full sm:w-auto" })}
+        >
+          Send my answers
+        </button>
+      </form>
+    </div>
+  </Container>
+</section>
+
+<script>
+  const saved = new URLSearchParams(location.search).get("saved");
+  const status = document.querySelector<HTMLElement>("[data-saved]");
+  if (saved && status) {
+    status.textContent =
+      saved === "1"
+        ? "Thank you, your answers are saved."
+        : "We couldn't match this browser to your registration. Open this page in the browser you registered with, or email us your answers.";
+    status.hidden = false;
+  }
+</script>

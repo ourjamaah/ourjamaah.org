@@ -1,0 +1,43 @@
+---
+import Container from "@ourjamaah/ui/Container.astro";
+import { buttonVariants } from "@/components/ui/button";
+import { event } from "@/data/event";
+import AgentMock from "@/components/AgentMock.astro";
+
+const facts = [
+  ["When", `${event.date}, ${event.time}`],
+  ["Where", event.place],
+  ["Cost", `${event.price}. Free seats for anyone who asks.`],
+  ["Who", event.audience],
+];
+---
+
+<section class="band pattern">
+  <Container class="grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1fr_26rem]">
+    <div>
+      <h1 class="text-5xl leading-tight tracking-[-0.02em] sm:text-7xl">
+        {event.title}
+      </h1>
+      <p class="mt-5 max-w-[52ch] text-lg text-muted-foreground sm:text-xl">
+        {event.tagline}
+      </p>
+      <dl class="mt-8 grid max-w-2xl gap-3 text-lg">
+        {facts.map(([term, value]) => (
+          <div class="grid gap-x-4 sm:grid-cols-[5rem_1fr]">
+            <dt class="font-semibold">{term}</dt>
+            <dd class="text-muted-foreground">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <a href="#register" class={buttonVariants({ size: "xl" })}>
+          Reserve your seat · {event.price}
+        </a>
+        <p data-seats class="text-lg font-medium" aria-live="polite">
+          Limited to {event.seats} seats.
+        </p>
+      </div>
+    </div>
+    <AgentMock />
+  </Container>
+</section>

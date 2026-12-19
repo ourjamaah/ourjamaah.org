@@ -1,0 +1,22 @@
+---
+import Container from "@ourjamaah/ui/Container.astro";
+import OutcomeVisual from "@/components/OutcomeVisual.astro";
+import { outcomes } from "@/data/event";
+---
+
+<section aria-labelledby="outcomes-heading" class="py-14">
+  <Container>
+    <h2 id="outcomes-heading" class="text-3xl sm:text-4xl">
+      What you leave with
+    </h2>
+    <ul class="mt-8 grid gap-8 md:grid-cols-3 md:gap-6">
+      {outcomes.map(({ kind, rung, title, body }) => (
+        <li>
+          <OutcomeVisual kind={kind} rung={rung} />
+          <h3 class="mt-4 text-xl">{title}</h3>
+          <p class="mt-1 text-muted-foreground">{body}</p>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</section>

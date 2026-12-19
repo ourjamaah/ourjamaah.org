@@ -1,0 +1,42 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ourjamaah-events",
+  "account_id": "de011be818652cd288a0b1d934502de3",
+  "compatibility_date": "2026-11-01",
+  "main": "./worker/index.ts",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/admin", "/admin.csv"],
+  },
+  // Daily check for the data deletion date (PURGE_AFTER).
+  "triggers": { "crons": ["0 8 * * *"] },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ourjamaah-events",
+      "database_id": "d63ffe4f-7664-4207-ae09-53171d11de64",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_sender_addresses": ["events@ourjamaah.org"],
+    },
+  ],
+  "vars": {
+    "FROM_EMAIL": "events@ourjamaah.org",
+    // The Stripe Payment Link: $15, limited to 20 payments, promotion codes on,
+    // after payment redirect to https://events.ourjamaah.org/thanks/.
+    "PAYMENT_LINK": "https://buy.stripe.com/5kQdR9bHj6gx0sm9pIcjS05",
+    // 60 days after the event.
+    "PURGE_AFTER": "2027-03-31",
+  },
+  // Secrets (wrangler secret put): STRIPE_WEBHOOK_SECRET, ADMIN_PASSWORD.
+  "routes": [{ "pattern": "events.ourjamaah.org", "custom_domain": true }],
+  // No workers.dev or preview URLs: they would expose /admin and real data outside the domain.
+  "workers_dev": false,
+  "preview_urls": false,
+}

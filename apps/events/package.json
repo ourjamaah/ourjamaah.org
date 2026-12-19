@@ -1,0 +1,35 @@
+{
+  "name": "@ourjamaah/events",
+  "type": "module",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro build && wrangler d1 migrations apply DB --local && wrangler dev --ip 0.0.0.0",
+    "build": "astro build",
+    "check": "astro check",
+    "test": "vitest run",
+    "types": "wrangler types worker/worker-configuration.d.ts",
+    "deploy:dry-run": "astro build && wrangler deploy --dry-run",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.9",
+    "@base-ui/react": "^1.9.0",
+    "@ourjamaah/ui": "workspace:*",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.13",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "lucide-react": "^1.84.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.169.1"
+  }
+}

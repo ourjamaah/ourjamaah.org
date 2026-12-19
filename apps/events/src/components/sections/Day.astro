@@ -1,0 +1,102 @@
+---
+import Container from "@ourjamaah/ui/Container.astro";
+import Logo from "@/components/Logo.astro";
+import { schedule } from "@/data/event";
+
+// A block takes the colour of the first ladder rung it covers; setup is neutral and Dhuhr is gold.
+const fill = (rungs: number[], title: string) =>
+  rungs.length
+    ? "bg-(--rung) text-(--rung-foreground)"
+    : title === "Dhuhr"
+      ? "bg-accent text-accent-foreground"
+      : "bg-secondary text-secondary-foreground";
+const rungStyle = (rungs: number[]) =>
+  rungs.length ? `--rung: var(--rung-${rungs[0]})` : undefined;
+---
+
+<section aria-labelledby="day-heading" class="py-14">
+  <Container>
+    <h2 id="day-heading" class="text-3xl sm:text-4xl">
+      The day
+    </h2>
+    <p class="mt-3 max-w-[60ch] text-lg text-muted-foreground">
+      The plan is set. Your answers when you sign up tell us how fast to go and
+      which examples to use.
+    </p>
+
+    <!-- Overview: each block is as wide as it is long. The list below says the same in words. -->
+    <div aria-hidden="true" class="mt-8 hidden sm:block">
+      <div class="flex gap-1">
+        {schedule.map(({ title, minutes, time, rungs }) => (
+          <div
+            style={`flex: ${minutes}; ${rungStyle(rungs) ?? ""}`}
+            class:list={[
+              "rung min-w-0 rounded-lg px-3 py-3",
+              fill(rungs, title),
+            ]}
+          >
+            <p class="text-sm tabular-nums">{time}</p>
+            <p class="truncate font-semibold">{title}</p>
+          </div>
+        ))}
+      </div>
+      <p class="mt-2 text-end text-sm tabular-nums text-muted-foreground">
+        Done by 1:30
+      </p>
+    </div>
+
+    <ol class="mt-10 max-w-3xl">
+      {schedule.map(({ time, title, minutes, rungs, what, tools }) => (
+        <li
+          class="rung grid grid-cols-[3.5rem_1rem_1fr] gap-x-4 sm:grid-cols-[4.5rem_1rem_1fr]"
+          style={rungStyle(rungs)}
+        >
+          <p class="pt-0.5 text-end">
+            <span class="block font-semibold tabular-nums">{time}</span>
+            <span class="block text-sm text-muted-foreground">
+              {minutes} min
+            </span>
+          </p>
+          <div aria-hidden="true" class="flex flex-col items-center">
+            <span
+              class:list={[
+                "mt-1.5 size-4 shrink-0 rounded-full",
+                fill(rungs, title),
+                !rungs.length && title !== "Dhuhr" && "border-2 border-input",
+              ]}
+            />
+            <span class="w-px flex-1 bg-border" />
+          </div>
+          <div class="pb-9">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <h3 class="text-xl">{title}</h3>
+              {rungs.map((n) => (
+                <span
+                  class="rung rounded-full bg-(--rung) px-2.5 py-0.5 text-sm font-semibold text-(--rung-foreground)"
+                  style={`--rung: var(--rung-${n})`}
+                >
+                  Rung {n}
+                </span>
+              ))}
+            </div>
+            <p class="mt-2 max-w-[60ch]">{what}</p>
+            {tools.length > 0 && (
+              <div class="mt-3 flex gap-2">
+                {tools.map((name) => (
+                  <Logo name={name} size={28} />
+                ))}
+              </div>
+            )}
+          </div>
+        </li>
+      ))}
+      <li class="grid grid-cols-[3.5rem_1rem_1fr] gap-x-4 sm:grid-cols-[4.5rem_1rem_1fr]">
+        <p class="pt-0.5 text-end font-semibold tabular-nums">1:30</p>
+        <div aria-hidden="true" class="flex justify-center">
+          <span class="mt-1.5 size-4 rounded-full bg-foreground" />
+        </div>
+        <h3 class="text-xl">Done</h3>
+      </li>
+    </ol>
+  </Container>
+</section>

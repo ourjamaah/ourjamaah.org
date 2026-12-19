@@ -1,0 +1,45 @@
+/*
+ * The event's own palette: one colour per rung of the AI ladder, used wherever a rung appears
+ * (ladder, schedule, outcomes). The brand's navy, cream, gold, fonts and logo still tie the page to
+ * the other Our Jamaah sites. Contrast pairs are in apps/events/DESIGN.md.
+ */
+:root {
+  --rung-1: #2b66a8; /* Chat: blue */
+  --rung-2: #6f47a6; /* Make things in chat: violet */
+  --rung-3: #11736d; /* An agent on your computer: teal */
+  --rung-4: #ad4824; /* Put it online: terracotta */
+  --rung-5: #3a7630; /* Let it run: green */
+  --rung-foreground: #fff; /* text on a solid rung colour, 5.5:1 or more */
+}
+
+/* Set --rung on an element (style="--rung: var(--rung-3)") to get its tint and ink. */
+.rung {
+  --rung-tint: color-mix(in srgb, var(--rung) 12%, #fff);
+  --rung-ink: var(--rung);
+}
+@media (prefers-color-scheme: dark) {
+  .rung {
+    --rung-tint: color-mix(in srgb, var(--rung) 22%, var(--navy-900));
+    --rung-ink: color-mix(in srgb, var(--rung) 45%, #fff);
+  }
+}
+
+/* Eight-point stars joined in a lattice, after the eight people in the ring. Fades out under the text. */
+.pattern {
+  position: relative;
+  isolation: isolate;
+}
+.pattern::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--band-accent);
+  opacity: 0.16;
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.25'%3E%3Crect x='18' y='18' width='20' height='20'/%3E%3Crect x='18' y='18' width='20' height='20' transform='rotate(45 28 28)'/%3E%3Cpath d='M28 0v13.9M28 42.1V56M0 28h13.9M42.1 28H56'/%3E%3C/g%3E%3C/svg%3E")
+      0 0 / 56px 56px repeat,
+    linear-gradient(to right, transparent 25%, #000 75%);
+  mask-composite: intersect;
+}
