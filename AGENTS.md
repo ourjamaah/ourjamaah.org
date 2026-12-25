@@ -43,7 +43,7 @@ Node 22.23+ and pnpm 11 (`packageManager` pins it; run `corepack enable` if `pnp
 pnpm install
 pnpm dev               # main app at http://localhost:4321, also on the network (--host)
 pnpm dev:masjids       # masjid directory
-pnpm verify            # whole workspace: format check, tests, astro check, lint, unused code (knip), build; CI runs this
+pnpm verify            # whole workspace: format check, tests, type check (tsrs), lint, unused code (knip), build; CI runs this
 pnpm format            # fix formatting
 pnpm sync:brand        # refresh brand files from ../brand (docs/brand-files.md)
 pnpm test              # unit tests (Vitest, masjids app)

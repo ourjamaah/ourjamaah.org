@@ -15,8 +15,8 @@
     "check": "pnpm -r check",
     "lint": "eslint .",
     "unused": "knip",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "sync:brand": "node scripts/sync-brand.mjs",
     "verify": "pnpm format:check && pnpm test && pnpm check && pnpm lint && pnpm unused && pnpm -r build",
     "dev:masjids": "pnpm --filter @ourjamaah/masjids dev",
@@ -24,12 +24,14 @@
     "dev:events": "pnpm --filter @ourjamaah/events dev"
   },
   "devDependencies": {
+    "@astrojs/compiler-rs": "^0.6.0",
+    "@astrojs/ts-content-mapper": "^0.2.1",
     "astro": "^7.4.13",
     "eslint": "^10.16.0",
     "eslint-plugin-astro": "^3.2.3",
     "knip": "^6.49.0",
-    "prettier": "^3.10.1",
-    "prettier-plugin-astro": "^1.1.2",
+    "oxfmt": "^0.84.0",
+    "tsrs": "^7.1.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0"
   }
