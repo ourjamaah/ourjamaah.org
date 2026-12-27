@@ -15,15 +15,15 @@
     "maghrib": "sunset",
     "isha": "19:35",
     "source": {
-      "label": "Masjid Omar Alerts WhatsApp group description"
+      "label": "Masjid Omar Alerts WhatsApp group description and announcement"
     },
-    "checked": "2026-12-27"
+    "checked": "2026-12-20"
   },
   "jumuah": {
     "times": ["14:15"],
     "source": {
       "label": "Masjid Omar Alerts WhatsApp group description"
     },
-    "checked": "2026-12-27"
+    "checked": "2026-12-20"
   }
 }
