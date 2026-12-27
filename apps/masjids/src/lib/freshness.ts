@@ -34,7 +34,7 @@ export function addDays(date: string, days: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-const daysBetween = (from: string, to: string) =>
+export const daysBetween = (from: string, to: string) =>
   Math.round((utcDate(to).getTime() - utcDate(from).getTime()) / 86_400_000);
 
 // Tampa's wall clock at 17:00 UTC is noon or 1 PM, so it differs across a US clock change.

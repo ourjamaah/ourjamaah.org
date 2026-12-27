@@ -16,9 +16,11 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
+import { lunarMonth, moonPhase, phaseName, whiteDaysNotice } from "@/lib/moon";
 import { solarDay, TAMPA_SKY } from "@/lib/solar-day";
-import { formatDate } from "@/lib/time";
+import { addDays, formatDate } from "@/lib/time";
 import { cn } from "@/lib/utils";
+import { LunarMonth, Moon, WhiteDays } from "./Moon";
 import { SkyChart, SkyPreview, useSkyMotion } from "./SkyChart";
 import type { useNearest } from "./useNearest";
 
@@ -67,7 +69,21 @@ export function SolarClock({
     [instant, place],
   );
   const { motion, changed, replay } = useSkyMotion(data?.isNight);
-  const HeaderIcon = data?.isNight ? MoonIcon : SunIcon;
+  const phase = instant ? moonPhase(instant) : 0;
+  // The Islamic day begins at Maghrib, so the evening already belongs to tomorrow's date.
+  const maghrib = data?.events.find(({ key }) => key === "maghrib")?.time;
+  const islamicDay =
+    data && maghrib && data.instant >= maghrib
+      ? addDays(data.date, 1)
+      : data?.date;
+  const lunar = useMemo(
+    () => (islamicDay ? lunarMonth(islamicDay) : null),
+    [islamicDay],
+  );
+  const whiteNotice =
+    data && lunar && islamicDay
+      ? whiteDaysNotice(data.date, islamicDay, lunar.white)
+      : null;
   const tonight = data?.isNight ? data.night : null;
   const next = data?.nextPrayer;
   const minutesLeft =
@@ -132,10 +148,14 @@ export function SolarClock({
         <span className="flex flex-wrap items-center gap-2 sm:gap-5">
           <span className="min-w-0 flex-1 basis-28 wrap-break-word">
             <span className="flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-sky-muted">
-              <HeaderIcon
-                aria-hidden="true"
-                className="size-4 shrink-0 text-sky-sun"
-              />
+              {data?.isNight ? (
+                <Moon phase={phase} className="size-4 shrink-0" />
+              ) : (
+                <SunIcon
+                  aria-hidden="true"
+                  className="size-4 shrink-0 text-sky-sun"
+                />
+              )}
               {local ? "Calculated near you" : "Calculated for Tampa"}
             </span>
             <span
@@ -161,7 +181,7 @@ export function SolarClock({
           {/* Keeps its room while open, so the text above never rewraps; the full chart takes over below. The Now screen opens on the chart, so its headline gets the whole width. */}
           {!open && (
             <span className="aspect-2/1 w-[37%] max-w-48 shrink-0 transition-[opacity,translate] duration-300 ease-out-expo group-aria-expanded/sun:translate-y-3 group-aria-expanded/sun:opacity-0 motion-reduce:translate-y-0! forced-colors:hidden">
-              {data && <SkyPreview data={data} />}
+              {data && <SkyPreview data={data} phase={phase} />}
             </span>
           )}
           <span className="sr-only">Sun and prayer times</span>
@@ -207,9 +227,19 @@ export function SolarClock({
               );
             })}
         </span>
+        {/* shortcut: appears once the time is known, so the page below moves down on those few days; hold its room before paint, as the pinned cards do, if that shows. */}
+        {data && lunar && islamicDay && whiteNotice && (
+          <WhiteDays
+            lunar={lunar}
+            notice={whiteNotice}
+            phase={phase}
+            date={data.date}
+            islamicDay={islamicDay}
+          />
+        )}
       </CollapsibleTrigger>
       <CollapsibleContent>
-        <SkyChart data={data} motion={motion} />
+        <SkyChart data={data} motion={motion} phase={phase} />
         <div className="mt-1 border-t border-sky-muted/25 px-2 pt-2 pb-2 sm:px-4">
           <div className="flex items-center justify-between gap-2">
             <p className="min-w-0 truncate text-xs text-sky-muted">
@@ -278,6 +308,13 @@ export function SolarClock({
                 North America method, standard Asr. See the directory for masjid
                 iqama times.
               </p>
+              {lunar && islamicDay && (
+                <LunarMonth
+                  lunar={lunar}
+                  phaseName={phaseName(phase)}
+                  islamicDay={islamicDay}
+                />
+              )}
             </>
           )}
         </div>

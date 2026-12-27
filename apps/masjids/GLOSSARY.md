@@ -28,6 +28,12 @@ The channel a masjid's time came from, such as its website or a WhatsApp announc
 The masjid a visitor chose to see first.
 _Avoid_: Favorite
 
+**White days**:
+The 13th, 14th and 15th of a Hijri month, a sunnah fast. The site takes them from the Umm al-Qura calendar; Ramadan has none and Dhul-Hijjah has only the 14th and 15th.
+
+**Islamic day**:
+A day of the Hijri calendar. It begins at Maghrib, so after Maghrib the site shows tomorrow's Hijri date.
+
 **Screen**:
 One of the directory's three pages: Now (the calculated starts and the time left), Pinned (the visitor's pinned masjids) and Find (every masjid, search and the map).
 _Avoid_: Tab (the tab bar links the screens), view (Daily and Jumu‘ah are the views)
