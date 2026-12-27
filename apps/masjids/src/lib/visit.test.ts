@@ -1,12 +1,10 @@
 import { describe, expect, it } from "vitest";
 import type { Masjid } from "./masjid-schema";
 import {
-  closeSearch,
   FIRST_VISIT,
   linkedId,
   listing,
   openLinked,
-  openSearch,
   pin,
   search,
   searchStatus,
@@ -34,83 +32,41 @@ const visit = (changes: Partial<Visit>): Visit => ({
 });
 
 describe("visit", () => {
-  it("a shared link opens its row, or leaves a pinned card to show it", () => {
+  it("a shared link opens its row and clears a search that could hide it", () => {
     const known = ["a", "b"];
     expect(linkedId("#b", known)).toBe("b");
     expect(linkedId("#nope", known)).toBe(null);
     expect(linkedId("", known)).toBe(null);
-    const before = visit({ query: "alpha", searchOpen: true, pins: ["a"] });
-    expect(openLinked(before, "b")).toEqual({
+    const before = visit({ query: "alpha", pins: ["a"] });
+    expect(openLinked(before, "a")).toEqual({
       ...before,
       query: "",
-      searchOpen: false,
-      openId: "b",
+      openId: "a",
     });
-    expect(openLinked(before, "a").openId).toBe(null);
   });
 
-  it("first visit shows every masjid and the search box", () => {
-    const view = listing(FIRST_VISIT, rows);
+  it("Find lists every masjid, pinned or not", () => {
+    const view = listing(visit({ pins: ["c", "a"] }), rows);
     expect(view.searching).toBe(false);
-    expect(view.showSearch).toBe(true);
-    expect(view.pinned).toEqual([]);
+    expect(ids(view.pinned)).toEqual(["c", "a"]);
     expect(ids(view.rows)).toEqual(["a", "b", "c"]);
   });
 
-  it("pinning from the table moves focus, announces, and resets search", () => {
-    const before = visit({ query: "beta", searchOpen: true, openId: "a" });
-    const next = pin(before, beta, false);
-    expect(next.visit.pins).toEqual(["b"]);
-    expect(next.focus).toBe("pin-b");
-    expect(next.status).toBe("Pinned Beta Masjid");
-    expect(next.visit.query).toBe("");
-    expect(next.visit.searchOpen).toBe(false);
-    expect(next.visit.openId).toBe(null);
+  it("pinning announces and leaves the search and the open row alone", () => {
+    const before = visit({ query: "beta", openId: "b" });
+    const pinned = pin(before, beta);
+    expect(pinned.visit).toEqual({ ...before, pins: ["b"] });
+    expect(pinned.status).toBe("Pinned Beta Masjid");
+    const unpinned = pin(pinned.visit, beta);
+    expect(unpinned.visit).toEqual(before);
+    expect(unpinned.status).toBe("Unpinned Beta Masjid");
   });
 
-  it("unpinning keeps the search text", () => {
-    const before = visit({ query: "alpha", searchOpen: true, pins: ["b"] });
-    const next = pin(before, beta, false);
-    expect(next.visit.pins).toEqual([]);
-    expect(next.visit.query).toBe("alpha");
-    expect(next.status).toBe("Unpinned Beta Masjid");
-    expect(next.focus).toBe("pin-b");
-  });
-
-  it("pinning on the map while searching keeps search open and focus put", () => {
-    const before = visit({ query: "alpha" });
-    const next = pin(before, alpha, true);
-    expect(next.visit.searchOpen).toBe(true);
-    expect(next.visit.query).toBe("alpha");
-    expect(next.visit.pins).toEqual(["a"]);
-    expect(next.focus).toBe(null);
-    expect(next.status).toBe("Pinned Alpha Masjid");
-  });
-
-  it("pinned masjids are hidden while searching", () => {
+  it("a search filters the rows and keeps the pinned masjids", () => {
     const view = listing(visit({ query: "beta", pins: ["a"] }), rows);
     expect(view.searching).toBe(true);
-    expect(view.pinned).toEqual([]);
+    expect(ids(view.pinned)).toEqual(["a"]);
     expect(ids(view.rows)).toEqual(["b"]);
-  });
-
-  it("unsearched view lists pins in pin order, then the rest", () => {
-    const view = listing(visit({ pins: ["c", "a"] }), rows);
-    expect(view.showSearch).toBe(false);
-    expect(view.pinned.map((r) => r.masjid.id)).toEqual(["c", "a"]);
-    expect(ids(view.rows)).toEqual(["b"]);
-  });
-
-  it("opening and closing search", () => {
-    const opened = openSearch(FIRST_VISIT);
-    expect(opened.visit.searchOpen).toBe(true);
-    expect(opened.focus).toBe("directory-search-input");
-
-    const closed = closeSearch(
-      visit({ query: "x", searchOpen: true, openId: "a", pins: ["b"] }),
-    );
-    expect(closed.visit).toEqual(visit({ pins: ["b"] }));
-    expect(closed.focus).toBe("open-search");
   });
 
   it("toggling an open row", () => {

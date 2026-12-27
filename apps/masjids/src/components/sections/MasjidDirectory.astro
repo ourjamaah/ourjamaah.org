@@ -1,27 +1,33 @@
 ---
-import Directory from "@/features/directory/Directory";
+import Directory, { type Screen } from "@/features/directory/Directory";
 import { directionsUrl, masjidPath, reportUrl } from "@/lib/links";
 import { textLinkVariants } from "@/components/ui/text-link";
 import { getMasjids } from "@/lib/masjids";
 import { COMING_SOON } from "@/lib/wording";
 
+interface Props {
+  screen: Screen;
+}
+
+const { screen } = Astro.props;
 const masjids = await getMasjids();
 const link = textLinkVariants({ size: "touch" });
 ---
 
 <!-- Before the first paint, so the pinned cards' room is held instead of pushing the page down. -->
-<script is:inline>
-  try {
-    const n = JSON.parse(localStorage.getItem("pins") || "[]").length;
-    const root = document.documentElement.style;
-    if (n > 0) {
-      root.setProperty("--pin-rows", n);
-      root.setProperty("--pin-rows-md", Math.ceil(n / 2));
-    }
-  } catch {}
+<script is:inline data-screen={screen}>
+  if (document.currentScript.dataset.screen === "pinned")
+    try {
+      const n = JSON.parse(localStorage.getItem("pins") || "[]").length;
+      const root = document.documentElement.style;
+      if (n > 0) {
+        root.setProperty("--pin-rows", n);
+        root.setProperty("--pin-rows-md", Math.ceil(n / 2));
+      }
+    } catch {}
 </script>
 <div class="js-only">
-  <Directory client:load masjids={masjids} />
+  <Directory client:load masjids={masjids} screen={screen} />
 </div>
 
 <!-- Without JavaScript nothing can tell whether a time is still current, so none is shown. -->

@@ -551,7 +551,7 @@
 /* The pinned cards' room while the page learns the time. Rows come from the saved pins
    (MasjidDirectory.astro); a card is about 20rem tall. */
 .pinned-placeholder {
-  --pin-card: 20rem;
+  --pin-card: 24rem;
   display: none;
 }
 :root[style*="--pin-rows"] .pinned-placeholder {
@@ -597,7 +597,18 @@
   }
 }
 
-/* Pinning and unpinning (Directory pin): cards glide to their new places, the rest crossfades. */
+/* Moving between Now, Pinned and Find crossfades where the browser can; elsewhere it is a plain page load. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+/* The tab bar holds still while the screen behind it changes. */
+.tab-bar {
+  view-transition-name: tab-bar;
+}
+
+/* Unpinning (Directory pin): the remaining cards glide together, the rest crossfades. */
 ::view-transition-group(*) {
   animation-duration: 0.45s;
   animation-timing-function: var(--ease-out-expo);

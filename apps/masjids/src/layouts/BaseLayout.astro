@@ -2,12 +2,15 @@
 import Footer from "@/components/layout/Footer.astro";
 import Header from "@/components/layout/Header.astro";
 import SeoHead from "@/components/layout/SeoHead.astro";
+import TabBar from "@/components/layout/TabBar.astro";
 import "@/styles/global.css";
 
 interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  /** A screen that installs as its own home-screen icon names its own manifest. */
+  manifest?: string;
 }
 ---
 
@@ -16,8 +19,10 @@ interface Props {
   <head>
     <SeoHead {...Astro.props} />
   </head>
-  <body>
+  {/* On phones the tab bar is fixed to the bottom; the padding keeps the footer clear of it. */}
+  <body class="max-sm:pb-16">
     <Header />
+    <TabBar />
     <main class="site-shell py-5 sm:py-8">
       <slot />
     </main>

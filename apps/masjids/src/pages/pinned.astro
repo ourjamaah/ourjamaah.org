@@ -1,0 +1,14 @@
+---
+import MasjidDirectory from "@/components/sections/MasjidDirectory.astro";
+import { SITE } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<!-- What this page shows is saved in the visitor's browser, so there is nothing to index. -->
+<BaseLayout
+  title={`Pinned masjids · ${SITE.name}`}
+  description="The masjids you pinned, with today’s confirmed iqama and Jumu‘ah times."
+  noindex
+>
+  <MasjidDirectory screen="pinned" />
+</BaseLayout>

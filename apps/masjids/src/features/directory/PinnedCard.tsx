@@ -235,8 +235,8 @@ export function PinnedCard({
         )}
       </div>
       <div className="flex min-w-0 flex-col gap-2 p-4 wrap-break-word empty:hidden">
-        {/* With nothing upcoming, the confirmed times show without opening the card. */}
-        {!next && shown.times !== "unconfirmed" && (
+        {/* The day's confirmed times show without opening the card. */}
+        {shown.times !== "unconfirmed" && (
           <div className="group-has-aria-expanded/card:hidden">
             {shown.times === "jumuah" ? (
               <JumuahLine masjid={masjid} schedule={schedule} />

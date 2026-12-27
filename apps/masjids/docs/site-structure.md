@@ -4,9 +4,9 @@ A page picks a layout and lists sections; sections are built from components.
 
 | Folder                    | Holds                                                        |
 | ------------------------- | ------------------------------------------------------------ |
-| `src/pages/`              | Routes only: the directory, `masjids/[id]` pages (metadata plus one section), `style-guide`, `whats-new`, `masjids.json`, `llms.txt` and `sitemap.xml` |
+| `src/pages/`              | Routes only: the directory's three screens (`index`, `now`, `pinned`), `masjids/[id]` pages (metadata plus one section), `style-guide`, `whats-new`, `masjids.json`, `llms.txt` and `sitemap.xml` |
 | `src/layouts/`            | `BaseLayout.astro`, the one owner of `<html>` and global CSS |
-| `src/components/layout/`  | Page frame: header, footer, head, Facebook link              |
+| `src/components/layout/`  | Page frame: header, tab bar, footer, head, Facebook link     |
 | `src/components/sections/`| One page band each; `MasjidPage.astro` is a masjid's page body |
 | `src/components/ui/`      | shadcn components                                            |
 | `src/features/directory/` | The interactive masjid list, its narrow header and what each view shows |

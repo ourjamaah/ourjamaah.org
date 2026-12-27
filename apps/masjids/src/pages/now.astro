@@ -1,0 +1,13 @@
+---
+import MasjidDirectory from "@/components/sections/MasjidDirectory.astro";
+import { SITE } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title={`Prayer times now · ${SITE.name}`}
+  description="Today’s calculated prayer starts for Tampa, the time left until the next one, and the next iqama at your pinned masjids."
+  manifest="/now.webmanifest"
+>
+  <MasjidDirectory screen="now" />
+</BaseLayout>
