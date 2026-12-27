@@ -12,6 +12,11 @@ export interface Change {
 
 export const CHANGES: Change[] = [
   {
+    date: "2026-12-27",
+    kind: "new",
+    text: "The Now tab shows the Qibla, the direction to Mecca, in degrees from true north for your location or Tampa.",
+  },
+  {
     date: "2026-12-26",
     kind: "new",
     text: "The site now has three screens, with tabs at the bottom of a phone: Now for today’s prayer starts and the time left, Pinned for your masjids’ day, and Find for every masjid, the map and search.",

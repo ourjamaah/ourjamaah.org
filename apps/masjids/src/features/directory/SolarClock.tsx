@@ -243,7 +243,11 @@ export function SolarClock({
         <div className="mt-1 border-t border-sky-muted/25 px-2 pt-2 pb-2 sm:px-4">
           <div className="flex items-center justify-between gap-2">
             <p className="min-w-0 truncate text-xs text-sky-muted">
-              {local ? "Your location" : "Tampa, Florida"}
+              {local
+                ? location.old
+                  ? "Your last location"
+                  : "Your location"
+                : "Tampa, Florida"}
               {data && ` · ${formatDate(data.date)}`}
             </p>
             <Button
@@ -275,6 +279,43 @@ export function SolarClock({
           )}
           {data && (
             <>
+              {open && (
+                <p className="flex flex-wrap items-center justify-between gap-2 border-t border-sky-muted/25 py-2">
+                  <span className="flex items-center gap-2 font-semibold">
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 32 32"
+                      className="size-8 text-sky-sun"
+                    >
+                      <circle
+                        cx="16"
+                        cy="16"
+                        r="15"
+                        fill="none"
+                        stroke="currentColor"
+                      />
+                      <path
+                        d="M16 1v3m0 24v3M1 16h3m24 0h3"
+                        stroke="currentColor"
+                      />
+                      <g
+                        transform={`rotate(${data.qibla} 16 16)`}
+                        fill="currentColor"
+                      >
+                        <path d="M16 5l4 13-4-2-4 2Z" />
+                        <path d="M16 27l4-9-4-2-4 2Z" opacity=".45" />
+                      </g>
+                    </svg>
+                    Qibla
+                  </span>
+                  <span className="text-xs text-sky-muted">
+                    <strong className="mr-1 text-xl font-semibold text-sky-sun tabular-nums">
+                      {data.qibla}°
+                    </strong>{" "}
+                    from true north
+                  </span>
+                </p>
+              )}
               {tonight && (
                 <p className="border-t border-sky-muted/25 py-2 text-xs text-sky-muted">
                   Tonight is {Math.floor(tonight.minutes / 60)}h{" "}
