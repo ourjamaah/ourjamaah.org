@@ -8,6 +8,17 @@ import {
 } from "./solar-day";
 
 describe("Tampa solar chart", () => {
+  it("gives the Qibla clockwise from true north for the selected place", () => {
+    const instant = new Date("2026-11-26T18:00:00Z");
+    expect(solarDay(instant, TAMPA_SKY).qibla).toBe(55);
+    const london = {
+      latitude: 51.507,
+      longitude: -0.128,
+      zone: "Europe/London",
+    };
+    expect(solarDay(instant, london).qibla).toBe(119);
+  });
+
   it("places the afternoon sun on the descending arc with Asr next", () => {
     const data = solarDay(new Date("2026-11-26T18:00:00Z"), TAMPA_SKY);
     expect(data.events.map(({ label }) => label)).toEqual([

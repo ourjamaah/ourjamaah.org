@@ -2,6 +2,7 @@ import {
   CalculationMethod,
   Coordinates,
   PrayerTimes,
+  Qibla,
   SunnahTimes,
 } from "adhan";
 import { getPosition } from "suncalc";
@@ -191,6 +192,7 @@ export function solarDay(instant: Date, location: SkyLocation) {
     clock,
     date,
     instant,
+    qibla: Math.round(Qibla(coordinates)) % 360,
     events: events.map((event) => ({ ...event, ...point(event.time) })),
     nextPrayer,
     previousEvent,
