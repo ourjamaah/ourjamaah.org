@@ -227,7 +227,8 @@ export function SolarClock({
               );
             })}
         </span>
-        {/* shortcut: appears once the time is known, so the page below moves down on those few days; hold its room before paint, as the pinned cards do, if that shows. */}
+        {/* Its room is held before the time is known (MasjidDirectory.astro), so the page below stays put. shortcut: the evening after the last white day the held room closes once; decide from Maghrib there if that shows. */}
+        {!data && <span className="white-days-room" />}
         {data && lunar && islamicDay && whiteNotice && (
           <WhiteDays
             lunar={lunar}

@@ -558,6 +558,15 @@
   outline: none;
 }
 
+/* The white-days line's room while the page learns the time, on the days it shows. */
+.white-days-room {
+  display: none;
+}
+:root[data-white-days] .white-days-room {
+  display: block;
+  height: 5.25rem;
+}
+
 /* The pinned cards' room while the page learns the time. Rows come from the saved pins
    (MasjidDirectory.astro); a card is about 20rem tall. */
 .pinned-placeholder {

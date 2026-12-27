@@ -25,6 +25,26 @@ const link = textLinkVariants({ size: "touch" });
         root.setProperty("--pin-rows-md", Math.ceil(n / 2));
       }
     } catch {}
+  // The same for the sun panel's white-days line, on the Hijri days it shows (whiteDaysNotice in lib/moon.ts).
+  try {
+    const calendar = new Intl.DateTimeFormat("en-US", {
+      calendar: "islamic-umalqura",
+      timeZone: "America/New_York",
+      day: "numeric",
+      month: "numeric",
+    });
+    const part = (type) =>
+      Number(calendar.formatToParts().find((p) => p.type === type).value);
+    const day = part("day");
+    const month = part("month");
+    if (
+      calendar.resolvedOptions().calendar === "islamic-umalqura" &&
+      month !== 9 &&
+      day <= 15 &&
+      day >= (month === 12 ? 11 : 10)
+    )
+      document.documentElement.dataset.whiteDays = "";
+  } catch {}
 </script>
 <div class="js-only">
   <Directory client:load masjids={masjids} screen={screen} />
