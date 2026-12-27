@@ -19,20 +19,6 @@
   },
   "iqamaPeriods": [
     {
-      "from": "2026-12-19",
-      "to": "2026-12-25",
-      "fajr": "06:20",
-      "dhuhr": "12:45",
-      "asr": "15:40",
-      "maghrib": "sunset+7",
-      "isha": "19:30",
-      "source": {
-        "label": "ISPC website prayer times",
-        "url": "https://www.ispcfl.org/"
-      },
-      "checked": "2026-12-13"
-    },
-    {
       "from": "2026-12-26",
       "to": "2026-12-31",
       "fajr": "06:20",
