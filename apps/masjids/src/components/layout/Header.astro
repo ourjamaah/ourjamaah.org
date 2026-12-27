@@ -2,8 +2,10 @@
 import FacebookLink from "./FacebookLink.astro";
 import { SITE } from "@/data/site";
 
-// The name is the home page's heading; other pages bring their own.
-const Name = Astro.url.pathname === "/" ? "h1" : "p";
+// The name is the heading of the directory's three screens; other pages bring their own.
+const Name = ["/", "/now/", "/pinned/"].includes(Astro.url.pathname)
+  ? "h1"
+  : "p";
 ---
 
 <header class="border-b bg-card">

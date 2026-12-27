@@ -12,6 +12,21 @@ export interface Change {
 
 export const CHANGES: Change[] = [
   {
+    date: "2026-12-26",
+    kind: "new",
+    text: "The site now has three screens, with tabs at the bottom of a phone: Now for today’s prayer starts and the time left, Pinned for your masjids’ day, and Find for every masjid, the map and search.",
+  },
+  {
+    date: "2026-12-26",
+    kind: "new",
+    text: "The site opens on Pinned once you have pinned a masjid. “Open on” in the footer lets you choose Now, Pinned or Find. Add the Now screen to your home screen and its icon opens straight there.",
+  },
+  {
+    date: "2026-12-26",
+    kind: "improved",
+    text: "Today’s five prayer starts are always in view, a pinned masjid shows its whole day without a tap, and the address now keeps your search, Daily or Jumu‘ah, the map and the open masjid, so you can share exactly what you see.",
+  },
+  {
     date: "2026-12-20",
     kind: "masjid",
     text: "Omar’s daily prayers and Jumu‘ah are back on the schedule, with a later Fajr iqama.",

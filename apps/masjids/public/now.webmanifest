@@ -1,0 +1,20 @@
+{
+  "id": "/now/",
+  "name": "Prayer Times Now · Tampa Bay Masjids",
+  "short_name": "Prayer Now",
+  "start_url": "/now/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#176248",
+  "theme_color": "#176248",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

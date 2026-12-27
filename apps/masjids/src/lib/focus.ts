@@ -6,7 +6,7 @@ export const FOCUS = {
   pin: (id: string) => `pin-${id}`,
   row: (id: string) => `row-${id}`,
   searchInput: "directory-search-input",
-  openSearch: "open-search",
+  undo: "undo-unpin",
   nearest: "nearest",
   later: "later",
 } as const;

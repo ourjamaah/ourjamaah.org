@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/collapsible";
 import { solarDay, TAMPA_SKY } from "@/lib/solar-day";
 import { formatDate } from "@/lib/time";
+import { cn } from "@/lib/utils";
 import { SkyChart, SkyPreview, useSkyMotion } from "./SkyChart";
 import type { useNearest } from "./useNearest";
 
@@ -39,9 +40,12 @@ const listLabels: Partial<Record<keyof typeof eventIcons, string>> = {
 
 export function SolarClock({
   location,
+  open = false,
 }: {
   /** Shared with the list, so one grant serves both. */
   location: ReturnType<typeof useNearest>;
+  /** The Now screen starts with the chart and every time on show. */
+  open?: boolean;
 }) {
   const [instant, setInstant] = useState<Date | null>(null);
   const [useTampa, setUseTampa] = useState(false);
@@ -111,6 +115,7 @@ export function SolarClock({
     <Card
       render={
         <Collapsible
+          defaultOpen={open}
           render={<section aria-labelledby="solar-heading" />}
           onOpenChange={(open) => open && replay()}
         />
@@ -133,7 +138,15 @@ export function SolarClock({
               />
               {local ? "Calculated near you" : "Calculated for Tampa"}
             </span>
-            <span className="mt-1 block text-balance text-base leading-tight sm:font-heading font-semibold text-sky-sun tabular-nums sm:text-xl">
+            <span
+              className={cn(
+                "mt-1 block text-balance leading-tight font-semibold text-sky-sun tabular-nums",
+                // On the Now screen the countdown is the headline.
+                open
+                  ? "font-heading text-2xl sm:text-3xl"
+                  : "text-base sm:font-heading sm:text-xl",
+              )}
+            >
               {!data
                 ? "Calculating…"
                 : next
@@ -145,15 +158,54 @@ export function SolarClock({
               {started ?? "\u00a0"}
             </span>
           </span>
-          {/* Keeps its room while open, so the text above never rewraps; the full chart takes over below. */}
-          <span className="aspect-2/1 w-[37%] max-w-48 shrink-0 transition-[opacity,translate] duration-300 ease-out-expo group-aria-expanded/sun:translate-y-3 group-aria-expanded/sun:opacity-0 motion-reduce:translate-y-0! forced-colors:hidden">
-            {data && <SkyPreview data={data} />}
-          </span>
+          {/* Keeps its room while open, so the text above never rewraps; the full chart takes over below. The Now screen opens on the chart, so its headline gets the whole width. */}
+          {!open && (
+            <span className="aspect-2/1 w-[37%] max-w-48 shrink-0 transition-[opacity,translate] duration-300 ease-out-expo group-aria-expanded/sun:translate-y-3 group-aria-expanded/sun:opacity-0 motion-reduce:translate-y-0! forced-colors:hidden">
+              {data && <SkyPreview data={data} />}
+            </span>
+          )}
           <span className="sr-only">Sun and prayer times</span>
           <ChevronDownIcon
             aria-hidden="true"
             className="size-4 shrink-0 transition-transform duration-350 ease-out-expo group-aria-expanded/sun:rotate-180"
           />
+        </span>
+        {/* Today's five starts stay in view while the panel is closed. Their room is held before the time is known. */}
+        <span className="mt-2 grid min-h-11 grid-cols-5 gap-1 text-center tabular-nums">
+          {data?.events
+            .filter(({ key }) => key !== "sunrise")
+            .map(({ key, label, time }) => {
+              const current = previous?.time.getTime() === time.getTime();
+              return (
+                <span
+                  key={key}
+                  className={cn(
+                    "py-1",
+                    current && "shadow-[inset_0_-2px_0_var(--sky-sun)]",
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "block text-xs",
+                      current ? "font-semibold text-sky-sun" : "text-sky-muted",
+                    )}
+                  >
+                    {label}
+                  </span>
+                  <span
+                    className={cn(
+                      "block text-sm",
+                      time > data.instant || current
+                        ? "font-semibold"
+                        : "text-sky-muted",
+                    )}
+                  >
+                    {data.clock.format(time).replace(/\s?[AP]M/, "")}
+                    {current && <span className="sr-only"> now</span>}
+                  </span>
+                </span>
+              );
+            })}
         </span>
       </CollapsibleTrigger>
       <CollapsibleContent>

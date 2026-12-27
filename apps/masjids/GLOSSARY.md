@@ -28,6 +28,10 @@ The channel a masjid's time came from, such as its website or a WhatsApp announc
 The masjid a visitor chose to see first.
 _Avoid_: Favorite
 
+**Screen**:
+One of the directory's three pages: Now (the calculated starts and the time left), Pinned (the visitor's pinned masjids) and Find (every masjid, search and the map).
+_Avoid_: Tab (the tab bar links the screens), view (Daily and Jumu‘ah are the views)
+
 **Editor**:
 A volunteer the owner approved to update one masjid's times. Planned; see docs/adr/0004.
 _Avoid_: Admin, owner

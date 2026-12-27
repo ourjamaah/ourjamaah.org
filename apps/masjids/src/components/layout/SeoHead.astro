@@ -1,13 +1,37 @@
 ---
 import { SITE } from "@/data/site";
+import { OPEN_ON_KEY, openingPath } from "@/lib/opening";
 
 interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  manifest?: string;
 }
 
-const { title, description, noindex } = Astro.props;
+const {
+  title,
+  description,
+  noindex,
+  manifest = "/manifest.webmanifest",
+} = Astro.props;
+// Before first paint, the first page of a visit goes to the screen the visitor opens on.
+// The rule is the tested function itself, written into the page.
+const opening = `(() => {
+  try {
+    const first = !sessionStorage.getItem("opened");
+    sessionStorage.setItem("opened", "1");
+    if (!first) return;
+    const to = (${openingPath.toString()})(
+      location,
+      localStorage.getItem(${JSON.stringify(OPEN_ON_KEY)}),
+      JSON.parse(localStorage.getItem("pins") || "[]").length,
+    );
+    if (to) location.replace(to);
+  } catch {
+    // Storage is blocked: every open lands on the page asked for.
+  }
+})();`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Link previews cache the image by URL: raise `v` when the PNG changes.
 const shareImage = new URL("/social-preview.png?v=3", canonical);
@@ -25,6 +49,7 @@ const shareImageAlt =
 ) : (
   <link rel="canonical" href={canonical} />
 )}
+<script is:inline set:html={opening} />
 <meta name="color-scheme" content="light dark" />
 <meta
   name="theme-color"
@@ -78,7 +103,7 @@ const shareImageAlt =
 </script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="manifest" href={manifest} />
 <link
   rel="alternate"
   type="text/plain"

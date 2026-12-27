@@ -1,5 +1,6 @@
 ---
 import FacebookLink from "./FacebookLink.astro";
+import OpenOnSwitch from "./OpenOnSwitch";
 import ThemeSwitch from "./ThemeSwitch";
 import { Card } from "@/components/ui/card";
 import { SITE } from "@/data/site";
@@ -88,6 +89,7 @@ const columns = [
           {SITE.url}/llms.txt
         </a>
       </p>
+      <OpenOnSwitch client:only="react" />
       <ThemeSwitch client:only="react" />
     </div>
   </div>

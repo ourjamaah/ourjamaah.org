@@ -5,7 +5,7 @@ import { getMasjids } from "@/lib/masjids";
 
 export const GET: APIRoute = async () => {
   const masjids = await getMasjids();
-  const paths = ["/", "/whats-new/", ...masjids.map(masjidPath)];
+  const paths = ["/", "/now/", "/whats-new/", ...masjids.map(masjidPath)];
   const urls = paths
     .map((path) => `  <url><loc>${SITE.url}${path}</loc></url>`)
     .join("\n");

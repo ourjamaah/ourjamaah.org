@@ -1,5 +1,5 @@
 import { MapIcon } from "lucide-react";
-import { Component, lazy, Suspense, useState, type ReactNode } from "react";
+import { Component, lazy, Suspense, type ReactNode } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -40,31 +40,32 @@ class MapError extends Component<{ children: ReactNode }, { failed: boolean }> {
   }
 }
 
+/** The search field (`children`) with the Map button beside it, and the map below. */
 export function AreaMap({
   children,
-  showSearch,
+  open,
+  onOpenChange,
   ...map
-}: MapViewProps & { children: ReactNode; showSearch: boolean }) {
-  const [open, setOpen] = useState(false);
+}: MapViewProps & {
+  children: ReactNode;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
   return (
     <div className="space-y-2">
-      <div
-        className={
-          showSearch ? "flex flex-wrap items-start gap-2" : "flex gap-3"
-        }
-      >
+      <div className="flex flex-wrap items-start gap-2">
         {children}
         <Button
-          // Beside the search field it matches its height and keeps one width.
-          className={showSearch ? "min-h-13 shrink-0" : "min-w-0 flex-1"}
+          // Matches the search field's height and keeps one width.
+          className="min-h-13 shrink-0"
           variant="outline"
           size="touch"
           aria-expanded={open}
           aria-controls="area-map"
-          onClick={() => setOpen(!open)}
+          onClick={() => onOpenChange(!open)}
         >
           <MapIcon aria-hidden="true" />
-          {showSearch ? "Map" : open ? "Hide map" : "Show map"}
+          Map
         </Button>
       </div>
       <div id="area-map" hidden={!open}>
