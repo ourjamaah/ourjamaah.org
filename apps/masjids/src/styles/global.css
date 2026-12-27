@@ -558,11 +558,11 @@
   outline: none;
 }
 
-/* The white-days line's room while the page learns the time, on the days it shows. */
-.white-days-room {
+/* The room of the sun panel's line about a coming fast while the page learns the time, on the days it shows. */
+.fast-days-room {
   display: none;
 }
-:root[data-white-days] .white-days-room {
+:root[data-fast-days] .fast-days-room {
   display: block;
   height: 5.25rem;
 }

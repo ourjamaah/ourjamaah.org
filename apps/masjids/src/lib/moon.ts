@@ -53,11 +53,31 @@ export function hijri(date: string) {
   };
 }
 
-// Ramadan is fasted whole. 13 Dhul-Hijjah is a day of Tashreeq, when fasting is not allowed.
-const whiteDays = (month: number, first: string) =>
-  (month === 9 ? [] : month === 12 ? [14, 15] : [13, 14, 15]).map((day) =>
-    addDays(first, day - 1),
-  );
+type Fast = { kind: "ashura" | "arafah" | "white"; days: string[] };
+
+export const FAST_NAMES = {
+  ashura: "Ashura",
+  arafah: "Arafah",
+  white: "White days",
+};
+
+/** The fasts that fall on fixed days of a Hijri month, in date order. */
+function fastsIn(month: number, first: string): Fast[] {
+  const fasts: [Fast["kind"], number[]][] = [];
+  // Ashura is the 10th; the 9th is fasted with it.
+  if (month === 1) fasts.push(["ashura", [9, 10]]);
+  if (month === 12) fasts.push(["arafah", [9]]);
+  // Ramadan is fasted whole. 13 Dhul-Hijjah is a day of Tashreeq, when fasting is not allowed.
+  if (month !== 9)
+    fasts.push(["white", month === 12 ? [14, 15] : [13, 14, 15]]);
+  return fasts.map(([kind, days]) => ({
+    kind,
+    days: days.map((day) => addDays(first, day - 1)),
+  }));
+}
+
+const whiteDays = (fasts: Fast[]) =>
+  fasts.find(({ kind }) => kind === "white")?.days ?? [];
 
 /**
  * The Hijri month of an Islamic day, named by the date of its daytime (the day begins at the Maghrib
@@ -67,7 +87,8 @@ export function lunarMonth(today: string) {
   const now = hijri(today);
   if (!now) return null;
   const first = addDays(today, 1 - now.day);
-  const mine = whiteDays(now.month, first);
+  const fasts = fastsIn(now.month, first);
+  const mine = whiteDays(fasts);
   const days = [];
   for (
     let date = first;
@@ -79,15 +100,16 @@ export function lunarMonth(today: string) {
       day: days.length + 1,
       // Midnight UTC is the evening before in Tampa: the night this Islamic day begins with.
       phase: moonPhase(utcDate(date)),
-      white: mine.includes(date),
+      fast: fasts.find((fast) => fast.days.includes(date))?.kind,
     });
   const whitePassed = !mine.includes(today) && today > (mine[0] ?? "");
   return {
     ...now,
     days,
+    fasts,
     whitePassed,
     white: whitePassed
-      ? whiteDays((now.month % 12) + 1, addDays(first, days.length))
+      ? whiteDays(fastsIn((now.month % 12) + 1, addDays(first, days.length)))
       : mine,
   };
 }
@@ -97,24 +119,41 @@ const weekday = new Intl.DateTimeFormat("en-US", {
   weekday: "long",
 });
 
-/** What to say about the coming white days, from three days before the first until the last is fasted. */
-export function whiteDaysNotice(
+/**
+ * The line about the month's next fast and its days, from three days before the first until the last
+ * is fasted. Ashura and Arafah are single days, so a calendar a day off matters: they are "expected".
+ */
+export function fastNotice(
   /** Today's calendar date. */
   date: string,
   /** The Islamic day: tomorrow's date once Maghrib has passed. */
   islamicDay: string,
-  white: string[],
+  fasts: Fast[],
 ) {
-  if (!white.length) return null;
-  if (white.includes(islamicDay)) {
-    if (islamicDay === date) return "Today is a white day";
-    return islamicDay === white[0]
-      ? "White days start tomorrow"
-      : "Tomorrow is a white day";
-  }
-  const wait = daysBetween(date, white[0]);
-  if (wait > 3) return null;
-  return wait === 1
-    ? "White days start tomorrow"
-    : `White days start ${weekday.format(utcDate(white[0]))}`;
+  const fast = fasts.find(({ days }) => (days.at(-1) ?? "") >= islamicDay);
+  if (!fast || daysBetween(date, fast.days[0]) > 3) return null;
+  const { kind, days } = fast;
+  const on = (day: string) => {
+    const wait = daysBetween(date, day);
+    return wait === 0
+      ? "today"
+      : wait === 1
+        ? "tomorrow"
+        : weekday.format(utcDate(day));
+  };
+  if (kind !== "white")
+    return {
+      days,
+      text: `${FAST_NAMES[kind]} is expected ${on(days.at(-1) ?? days[0])}`,
+    };
+  if (!days.includes(islamicDay))
+    return { days, text: `White days start ${on(days[0])}` };
+  if (islamicDay === date) return { days, text: "Today is a white day" };
+  return {
+    days,
+    text:
+      islamicDay === days[0]
+        ? "White days start tomorrow"
+        : "Tomorrow is a white day",
+  };
 }

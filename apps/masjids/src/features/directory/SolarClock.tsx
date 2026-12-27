@@ -16,11 +16,11 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-import { lunarMonth, moonPhase, phaseName, whiteDaysNotice } from "@/lib/moon";
+import { fastNotice, lunarMonth, moonPhase, phaseName } from "@/lib/moon";
 import { solarDay, TAMPA_SKY } from "@/lib/solar-day";
 import { addDays, formatDate } from "@/lib/time";
 import { cn } from "@/lib/utils";
-import { LunarMonth, Moon, WhiteDays } from "./Moon";
+import { FastDays, LunarMonth, Moon } from "./Moon";
 import { SkyChart, SkyPreview, useSkyMotion } from "./SkyChart";
 import type { useNearest } from "./useNearest";
 
@@ -80,9 +80,9 @@ export function SolarClock({
     () => (islamicDay ? lunarMonth(islamicDay) : null),
     [islamicDay],
   );
-  const whiteNotice =
+  const notice =
     data && lunar && islamicDay
-      ? whiteDaysNotice(data.date, islamicDay, lunar.white)
+      ? fastNotice(data.date, islamicDay, lunar.fasts)
       : null;
   const tonight = data?.isNight ? data.night : null;
   const next = data?.nextPrayer;
@@ -227,12 +227,11 @@ export function SolarClock({
               );
             })}
         </span>
-        {/* Its room is held before the time is known (MasjidDirectory.astro), so the page below stays put. shortcut: the evening after the last white day the held room closes once; decide from Maghrib there if that shows. */}
-        {!data && <span className="white-days-room" />}
-        {data && lunar && islamicDay && whiteNotice && (
-          <WhiteDays
-            lunar={lunar}
-            notice={whiteNotice}
+        {/* Its room is held before the time is known (MasjidDirectory.astro), so the page below stays put. shortcut: the evening after a fast's last day the held room closes once; decide from Maghrib there if that shows. */}
+        {!data && <span className="fast-days-room" />}
+        {data && islamicDay && notice && (
+          <FastDays
+            notice={notice}
             phase={phase}
             date={data.date}
             islamicDay={islamicDay}

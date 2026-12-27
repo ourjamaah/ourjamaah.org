@@ -34,7 +34,7 @@ export const CHANGES: Change[] = [
   {
     date: "2026-12-26",
     kind: "new",
-    text: "The sun panel tells you when the white days are coming, from three days before, and lists the days to fast. It stays quiet in Ramadan.",
+    text: "The sun panel tells you when the white days, Ashura and the Day of Arafah are coming, from three days before, and lists the days to fast. It stays quiet in Ramadan.",
   },
   {
     date: "2026-12-20",
