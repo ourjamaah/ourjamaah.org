@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { hijri } from "@/lib/moon";
 import type { Masjid } from "@/lib/masjid-schema";
 import type { PRAYERS } from "@/lib/schedule";
 
@@ -192,14 +193,6 @@ function DhulHijjah() {
   );
 }
 
-// This calendar only picks decorative artwork. Prayer times always come from the masjid.
-const calendar = new Intl.DateTimeFormat("en-US", {
-  calendar: "islamic-umalqura",
-  timeZone: "UTC",
-  month: "numeric",
-  day: "numeric",
-});
-
 function seasonalScene(date: string, masjid: Pick<Masjid, "eid" | "ramadan">) {
   const eid = masjid.eid?.find(
     (e) => Math.abs(Date.parse(e.date) - Date.parse(date)) <= 14 * 86400000,
@@ -214,10 +207,10 @@ function seasonalScene(date: string, masjid: Pick<Masjid, "eid" | "ramadan">) {
       ? DhulHijjah
       : null;
   }
-  if (calendar.resolvedOptions().calendar !== "islamic-umalqura") return null;
-  const parts = calendar.formatToParts(Date.parse(date));
-  const month = Number(parts.find((p) => p.type === "month")?.value);
-  const day = Number(parts.find((p) => p.type === "day")?.value);
+  // The calculated calendar only picks decorative artwork here. Prayer times come from the masjid.
+  const today = hijri(date);
+  if (!today) return null;
+  const { month, day } = today;
   if (month === 9) return Ramadan;
   if ((month === 10 && day === 1) || (month === 12 && day === 10)) return Eid;
   if (month === 12 && day < 10) return DhulHijjah;

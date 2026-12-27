@@ -13,6 +13,8 @@ import {
   HORIZON,
   type solarDay,
 } from "@/lib/solar-day";
+import { moonPath } from "@/lib/moon";
+import { MoonDisc } from "./Moon";
 import { SolarLandscape } from "./PrayerArt";
 
 type SolarData = ReturnType<typeof solarDay>;
@@ -36,7 +38,13 @@ const stars = [
 ];
 
 /** The same paths as the full chart, with the elapsed part drawn solid. */
-export function SkyPreview({ data }: { data: SolarData }) {
+export function SkyPreview({
+  data,
+  phase,
+}: {
+  data: SolarData;
+  phase: number;
+}) {
   const id = useId();
   const night = data.isNight ? data.night : null;
   const path = night?.path ?? data.path;
@@ -91,10 +99,7 @@ export function SkyPreview({ data }: { data: SolarData }) {
         <g transform={`translate(${marker.x} ${marker.y})`}>
           <circle r="28" fill="var(--sky)" />
           {night ? (
-            <path
-              fill="var(--moon)"
-              d="M5-22a22 22 0 1 0 16 30A20 20 0 0 1 5-22Z"
-            />
+            <MoonDisc phase={phase} r={22} />
           ) : (
             <>
               <circle r="17" fill="var(--sun-core)" />
@@ -206,9 +211,11 @@ function Marks({
 export function SkyChart({
   data,
   motion,
+  phase,
 }: {
   data: SolarData | null;
   motion: Motion | null;
+  phase: number;
 }) {
   const night = data?.night;
   const resting =
@@ -249,7 +256,8 @@ export function SkyChart({
                 height="60"
                 className="sky-mask-show"
               />
-              <circle r="13" className="sky-bite" />
+              {/* The moon's dark side is the lit part of the opposite phase. */}
+              <path d={moonPath((phase + 0.5) % 1, 15)} className="sky-bite" />
             </mask>
             <clipPath id="sky-past">
               <rect
@@ -356,6 +364,7 @@ export function SkyChart({
                   <circle r="15" className="sky-core" />
                   <circle r="11" fill="none" className="sky-ring" />
                 </g>
+                <circle r="14.25" fill="none" className="sky-rim" />
               </g>
             </g>
           )}

@@ -27,6 +27,16 @@ export const CHANGES: Change[] = [
     text: "Today’s five prayer starts are always in view, a pinned masjid shows its whole day without a tap, and the address now keeps your search, Daily or Jumu‘ah, the map and the open masjid, so you can share exactly what you see.",
   },
   {
+    date: "2026-12-26",
+    kind: "new",
+    text: "The moon on the sun panel now shows tonight’s real phase. Open the panel for the Hijri date and the whole month as moons.",
+  },
+  {
+    date: "2026-12-26",
+    kind: "new",
+    text: "The sun panel tells you when the white days, Ashura and the Day of Arafah are coming, from three days before, and lists the days to fast. It stays quiet in Ramadan.",
+  },
+  {
     date: "2026-12-20",
     kind: "masjid",
     text: "Omar’s daily prayers and Jumu‘ah are back on the schedule, with a later Fajr iqama.",
