@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { Point } from "@/lib/distance";
-import { readHere, writeHere } from "@/lib/here";
+import { type Here, readHere, writeHere } from "@/lib/here";
 
 const BLOCKED =
   "Location is blocked. Allow it for this site in your browser, then tap Nearest again.";
@@ -9,10 +8,11 @@ const NOT_FOUND = "Your location could not be found. Tap Nearest to try again.";
 type State =
   | { step: "off" }
   // `last` keeps the list sorted while a newer position is found.
-  | { step: "finding"; last?: Point }
+  | { step: "finding"; last?: Here }
   | { step: "failed"; message: string }
   // `old` marks a position from an earlier visit that has not been refreshed.
-  | { step: "on"; here: Point; old?: boolean };
+  // `missed` means a refresh was tried and found nothing.
+  | { step: "on"; here: Here; old?: boolean; missed?: boolean };
 
 async function permission() {
   try {
@@ -31,15 +31,19 @@ export function useNearest() {
   // A newer tap makes an older answer irrelevant.
   const request = useRef(0);
 
-  function locate(last?: Point) {
+  function locate(last?: Here) {
     const current = ++request.current;
     if (!("geolocation" in navigator))
       return setState({ step: "failed", message: NOT_FOUND });
     setState({ step: "finding", last });
     navigator.geolocation.getCurrentPosition(
-      ({ coords }) => {
+      ({ coords, timestamp }) => {
         if (current !== request.current) return;
-        const here = { lat: coords.latitude, lng: coords.longitude };
+        const here = {
+          lat: coords.latitude,
+          lng: coords.longitude,
+          at: timestamp,
+        };
         writeHere(here);
         setState({ step: "on", here });
       },
@@ -47,7 +51,8 @@ export function useNearest() {
         if (current !== request.current) return;
         const denied = error.code === error.PERMISSION_DENIED;
         if (denied) writeHere(null);
-        else if (last) return setState({ step: "on", here: last, old: true });
+        else if (last)
+          return setState({ step: "on", here: last, old: true, missed: true });
         setState({ step: "failed", message: denied ? BLOCKED : NOT_FOUND });
       },
       { timeout: 10_000, maximumAge: 60_000 },
@@ -109,6 +114,7 @@ export function useNearest() {
     finding: state.step === "finding",
     failed: state.step === "failed",
     old,
+    missed: state.step === "on" && state.missed === true,
     here,
   };
 }

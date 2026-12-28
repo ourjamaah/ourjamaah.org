@@ -102,3 +102,5 @@ the masjid's own source; it never changes a time by itself.
 | [docs/branch-workflow.md](docs/branch-workflow.md)                     | Branches, checks, deploys                  |
 | [docs/official-schedule-sources.md](docs/official-schedule-sources.md) | Where each masjid's schedule lives         |
 | [docs/grok-schedule-workflow.md](docs/grok-schedule-workflow.md)       | Weekly time review and PR preparation      |
+
+ZIP code areas in `src/data/zip-areas.json` are simplified from the US Census Bureau; their town names are from [GeoNames](https://www.geonames.org/), licensed CC BY 4.0.
