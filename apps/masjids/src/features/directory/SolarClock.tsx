@@ -1,8 +1,10 @@
 import {
   ChevronDownIcon,
   LocateFixedIcon,
+  MapPinIcon,
   MoonIcon,
   MoonStarIcon,
+  RefreshCwIcon,
   SunIcon,
   SunriseIcon,
   SunsetIcon,
@@ -17,8 +19,9 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { fastNotice, lunarMonth, moonPhase, phaseName } from "@/lib/moon";
+import { inTampaZone, placeOf } from "@/lib/place";
 import { solarDay, TAMPA_SKY } from "@/lib/solar-day";
-import { addDays, formatDate } from "@/lib/time";
+import { addDays } from "@/lib/time";
 import { cn } from "@/lib/utils";
 import { FastDays, LunarMonth, Moon } from "./Moon";
 import { SkyChart, SkyPreview, useSkyMotion } from "./SkyChart";
@@ -40,6 +43,23 @@ const listLabels: Partial<Record<keyof typeof eventIcons, string>> = {
   lastThird: "Last third begins",
 };
 
+/** A position older than this may no longer be where the visitor is. */
+const FRESH_MS = 60 * 60_000;
+
+/** "Found just now", "Saved Dec 21"… for a position read at `at`. */
+function readAt(at: number | undefined, now: Date, fresh: boolean): string {
+  if (at === undefined) return "Saved earlier";
+  if (now.getTime() - at < 5 * 60_000) return "Found just now";
+  const today = new Date(at).toDateString() === now.toDateString();
+  const when = new Date(at).toLocaleString(
+    "en-US",
+    today
+      ? { hour: "numeric", minute: "2-digit" }
+      : { month: "short", day: "numeric" },
+  );
+  return `${fresh ? "Found" : "Saved"} ${today ? "at " : ""}${when}`;
+}
+
 export function SolarClock({
   location,
   open = false,
@@ -59,11 +79,20 @@ export function SolarClock({
         ? {
             latitude: here.lat,
             longitude: here.lng,
-            zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+            zone: inTampaZone(here)
+              ? TAMPA_SKY.zone
+              : Intl.DateTimeFormat().resolvedOptions().timeZone,
           }
         : TAMPA_SKY,
     [useTampa, here],
   );
+  const [named, setNamed] = useState<Awaited<
+    ReturnType<typeof placeOf>
+  > | null>(null);
+  const fresh =
+    here?.at !== undefined &&
+    instant !== null &&
+    instant.getTime() - here.at < FRESH_MS;
   const data = useMemo(
     () => instant && solarDay(instant, place),
     [instant, place],
@@ -121,11 +150,41 @@ export function SolarClock({
     };
   }, []);
 
+  useEffect(() => {
+    if (!here) return setNamed(null);
+    let current = true;
+    placeOf(here).then(
+      (found) => current && setNamed(found),
+      // The names did not load: the panel goes on without one.
+      () => current && setNamed(null),
+    );
+    return () => {
+      current = false;
+    };
+  }, [here]);
+
   function switchPlace() {
-    if (local) return setUseTampa(true);
+    if (local && fresh) return setUseTampa(true);
     setUseTampa(false);
-    if (!here) location.locate();
+    if (!fresh) location.locate();
   }
+
+  // "Near you" is only said of a position read within the hour.
+  const [lead, name] = !local
+    ? ["Calculated for", "downtown Tampa"]
+    : !named
+      ? [fresh ? "Calculated near you" : "Calculated for your last location"]
+      : !named.zip
+        ? ["Calculated", named.town]
+        : [
+            fresh ? "Calculated near you ·" : "Calculated · last at",
+            named.town,
+          ];
+  const [action, ActionIcon] = !local
+    ? (["Use my location", LocateFixedIcon] as const)
+    : fresh
+      ? (["Use Tampa", MapPinIcon] as const)
+      : (["Update", RefreshCwIcon] as const);
 
   return (
     <Card
@@ -145,22 +204,30 @@ export function SolarClock({
         Sun and prayer times
       </h2>
       <CollapsibleTrigger className="group/sun w-full min-h-11 cursor-pointer rounded-lg px-3 py-2 text-left hover:bg-sky-foreground/5">
-        <span className="flex flex-wrap items-center gap-2 sm:gap-5">
+        {/* On its own line, so a town's name has the whole width even beside the closed panel's drawing. */}
+        <span className="flex items-center gap-1.5 text-xs text-sky-muted">
+          {data?.isNight ? (
+            <Moon phase={phase} className="size-4 shrink-0" />
+          ) : (
+            <SunIcon
+              aria-hidden="true"
+              className="size-4 shrink-0 text-sky-sun"
+            />
+          )}
+          <span className="min-w-0">
+            {lead}{" "}
+            {name && (
+              <strong className="font-semibold text-sky-foreground">
+                {name}
+              </strong>
+            )}
+          </span>
+        </span>
+        <span className="mt-1 flex flex-wrap items-center gap-2 sm:gap-5">
           <span className="min-w-0 flex-1 basis-28 wrap-break-word">
-            <span className="flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-sky-muted">
-              {data?.isNight ? (
-                <Moon phase={phase} className="size-4 shrink-0" />
-              ) : (
-                <SunIcon
-                  aria-hidden="true"
-                  className="size-4 shrink-0 text-sky-sun"
-                />
-              )}
-              {local ? "Calculated near you" : "Calculated for Tampa"}
-            </span>
             <span
               className={cn(
-                "mt-1 block text-balance leading-tight font-semibold text-sky-sun tabular-nums",
+                "block text-balance leading-tight font-semibold text-sky-sun tabular-nums",
                 // On the Now screen the countdown is the headline.
                 open
                   ? "font-heading text-2xl sm:text-3xl"
@@ -241,14 +308,20 @@ export function SolarClock({
       <CollapsibleContent>
         <SkyChart data={data} motion={motion} phase={phase} />
         <div className="mt-1 border-t border-sky-muted/25 px-2 pt-2 pb-2 sm:px-4">
-          <div className="flex items-center justify-between gap-2">
-            <p className="min-w-0 truncate text-xs text-sky-muted">
-              {local
-                ? location.old
-                  ? "Your last location"
-                  : "Your location"
-                : "Tampa, Florida"}
-              {data && ` · ${formatDate(data.date)}`}
+          <div className="flex flex-wrap items-center justify-between gap-x-2">
+            <p className="min-w-0 text-xs text-sky-muted">
+              <span className="block text-sm font-semibold text-sky-foreground">
+                {!local
+                  ? "Downtown Tampa"
+                  : named
+                    ? [named.town, named.zip].filter(Boolean).join(" ")
+                    : "Your location"}
+              </span>
+              {!local
+                ? here
+                  ? "Your choice"
+                  : "Location not shared"
+                : instant && readAt(here?.at, instant, fresh)}
             </p>
             <Button
               variant="ghost"
@@ -266,17 +339,18 @@ export function SolarClock({
                   className="motion-reduce:animate-none"
                 />
               ) : (
-                <LocateFixedIcon aria-hidden="true" />
+                <ActionIcon aria-hidden="true" />
               )}
-              {local ? "Use Tampa" : finding ? "Locating…" : "Use my location"}
+              {finding ? "Locating…" : action}
             </Button>
           </div>
-          {location.failed && (
-            // The list's status line speaks the failure.
-            <p className="text-xs text-sky-muted">
-              Location unavailable. Showing Tampa.
-            </p>
-          )}
+          <p role="status" className="text-xs text-sky-muted">
+            {location.failed
+              ? "Location unavailable. Showing Tampa."
+              : location.missed && !fresh && local
+                ? "Could not find you. Still using your last location."
+                : null}
+          </p>
           {data && (
             <>
               {open && (

@@ -12,6 +12,16 @@ export interface Change {
 
 export const CHANGES: Change[] = [
   {
+    date: "2026-12-28",
+    kind: "new",
+    text: "The sun panel now names the place its prayer starts are for, right above the countdown. On Now, look below the chart for the ZIP code and when your location was found.",
+  },
+  {
+    date: "2026-12-28",
+    kind: "fixed",
+    text: "A location saved on an earlier visit is no longer called “near you”. The Now tab says when it was saved, and Update finds you again.",
+  },
+  {
     date: "2026-12-27",
     kind: "new",
     text: "The Now tab shows the Qibla, the direction to Mecca, in degrees from true north for your location or Tampa.",
