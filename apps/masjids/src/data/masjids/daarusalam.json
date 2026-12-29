@@ -33,34 +33,6 @@
   },
   "iqamaPeriods": [
     {
-      "from": "2026-12-27",
-      "to": "2026-12-27",
-      "fajr": "06:30",
-      "dhuhr": "13:00",
-      "asr": "16:30",
-      "maghrib": "17:47",
-      "isha": "20:00",
-      "source": {
-        "label": "ISONET prayer widget",
-        "url": "https://themasjidapp.org/492/prayers"
-      },
-      "checked": "2026-12-13"
-    },
-    {
-      "from": "2026-12-28",
-      "to": "2026-12-28",
-      "fajr": "06:30",
-      "dhuhr": "13:00",
-      "asr": "16:30",
-      "maghrib": "17:48",
-      "isha": "20:00",
-      "source": {
-        "label": "ISONET prayer widget",
-        "url": "https://themasjidapp.org/492/prayers"
-      },
-      "checked": "2026-12-13"
-    },
-    {
       "from": "2026-12-29",
       "to": "2026-12-29",
       "fajr": "06:30",
@@ -110,6 +82,6 @@
       "label": "ISONET prayer schedule (service starts)",
       "url": "https://www.newtampamasjid.org/prayer-schedule"
     },
-    "checked": "2026-12-22"
+    "checked": "2026-12-29"
   }
 }
