@@ -33,20 +33,6 @@
   },
   "iqamaPeriods": [
     {
-      "from": "2026-12-29",
-      "to": "2026-12-29",
-      "fajr": "06:30",
-      "dhuhr": "13:00",
-      "asr": "16:30",
-      "maghrib": "17:49",
-      "isha": "20:00",
-      "source": {
-        "label": "ISONET prayer widget",
-        "url": "https://themasjidapp.org/492/prayers"
-      },
-      "checked": "2026-12-13"
-    },
-    {
       "from": "2026-12-30",
       "to": "2026-12-30",
       "fajr": "06:30",
