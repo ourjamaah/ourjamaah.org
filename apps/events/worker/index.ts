@@ -227,6 +227,7 @@ Want to bring a friend? Post the attached picture to your story. On Instagram, a
 Your seat at ${event.title} is reserved.
 
 When: ${event.date}, ${event.time}. Doors open at 9:30 AM.
+Lunch: ${event.lunch}
 Where: ${event.place}
 
 You will also get a Google Calendar invitation. Press Yes, so we know you're coming.

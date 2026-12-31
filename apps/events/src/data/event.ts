@@ -11,6 +11,9 @@ export const event = {
   date: "Saturday, January 30, 2027",
   time: "10 AM to 1:30 PM",
   doors: "Open at 9:30 AM, with help to set up your laptop.",
+  lunch: "Free halal lunch at 1:30 PM, after the workshop.",
+  // Not decided yet. When it is, keep only the one that was picked.
+  menu: "Inshallah, it will be one of these: chicken or beef shawarma from Abu Omar Halal, or homemade maqluba with yogurt and cucumber salad and tomato and cucumber salad.",
   // The same time for calendars.
   starts: "2027-01-30T10:00:00-05:00",
   ends: "2027-01-30T13:30:00-05:00",
@@ -176,6 +179,10 @@ export const faq = [
   {
     q: "What do I need to bring?",
     a: "A Windows or Mac laptop and its charger. Chromebooks and iPads can't run the tools. Bring your phone too.",
+  },
+  {
+    q: "Is there food?",
+    a: "Yes. Everyone gets a free halal lunch at 1:30 PM, after the workshop. The menu isn't final yet. Tell us about food allergies in the short questions after you sign up.",
   },
   {
     q: "I've never used AI. Is this for me?",

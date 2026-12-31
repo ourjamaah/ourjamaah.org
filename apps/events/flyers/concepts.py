@@ -380,7 +380,7 @@ def page(c, fmt):
     foot = f"""<div class="foot"><div><dl>{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in FACTS)}</dl><p class="small">{WELCOME}</p><p class="small made">{MADE_WITH}</p></div>
 <div class="qrbox">{"Join the waitlist" if c["title"][-1] == "is full." else "Scan to reserve"}{qr}{SHORT_URL}</div></div>"""
     if c is CONCEPTS["whatsapp"]:
-        foot = f"""<div class="chatfoot"><p><b>Saturday, January 30 · 10 AM to 1:30 PM</b><br>Bayaan Academy, Temple Terrace<br>$15 · only 20 seats · brothers and sisters</p>
+        foot = f"""<div class="chatfoot"><p><b>Saturday, January 30 · 10 AM to 1:30 PM</b><br>Free halal lunch at 1:30 PM, after the workshop<br>Bayaan Academy, Temple Terrace<br>$15 · only 20 seats · brothers and sisters</p>
 <p class="link">{SHORT_URL}</p><p class="small made">{MADE_WITH}</p></div>"""
     body = f"""<div class="art">{logo("color" if paper or light else "reverse")}
 <h1>{"<br>".join(c["title"])}</h1><p class="sub">{c["sub"]}</p>

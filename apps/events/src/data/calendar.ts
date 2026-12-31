@@ -20,7 +20,7 @@ BRING
 
 THE MORNING
 ${schedule.map((s) => `${s.time} ${s.title}`).join("\n")}
-1:30 End
+1:30 Free halal lunch
 
 GOOD TO KNOW
 - ${event.audience}
