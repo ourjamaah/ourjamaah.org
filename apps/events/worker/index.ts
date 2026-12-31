@@ -234,6 +234,21 @@ export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     const post = request.method === "POST";
+    if (pathname === "/api/guest-passes") {
+      const row = await env.DB.prepare(
+        "SELECT remaining, checked_at FROM guest_passes WHERE id = 1",
+      ).first<{ remaining: number; checked_at: number }>();
+      const now = Date.now();
+      const available =
+        !!row &&
+        row.remaining > 0 &&
+        now < (row.checked_at + 8 * 3600) * 1000 &&
+        now < Date.parse(event.starts);
+      return Response.json(
+        { available },
+        { headers: { "Cache-Control": "no-store" } },
+      );
+    }
     if (pathname === "/api/seats") {
       const taken = await paidSeats(env.DB);
       return Response.json(

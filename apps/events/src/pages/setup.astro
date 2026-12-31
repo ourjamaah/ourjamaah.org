@@ -1,125 +1,372 @@
 ---
 import BaseLayout from "@ourjamaah/ui/BaseLayout.astro";
 import Container from "@ourjamaah/ui/Container.astro";
+import {
+  Copy,
+  Clock,
+  Gift,
+  Download,
+  ArrowUpRight,
+  CircleCheck,
+} from "lucide-react";
 import { event } from "@/data/event";
+import { buttonVariants } from "@/components/ui/button";
 import Logo from "@/components/Logo.astro";
 import "@/styles/event.css";
 
 const link =
   "font-medium underline decoration-accent decoration-2 underline-offset-4 hover:decoration-foreground";
+
+// Agents read this, so it names exact packages. T3 Code installs the AI itself and needs neither tool.
+const prompt = `Get my computer ready for a workshop where I'll build a website. Do the whole job yourself, from start to finish. Don't ask for my OK between steps. Only stop when a window on my screen needs me. I'm new to this, so use plain words.
+
+I need two free tools: Git and Node.js (the LTS version, with npm).
+
+1. Check which ones I already have. Leave a working one alone.
+2. Install what's missing, from the official source, with the default options.
+   Windows: winget install -e --id Git.Git --source winget --silent --accept-package-agreements --accept-source-agreements, then the same for OpenJS.NodeJS.LTS. If winget isn't there, download and run the installers from git-scm.com and nodejs.org.
+   Mac: run xcode-select --install for Git, then download the LTS installer from nodejs.org and open it for me.
+   If a window needs a click or my password, tell me in one sentence what to do there, wait until it's done, and carry on. Never ask for my password in this chat.
+3. Test both in a fresh terminal: git --version, node --version and npm --version. If one fails, fix it and test again.
+4. Finish with "You're ready" or a short list of what still needs me. Then tell me to quit T3 Code and open it again.
+
+Don't change or delete anything else. If the same step fails twice, stop and tell me what to ask the helpers at the workshop.`;
+const check = "Say salam, then check that Git and Node.js work on my computer.";
+// Opens T3 Code with the text typed in and "No project" picked; the person presses Send.
+const openInT3 = (text: string) =>
+  `https://app.t3.codes/new?prompt=${encodeURIComponent(text)}`;
 ---
 
 <BaseLayout
   title="Set up your laptop"
   description={`What to install before ${event.title}.`}
 >
-  <section class="band">
-    <Container class="py-14 sm:py-20">
-      <h1 class="text-5xl leading-tight tracking-[-0.02em]">
+  <section class="band pattern">
+    <Container class="py-9 sm:py-14">
+      <p class="flex flex-wrap items-center gap-x-4 gap-y-2 font-semibold text-accent">
+        {event.title}
+        <span class="flex items-center gap-2 text-muted-foreground">
+          <Clock size={17} aria-hidden="true" /> About 15 minutes
+        </span>
+      </p>
+      <h1 class="mt-3 text-4xl leading-tight tracking-tight sm:text-6xl">
         Set up your laptop
       </h1>
-      <p class="mt-5 max-w-[55ch] text-lg text-muted-foreground sm:text-xl">
-        About 15 minutes, at home, before {event.date}. Stuck on a step? Skip it
-        and come at 9:30: we'll finish it together.
+      <p class="mt-3 max-w-[60ch] text-lg text-balance text-muted-foreground sm:text-xl">
+        Open this guide on your Windows laptop or Mac before {event.date}.
       </p>
     </Container>
   </section>
-
-  <section aria-labelledby="steps-heading" class="py-14">
-    <Container>
-      <h2 id="steps-heading" class="sr-only">
-        Steps
-      </h2>
-      <ol class="max-w-2xl divide-y border-y">
-        <li class="py-6">
-          <h3 class="text-xl">1. Create three free accounts</h3>
-          <ul class="mt-4 grid gap-4 text-lg">
-            <li class="flex gap-3">
-              <Logo name="chatgpt" size={32} decorative class="mt-0.5" />
-              <span>
-                Your AI. Free is enough. (Already pay for Claude? You can use
-                that instead.){" "}
-                <a class={link} href="https://chatgpt.com">
-                  Create a ChatGPT account
+  <section aria-labelledby="steps-heading" class="py-8 sm:py-12">
+    <Container class="grid items-start gap-10 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-16">
+      <div class="hidden lg:sticky lg:top-8 lg:block">
+        <nav aria-label="Setup steps">
+          <h2 class="text-xl">On this page</h2>
+          <ol class="mt-3">
+            {["Accounts", "T3 Code", "Git and Node.js", "Final check"].map(
+              (name, i) => (
+                <li>
+                  <a
+                    class="flex items-center gap-3 border-b py-3 font-semibold hover:underline"
+                    href={"#step-" + (i + 1)}
+                  >
+                    <span class="text-muted-foreground">0{i + 1}</span>
+                    {name}
+                  </a>
+                </li>
+              ),
+            )}
+          </ol>
+        </nav>
+        <p class="mt-6 text-muted-foreground">
+          Need a hand? Bring your laptop at <strong>9:30 AM</strong> and we'll
+          finish together.
+        </p>
+      </div>
+      <div class="min-w-0">
+        <h2 id="steps-heading" class="sr-only">
+          Setup steps
+        </h2>
+        <p class="mb-7 border-s-4 border-accent ps-4 lg:hidden">
+          Stuck? Skip that step. Come at <strong>9:30 AM</strong> and we'll
+          help.
+        </p>
+        <ol class="steps">
+          <li id="step-1">
+            <h3>Set up two accounts</h3>
+            <p class="mt-4 text-lg">
+              <strong>Choose one AI plan.</strong> Use one you already have or
+              pick one below. Budget about $20 for a month. A free plan may run
+              out during the workshop.
+            </p>
+            <ul class="mt-4 grid gap-4">
+              <li class="grid gap-2 sm:grid-cols-3">
+                {(
+                  [
+                    ["chatgpt", "ChatGPT Plus", "https://chatgpt.com/pricing"],
+                    ["claude", "Claude Pro", "https://claude.com/pricing"],
+                    [
+                      "gemini",
+                      "Google AI Pro",
+                      "https://one.google.com/about/google-ai-plans/",
+                    ],
+                  ] as const
+                ).map(([logo, name, url]) => (
+                  <a
+                    class="flex items-center gap-3 rounded-xl border bg-card p-3 font-semibold hover:border-current sm:flex-col sm:gap-2 sm:py-4"
+                    href={url}
+                  >
+                    <Logo name={logo} size={36} decorative />
+                    {name}
+                    <ArrowUpRight
+                      className="ms-auto sm:hidden"
+                      size={18}
+                      aria-hidden="true"
+                    />
+                  </a>
+                ))}
+              </li>
+              <li
+                hidden
+                data-gift
+                class="rounded-xl border-s-4 border-accent bg-card p-5"
+              >
+                <strong class="flex items-center gap-3 text-lg">
+                  <Gift aria-hidden="true" className="shrink-0" />A free week of
+                  Claude Pro
+                </strong>
+                <p class="mt-2">
+                  Never paid for Claude? We're sharing up to five guest passes.
+                  Early sign-ups get priority while passes last. Already
+                  registered?{" "}
+                  <a
+                    class={link}
+                    href="mailto:salam@ourjamaah.org?subject=Claude%20guest%20pass"
+                  >
+                    Email us to request a pass.
+                  </a>{" "}
+                  We'll send links privately starting January 25.
+                </p>
+                <p class="mt-2">
+                  Claude requires a card and charges you after seven days unless
+                  you cancel first. If you subscribe, the organizer gets $10 in
+                  Claude credit.{" "}
+                  <a
+                    class={link}
+                    href="https://www.anthropic.com/legal/guest-pass-terms"
+                  >
+                    Guest pass terms
+                  </a>
+                </p>
+              </li>
+              <li class="flex items-start gap-3">
+                <Logo name="cloudflare" size={32} decorative class="mt-0.5" />
+                <span>
+                  <strong>Cloudflare hosts your website for free.</strong>
+                  <br />
+                  <a class={link} href="https://dash.cloudflare.com/sign-up">
+                    Create a Cloudflare account
+                  </a>
+                </span>
+              </li>
+            </ul>
+            <p class="mt-3 text-muted-foreground">
+              Save both logins in your password manager. You'll sign in to both
+              on the day.
+            </p>
+          </li>
+          <li id="step-2">
+            <h3>Connect your AI to T3 Code</h3>
+            <p class="mt-4 text-lg">
+              T3 Code is the app you'll use to build your website.
+            </p>
+            <a
+              class={buttonVariants({ size: "xl" })}
+              style="margin-top: 1rem"
+              href="https://t3.codes/download"
+            >
+              <Download aria-hidden="true" />
+              Download T3 Code
+            </a>
+            <p class="mt-4 text-lg">
+              Open the app. On the Welcome page, click <strong>
+                Set up
+              </strong>{" "}
+              next to your AI and sign in: <strong>Codex</strong> for ChatGPT,{" "}
+              <strong>Claude</strong> for Claude, or{" "}
+              <strong>Antigravity</strong> for Google AI.
+            </p>
+          </li>
+          <li id="step-3">
+            <h3>Install Git and Node.js</h3>
+            <p class="mt-3 text-lg">
+              Both tools are free. Open the setup instructions in T3 Code. Press{" "}
+              <strong>Send</strong>, and your agent does the rest.
+            </p>
+            <div class="mt-4 rounded-xl border bg-secondary p-4 sm:p-5">
+              <div class="flex flex-col gap-3 sm:flex-row">
+                <a
+                  href={openInT3(prompt)}
+                  class={buttonVariants({ size: "xl" })}
+                >
+                  Open in T3 Code
                 </a>
-              </span>
-            </li>
-            <li class="flex gap-3">
-              <Logo name="github" size={32} decorative class="mt-0.5" />
-              <span>
-                Where your website's files live.{" "}
-                <a class={link} href="https://github.com/signup">
-                  Create a GitHub account
-                </a>
-              </span>
-            </li>
-            <li class="flex gap-3">
-              <Logo name="cloudflare" size={32} decorative class="mt-0.5" />
-              <span>
-                Where your website goes online.{" "}
-                <a class={link} href="https://dash.cloudflare.com/sign-up">
-                  Create a Cloudflare account
-                </a>
-              </span>
-            </li>
-          </ul>
-          <p class="mt-3 text-muted-foreground">
-            Write the passwords down or save them in your browser. You'll sign
-            in to all three on the day.
-          </p>
-        </li>
-        <li class="py-6">
-          <h3 class="text-xl">2. Install Git</h3>
-          <p class="mt-3 text-lg">
-            <strong>Windows:</strong> download it from{" "}
-            <a class={link} href="https://git-scm.com/downloads/win">
-              git-scm.com
-            </a>{" "}
-            and click Next through the installer, keeping the default options.
-          </p>
-          <p class="mt-2 text-lg">
-            <strong>Mac:</strong> open Terminal, type <code>git --version</code>{" "}
-            and press Return. If a window asks to install developer tools, click
-            Install.
-          </p>
-        </li>
-        <li class="py-6">
-          <h3 class="text-xl">3. Install Node.js</h3>
-          <p class="mt-3 text-lg">
-            Download the LTS version from{" "}
-            <a class={link} href="https://nodejs.org">
-              nodejs.org
-            </a>{" "}
-            and run the installer with the default options.
-          </p>
-        </li>
-        <li class="py-6">
-          <h3 class="flex items-center gap-3 text-xl">
-            4. Install T3 Code and connect your AI
-            <Logo name="t3code" size={32} decorative />
-          </h3>
-          <p class="mt-3 text-lg">
-            Download T3 Code from{" "}
-            <a class={link} href="https://t3.codes/download">
-              t3.codes/download
-            </a>{" "}
-            and open it. On the Welcome page, click <strong>Set up</strong> next
-            to <strong>Codex</strong> and sign in with your ChatGPT account.
-            (Paying for Claude? Set up <strong>Claude</strong> instead.)
-          </p>
-        </li>
-        <li class="py-6">
-          <h3 class="text-xl">5. Check it works</h3>
-          <p class="mt-3 text-lg">
-            Start a new thread in T3 Code and type:{" "}
-            <em>Say salam and tell me what you can do on my computer.</em> If it
-            answers, you're ready.
-          </p>
-        </li>
-      </ol>
-      <p class="mt-8 max-w-2xl text-lg">
-        On the day, bring your laptop, its charger and your phone.
-      </p>
+                <button
+                  type="button"
+                  data-copy
+                  class={buttonVariants({ size: "xl", variant: "outline" })}
+                >
+                  <Copy aria-hidden="true" />
+                  Copy the prompt
+                </button>
+              </div>
+              <p data-copied role="status" class="mt-2 empty:mt-0"></p>
+              <details id="prompt-details" class="mt-4">
+                <summary class="cursor-pointer font-semibold">
+                  Read the prompt
+                </summary>
+                <p
+                  id="setup-prompt"
+                  class="mt-2 whitespace-pre-line"
+                  set:text={prompt}
+                />
+              </details>
+            </div>
+            <p class="mt-4 text-lg">
+              If a window asks for permission, approve it only if you recognize
+              the installer. On a Mac, type your password in that window. Never
+              put a password in the chat. If the button doesn't open T3 Code,
+              copy the prompt, start a new thread with{" "}
+              <strong>No project</strong> and paste it.
+            </p>
+            <details class="mt-4 text-lg">
+              <summary class="cursor-pointer font-medium">
+                Install them yourself instead
+              </summary>
+              <p class="mt-3">
+                <strong>Git on Windows:</strong> download it from{" "}
+                <a class={link} href="https://git-scm.com/downloads/win">
+                  git-scm.com
+                </a>{" "}
+                and click Next through the installer, keeping the default
+                options.
+              </p>
+              <p class="mt-2">
+                <strong>Git on a Mac:</strong> open Terminal, type{" "}
+                <code>git --version</code> and press Return. If a window asks to
+                install developer tools, click Install.
+              </p>
+              <p class="mt-2">
+                <strong>Node.js:</strong> download the LTS version from{" "}
+                <a class={link} href="https://nodejs.org">
+                  nodejs.org
+                </a>{" "}
+                and run the installer with the default options.
+              </p>
+            </details>
+          </li>
+          <li id="step-4">
+            <h3>Check that everything works</h3>
+            <p class="mt-3 text-lg">
+              Quit T3 Code and open it again. Then{" "}
+              <a class={link} href={openInT3(check)}>
+                send this check
+              </a>
+              : <em>{check}</em> If both work, you're ready.
+            </p>
+          </li>
+        </ol>
+        <p class="mt-8 flex items-center gap-3 rounded-xl bg-secondary p-5 text-lg">
+          <CircleCheck aria-hidden="true" className="shrink-0" />
+          <span>
+            <strong>Workshop day</strong>
+            <br />
+            Bring your laptop, charger and phone.
+          </span>
+        </p>
+      </div>
     </Container>
   </section>
 </BaseLayout>
+
+<style>
+  .steps {
+    counter-reset: step;
+    overflow-wrap: anywhere;
+  }
+  .steps > li {
+    counter-increment: step;
+    scroll-margin-top: 2rem;
+  }
+  .steps > li + li {
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--border);
+    padding-top: 2rem;
+  }
+  .steps h3 {
+    display: flex;
+    gap: 0.875rem;
+    align-items: center;
+    font-size: clamp(1.375rem, 3vw, 1.75rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .steps h3::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--gold);
+    font-size: 1.25rem;
+  }
+  section :is(a, button, summary):focus-visible {
+    outline: 3px solid var(--foreground);
+    outline-offset: 4px;
+  }
+  .steps :is(button, a.inline-flex) {
+    white-space: normal;
+    height: auto;
+    min-height: 2.75rem;
+  }
+</style>
+<script>
+  async function checkGift() {
+    const gift = document.querySelector<HTMLElement>("[data-gift]");
+    if (!gift) return;
+    const response = await fetch("/api/guest-passes").catch(() => null);
+    const offer = response?.ok ? await response.json().catch(() => null) : null;
+    gift.hidden = !(
+      offer &&
+      typeof offer === "object" &&
+      "available" in offer &&
+      offer.available === true
+    );
+  }
+  void checkGift();
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) void checkGift();
+  });
+  setInterval(checkGift, 300_000);
+
+  const button = document.querySelector("[data-copy]");
+  const text = document.querySelector("#setup-prompt");
+  const status = document.querySelector("[data-copied]");
+  if (button && text && status)
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(text.textContent);
+        status.textContent = "Copied. Paste it in a new T3 Code thread.";
+      } catch {
+        // No clipboard access (blocked, or the page isn't on https): select it for the reader.
+        document.querySelector<HTMLDetailsElement>("#prompt-details")!.open =
+          true;
+        getSelection()?.selectAllChildren(text);
+        status.textContent =
+          "The text is selected. Press Ctrl+C, or Command+C on a Mac.";
+      }
+    });
+</script>

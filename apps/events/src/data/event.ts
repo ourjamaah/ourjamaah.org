@@ -7,6 +7,7 @@ export const event = {
     "AI for real life: a hands-on workshop. Bring your laptop, leave with your own AI assistant set up.",
   // Venue booking is pending: confirm date and place before opening registration.
   date: "Saturday, January 30, 2027",
+  starts: "2027-01-30T10:00:00-05:00",
   time: "10:00 AM to 1:30 PM (doors and setup help from 9:30)",
   place: "Bayaan Academy, Temple Terrace",
   price: "$15",
