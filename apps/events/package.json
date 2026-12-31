@@ -8,6 +8,7 @@
     "dev": "astro build && wrangler d1 migrations apply DB --local && wrangler dev --ip 0.0.0.0",
     "build": "astro build",
     "check": "astro sync && tsrs --noEmit --runExternalCode",
+    "calendar": "node calendar/sync.ts",
     "test": "vitest run",
     "types": "wrangler types worker/worker-configuration.d.ts",
     "deploy:dry-run": "astro build && wrangler deploy --dry-run",
@@ -22,6 +23,7 @@
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.84.0",
+    "maplibre-gl": "^6.20.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

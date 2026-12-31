@@ -8,10 +8,10 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*", "/admin", "/admin.csv"],
+    "run_worker_first": ["/api/*", "/q/*", "/admin", "/admin.csv"],
   },
-  // Daily check for the data deletion date (PURGE_AFTER).
-  "triggers": { "crons": ["0 8 * * *"] },
+  // Daily at 10 AM Eastern (winter): reminders, and the check for the data deletion date (PURGE_AFTER).
+  "triggers": { "crons": ["0 15 * * *"] },
   "d1_databases": [
     {
       "binding": "DB",
@@ -34,7 +34,7 @@
     // 60 days after the event.
     "PURGE_AFTER": "2027-03-31",
   },
-  // Secrets (wrangler secret put): STRIPE_WEBHOOK_SECRET, ADMIN_PASSWORD.
+  // Secrets (wrangler secret put): STRIPE_WEBHOOK_SECRET, ADMIN_PASSWORD, CALENDAR_HOOK_URL, CALENDAR_HOOK_KEY.
   "routes": [{ "pattern": "events.ourjamaah.org", "custom_domain": true }],
   // No workers.dev or preview URLs: they would expose /admin and real data outside the domain.
   "workers_dev": false,

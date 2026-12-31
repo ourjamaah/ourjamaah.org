@@ -24,6 +24,18 @@ background: navy text on it is 10:1 or more in light mode, cream text 11:1 or mo
 
 Setup is neutral (`secondary`) and Dhuhr is gold (`accent`) in the schedule.
 
+## First phone screen
+
+The hero shows the promise, a picture of the result (`SiteMock.astro`, the flyer's drawing), the date, the
+place and the Reserve button without scrolling on a phone of 390 x 664 or more. Everything people check after
+that sits under the button.
+
+## Map
+
+`IdeaMap.astro` draws the morning with the visitor in the middle (`--you`). Branches use the rung colours, so
+they differ from the printed flyer. Phones get their own drawing with the rails at the edges. In dark mode the
+map keeps a cream ground.
+
 ## Pattern
 
 The hero band carries a lattice of eight-point stars, after the eight people in the ring. It is
@@ -36,18 +48,32 @@ Badges from [favicons.page](https://favicons.page) (shape `superellipse`), saved
 plate (`--theme light`) in both modes, so they all match. Show them with `components/Logo.astro`; give it `decorative` when the tool's name is
 written beside it. The logos are their owners' trademarks, used to name the tools.
 
-| File             | Source                       | Licence      |
-| ---------------- | ---------------------------- | ------------ |
-| `chatgpt.svg`    | chatgpt.com (BIMI mail logo) | Owner's logo |
-| `claude.svg`     | claude.ai (thesvg catalog)   | CC0-1.0      |
-| `gemini.svg`     | thesvg/google-gemini         | CC0-1.0      |
-| `t3code.svg`     | t3.codes (site icon)         | Owner's logo |
-| `github.svg`     | github.com (thesvg catalog)  | CC0-1.0      |
-| `cloudflare.svg` | cloudflare.com (BIMI)        | Owner's logo |
-| `apple.svg`      | apple.com (BIMI)             | Owner's logo |
-| `windows.svg`    | thesvg/windows               | MIT (thesvg) |
-| `gmail.svg`      | thesvg/gmail                 | CC0-1.0      |
-| `whatsapp.svg`   | whatsapp.com (site icon)     | Owner's logo |
+| File                | Source                             | Licence      |
+| ------------------- | ---------------------------------- | ------------ |
+| `chatgpt.svg`       | chatgpt.com (BIMI mail logo)       | Owner's logo |
+| `claude.svg`        | claude.ai (thesvg catalog)         | CC0-1.0      |
+| `gemini.svg`        | thesvg/google-gemini               | CC0-1.0      |
+| `t3code.svg`        | t3.codes (site icon)               | Owner's logo |
+| `github.svg`        | github.com (thesvg catalog)        | CC0-1.0      |
+| `cloudflare.svg`    | cloudflare.com (BIMI)              | Owner's logo |
+| `apple.svg`         | apple.com (BIMI)                   | Owner's logo |
+| `windows.svg`       | thesvg/windows                     | MIT (thesvg) |
+| `gmail.svg`         | thesvg/gmail                       | CC0-1.0      |
+| `whatsapp.svg`      | whatsapp.com (site icon)           | Owner's logo |
+| `panasonic.svg`     | panasonic.com (thesvg)             | CC0-1.0      |
+| `syncthing.svg`     | syncthing.net (site icon)          | Owner's logo |
+| `cohere.svg`        | cohere.com (thesvg)                | MIT (thesvg) |
+| `ffmpeg.svg`        | ffmpeg.org (site icon)             | Owner's logo |
+| `hyperframes.svg`   | hyperframes.heygen.com (site icon) | Owner's logo |
+| `threejs.svg`       | threejs.org (thesvg)               | CC0-1.0      |
+| `openstreetmap.svg` | openstreetmap.org (thesvg)         | CC0-1.0      |
+| `resolve.svg`       | thesvg/davinci-resolve             | CC0-1.0      |
+| `tokyodawn.svg`     | tokyodawn.net (site icon)          | Owner's logo |
+| `fabfilter.svg`     | fabfilter.com (site icon)          | Owner's logo |
+| `melda.svg`         | meldaproduction.com (site icon)    | Owner's logo |
+| `youtube.svg`       | youtube.com (thesvg)               | CC0-1.0      |
+| `facebook.svg`      | facebook.com (thesvg)              | CC0-1.0      |
+| `waft.svg`          | usewaft.app (site icon)            | Owner's logo |
 
 To add one: `node <favicons skill>/scripts/favicon.mjs get <domain> --shape superellipse --theme light --out
 src/assets/logos/<name>.svg`, then add the name to `src/data/logos.ts`.

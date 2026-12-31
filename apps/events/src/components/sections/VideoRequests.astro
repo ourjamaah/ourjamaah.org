@@ -1,0 +1,20 @@
+---
+import Container from "@ourjamaah/ui/Container.astro";
+import { requests } from "@/data/video";
+---
+
+<section aria-labelledby="requests-heading" class="band py-14">
+  <Container>
+    <h2 id="requests-heading" class="text-3xl sm:text-4xl">
+      My part was taste
+    </h2>
+    <ul class="mt-8 grid gap-x-12 gap-y-7 sm:grid-cols-2">
+      {requests.map(([said, result]) => (
+        <li>
+          <q class="font-display text-xl font-extrabold text-accent">{said}</q>
+          <p class="mt-1.5 sm:text-lg">{result}</p>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</section>

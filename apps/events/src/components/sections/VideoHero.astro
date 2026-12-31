@@ -1,0 +1,95 @@
+---
+import { Image } from "astro:assets";
+import Container from "@ourjamaah/ui/Container.astro";
+import camera from "@/assets/video/camera.jpg";
+import finished from "@/assets/video/finished.jpg";
+import { videoUrl } from "@/data/video";
+
+const facts = [
+  ["4:51", "filmed"],
+  ["2:09", "finished"],
+  ["7½ hours", "idea to posted"],
+];
+const picture = "absolute inset-0 size-full object-cover";
+const label =
+  "absolute bottom-3 rounded-md bg-(--band) px-2.5 py-1 text-sm font-semibold";
+---
+
+<section class="band pattern">
+  <Container class="grid items-center gap-x-14 gap-y-10 py-12 sm:py-16 md:grid-cols-[1fr_20rem]">
+    <div>
+      <h1 class="text-4xl leading-[1.05] tracking-[-0.02em] sm:text-6xl">
+        I filmed it and talked. AI agents did the edit.
+      </h1>
+      <p class="mt-5 max-w-[46ch] text-lg sm:text-xl">
+        This is how I made the video for our workshop. I was in Texas with a
+        camera and a phone. My computer in Florida did the work, and I directed
+        it by sending messages.
+      </p>
+      <dl class="mt-7 flex gap-7">
+        {facts.map(([value, name]) => (
+          <div class="flex flex-col-reverse justify-end">
+            <dt class="text-muted-foreground">{name}</dt>
+            <dd class="font-display text-2xl font-extrabold text-accent sm:text-3xl">
+              {value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <a
+        href={videoUrl}
+        class="mt-6 inline-block py-2 text-lg font-medium underline decoration-accent decoration-2 underline-offset-4 hover:decoration-foreground"
+      >
+        Watch the finished video on YouTube
+      </a>
+    </div>
+    <div
+      data-compare
+      class="relative mx-auto aspect-9/16 w-full max-w-80 overflow-hidden rounded-2xl outline-offset-4 outline-(--band-foreground) has-focus-visible:outline-3"
+      style="--at: 50%"
+    >
+      <Image
+        src={finished}
+        alt="The finished video: natural colour, a headline and captions."
+        widths={[400, 640, 900]}
+        sizes="20rem"
+        loading="eager"
+        class={picture}
+      />
+      <Image
+        src={camera}
+        alt="The same moment from the camera: grey and flat, with no text."
+        widths={[400, 640, 900]}
+        sizes="20rem"
+        loading="eager"
+        class={`${picture} [clip-path:inset(0_calc(100%-var(--at))_0_0)]`}
+      />
+      <span
+        aria-hidden="true"
+        class="absolute inset-y-0 left-(--at) w-0.75 -translate-x-1/2 bg-(--band-foreground)"
+      >
+        <span class="absolute top-[72%] left-1/2 grid size-11 -translate-1/2 place-items-center rounded-full bg-(--band-foreground) text-xl text-(--band)">
+          ↔
+        </span>
+      </span>
+      <span class={`${label} left-3`}>Camera</span>
+      <span class={`${label} right-3`}>Finished</span>
+      <input
+        type="range"
+        min="0"
+        max="100"
+        value="50"
+        aria-label="Compare the camera picture with the finished video"
+        class="absolute inset-0 size-full cursor-ew-resize touch-pan-y opacity-0"
+      />
+    </div>
+  </Container>
+</section>
+
+<script>
+  const compare = document.querySelector<HTMLElement>("[data-compare]");
+  const range = compare?.querySelector("input");
+  range?.addEventListener("input", () =>
+    compare?.style.setProperty("--at", `${range.value}%`),
+  );
+</script>

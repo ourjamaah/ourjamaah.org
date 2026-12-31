@@ -10,7 +10,7 @@ const markers: Record<number, { text: string; you?: boolean }> = {
 };
 ---
 
-<section aria-labelledby="ladder-heading" class="py-14">
+<section aria-labelledby="ladder-heading" class="bg-secondary py-14">
   <Container>
     <h2 id="ladder-heading" class="text-3xl sm:text-4xl">
       The AI ladder
@@ -24,15 +24,15 @@ const markers: Record<number, { text: string; you?: boolean }> = {
       {ladder.map(({ rung, body, tools }, i) => (
         <li
           class:list={[
-            "rung grid content-start gap-3 rounded-2xl bg-(--rung-tint) p-5",
-            markers[i]?.you && "ring-2 ring-accent",
+            "rung grid content-start gap-3 rounded-2xl bg-(--rung) p-5 text-(--rung-foreground)",
+            markers[i]?.you && "ring-4 ring-accent",
           ]}
           style={`--rung: var(--rung-${i + 1}); --rise: ${i * 2.5}rem`}
         >
           <div class="flex items-center justify-between gap-2">
             <span
               aria-hidden="true"
-              class="grid size-9 shrink-0 place-items-center rounded-full bg-(--rung) font-display font-extrabold text-(--rung-foreground) tabular-nums"
+              class="grid size-9 shrink-0 place-items-center rounded-full bg-(--rung-foreground) font-display font-extrabold text-(--rung) tabular-nums"
             >
               {i + 1}
             </span>

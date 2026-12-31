@@ -36,7 +36,7 @@ DETAILS = [
     ("When", "Saturday, January 30 · 10 AM to 1:30 PM"),
     ("Where", "Bayaan Academy, Temple Terrace"),
     ("Cost", "$15 · only 20 seats · free seat if you ask"),
-    ("Bring", "A Windows or Mac laptop"),
+    ("Bring", "Windows or Mac laptop · paid AI plan, about $20"),
 ]
 WELCOME = "Brothers and sisters welcome, with separate seating."
 RUNGS = [
@@ -133,7 +133,7 @@ h1{top:144pt;font-size:86pt;line-height:81pt}
 .sub{top:315pt;font-size:18pt;line-height:27pt;max-width:440pt}
 .ladder{position:absolute;left:54pt;top:378pt;width:504pt}
 .leave{top:594pt;font-size:13pt;line-height:18pt;max-width:330pt}
-dl{position:absolute;left:54pt;top:657pt;width:330pt;column-gap:12pt;font-size:13pt;line-height:18pt}
+dl{position:absolute;left:54pt;top:657pt;width:372pt;column-gap:12pt;font-size:13pt;line-height:18pt}
 .welcome{position:absolute;left:54pt;top:738pt;width:330pt;font-size:11pt;line-height:18pt}
 .qr{position:absolute;right:54pt;top:621pt;width:108pt;height:108pt}
 .cta{position:absolute;right:54pt;top:603pt;width:108pt;font-size:11pt;line-height:18pt;font-weight:700;text-align:center}
@@ -171,7 +171,7 @@ def social(height):
 h1{{top:208px;font-size:200px;line-height:184px}}
 .sub{{top:600px;font-size:44px;line-height:60px;max-width:1150px;color:#e4dccb}}
 .ladder{{position:absolute;left:{mx}px;top:768px;width:{1440 - 2 * mx}px}}
-dl{{position:absolute;left:{mx}px;top:1320px;width:860px;column-gap:24px;font-size:34px;line-height:48px}}
+dl{{position:absolute;left:{mx}px;top:1320px;width:940px;column-gap:24px;font-size:34px;line-height:48px}}
 dd,.welcome{{color:#e4dccb}}
 .welcome{{position:absolute;left:{mx}px;top:1536px;width:860px;font-size:32px;line-height:48px}}
 .qrbox{{position:absolute;right:{mx - 36}px;top:1320px;width:320px;text-align:center;font-size:30px;line-height:40px;font-weight:700}}
@@ -222,7 +222,7 @@ def decode(png):
 
 def main():
     OUT.mkdir(exist_ok=True)
-    for old in OUT.iterdir():
+    for old in OUT.glob("put-ai-to-work-*"):  # concepts.py owns the workshop-* files
         old.unlink()
     TMP.mkdir(exist_ok=True)
 

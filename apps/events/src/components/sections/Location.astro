@@ -1,0 +1,88 @@
+---
+import Container from "@ourjamaah/ui/Container.astro";
+import { buttonVariants } from "@/components/ui/button";
+import { event } from "@/data/event";
+
+const place = encodeURIComponent(`Bayaan Academy, ${event.address}`);
+const { lng, lat } = event.location;
+---
+
+<section aria-labelledby="location-heading" class="py-14">
+  <Container class="grid gap-8 lg:grid-cols-[18rem_1fr] lg:items-center">
+    <div>
+      <h2 id="location-heading" class="text-3xl sm:text-4xl">
+        Getting there
+      </h2>
+      <address class="mt-4 text-lg not-italic">
+        <strong>Bayaan Academy</strong>
+        <br />
+        {event.address}
+      </address>
+      <p class="mt-3 text-muted-foreground">Doors open at 9:30 AM.</p>
+      <div class="mt-6 flex flex-wrap gap-3 lg:grid">
+        <a
+          class={buttonVariants({ size: "xl" })}
+          href={`https://www.google.com/maps/dir/?api=1&destination=${place}`}
+        >
+          Directions in Google Maps
+        </a>
+        <a
+          class={buttonVariants({ size: "xl", variant: "outline" })}
+          href={`https://maps.apple.com/?daddr=${place}`}
+        >
+          Directions in Apple Maps
+        </a>
+      </div>
+    </div>
+    <!-- An extra for people who can see it; the address and directions above say the same. -->
+    <div
+      data-map
+      data-lng={lng}
+      data-lat={lat}
+      role="region"
+      aria-label="Map of Bayaan Academy"
+      class="h-96 overflow-clip rounded-2xl border bg-secondary"
+    ></div>
+  </Container>
+</section>
+
+<script>
+  // The map library is large, so it loads only when the map is about to scroll into view.
+  const box = document.querySelector<HTMLElement>("[data-map]");
+  if (box) {
+    new IntersectionObserver(
+      async (entries, observer) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        const [lib, worker] = await Promise.all([
+          import("maplibre-gl"),
+          import("maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url"),
+          import("maplibre-gl/dist/maplibre-gl.css"),
+        ]);
+        lib.setWorkerUrl(worker.default);
+        const center: [number, number] = [
+          Number(box.dataset.lng),
+          Number(box.dataset.lat),
+        ];
+        const map = new lib.Map({
+          container: box,
+          // The light style in both themes: the dark one is too faint to read.
+          style: "https://tiles.openfreemap.org/styles/liberty",
+          center,
+          zoom: 14.5,
+          pitch: 45,
+          // Scrolling the page doesn't get stuck in the map.
+          cooperativeGestures: true,
+        });
+        map.addControl(
+          new lib.NavigationControl({ visualizePitch: true }),
+          "top-right",
+        );
+        new lib.Marker({ color: "#c8963e", scale: 1.4 })
+          .setLngLat(center)
+          .addTo(map);
+      },
+      { rootMargin: "300px" },
+    ).observe(box);
+  }
+</script>

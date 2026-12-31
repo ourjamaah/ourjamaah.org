@@ -1,0 +1,83 @@
+---
+import { Image } from "astro:assets";
+import Container from "@ourjamaah/ui/Container.astro";
+import { examples } from "@/data/event";
+import feature from "@/assets/video/feature.jpg";
+
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  "../../assets/examples/*.png",
+  { eager: true },
+);
+---
+
+<section aria-labelledby="built-heading" class="py-14">
+  <Container>
+    <h2 id="built-heading" class="text-3xl sm:text-4xl">
+      Built with AI
+    </h2>
+    <p class="mt-3 max-w-[60ch] text-lg text-muted-foreground">
+      We made all of this by telling AI agents what we wanted.
+    </p>
+    <div class="mt-8 grid items-center gap-x-8 gap-y-4 sm:grid-cols-2">
+      <Image
+        src={feature}
+        alt="The same moment twice: grey from the camera, then finished with colour and captions."
+        widths={[400, 800]}
+        sizes="(width >= 64rem) 30rem, (width >= 40rem) 50vw, 100vw"
+        class="aspect-16/10 w-full rounded-xl border object-cover"
+      />
+      <div>
+        <h3 class="text-2xl">
+          <a
+            href="/video/"
+            class="underline decoration-accent decoration-2 underline-offset-4 hover:decoration-foreground"
+          >
+            How I made our workshop video
+          </a>
+        </h3>
+        <p class="mt-2 text-lg text-muted-foreground">
+          Filmed on a camera, directed from a phone, edited by AI agents. See
+          every step and every tool.
+        </p>
+      </div>
+    </div>
+    {/* One colour per kind, the same as its rung on the ladder. */}
+    {examples.map(({ kind, rung, body, items }) => (
+      <div
+        class="mt-14 grid gap-x-10 gap-y-6 lg:grid-cols-[11rem_1fr]"
+        style={`--rung: var(--rung-${rung})`}
+      >
+        <div class="rung border-s-4 border-(--rung) ps-4 lg:self-start">
+          <h3 class="text-2xl text-(--rung-ink)">{kind}</h3>
+          <p class="mt-1 text-muted-foreground">{body}</p>
+        </div>
+        <ul class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map(({ image, alt, title, body: text, href }) => (
+            <li>
+              <Image
+                src={images[`../../assets/examples/${image}.png`]!.default}
+                alt={alt}
+                widths={[400, 800]}
+                sizes="(width >= 64rem) 16rem, (width >= 40rem) 50vw, 100vw"
+                class="aspect-16/10 w-full rounded-xl border object-cover object-top"
+              />
+              <h4 class="mt-3 text-lg font-semibold">
+                {href ? (
+                  <a
+                    href={href}
+                    class="underline decoration-accent decoration-2 underline-offset-4 hover:decoration-foreground"
+                  >
+                    {title}
+                  </a>
+                ) : (
+                  title
+                )}
+              </h4>
+              <p class="mt-1 text-muted-foreground">{text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </Container>
+</section>

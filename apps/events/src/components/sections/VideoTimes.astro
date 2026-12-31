@@ -1,0 +1,24 @@
+---
+import Container from "@ourjamaah/ui/Container.astro";
+import { times } from "@/data/video";
+---
+
+<section aria-labelledby="times-heading" class="pt-14">
+  <Container>
+    <h2 id="times-heading" class="text-3xl sm:text-4xl">
+      One afternoon and evening
+    </h2>
+    <ol class="mt-8">
+      {times.map(([time, what]) => (
+        <li class="group grid grid-cols-[5.25rem_0.75rem_1fr] gap-x-4 sm:text-lg">
+          <span class="text-end font-semibold tabular-nums">{time}</span>
+          <span class="flex flex-col items-center" aria-hidden="true">
+            <span class="mt-2 size-3 shrink-0 rounded-full bg-accent" />
+            <span class="-mb-2 w-0.5 grow bg-border group-last:hidden" />
+          </span>
+          <span class="pb-5">{what}</span>
+        </li>
+      ))}
+    </ol>
+  </Container>
+</section>
