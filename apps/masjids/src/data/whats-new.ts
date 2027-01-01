@@ -12,6 +12,16 @@ export interface Change {
 
 export const CHANGES: Change[] = [
   {
+    date: "2027-01-01",
+    kind: "masjid",
+    text: "JSMC’s January schedule includes a later Isha iqama from January 16 and the Friday khutbah start.",
+  },
+  {
+    date: "2027-01-01",
+    kind: "masjid",
+    text: "ISPC’s Friday khutbah start is back on the schedule.",
+  },
+  {
     date: "2026-12-28",
     kind: "new",
     text: "The sun panel now names the place its prayer starts are for, right above the countdown. On Now, look below the chart for the ZIP code and when your location was found.",
