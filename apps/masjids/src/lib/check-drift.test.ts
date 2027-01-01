@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
   activeSet,
+  athanTable,
   clock,
   compareIqama,
   parseAthan,
   parseMasjidApp,
+  readIspc,
 } from "../../scripts/check-drift.mjs";
 
 // Trimmed copies of the two feed shapes: a monthly table and a Next.js page with __NEXT_DATA__.
@@ -44,6 +46,13 @@ describe("drift check", () => {
     });
   });
 
+  it("reads the Athan layout that has iqamah columns, whichever one a record cites", () => {
+    const page = "https://timing.athanplus.com/masjid/widgets/monthly";
+    expect(athanTable(`${page}?masjid_id=x&theme=4`)).toBe(
+      `${page}?masjid_id=x&theme=2`,
+    );
+  });
+
   it("refuses an Athan page for another month", () => {
     expect(() => parseAthan(athan("2026-12-01"), "2026-11-29")).toThrow(
       "feed shows 2026-12",
@@ -74,6 +83,25 @@ describe("drift check", () => {
     expect(() =>
       parseMasjidApp(masjidApp("November 28", { 333: day333 }), "2026-11-29"),
     ).toThrow("does not show November 29");
+  });
+
+  it("reads ISPC's dated days and keeps the Friday Jumu‘ah time out of Dhuhr", () => {
+    const day = (date: string, dhuhr: string, iqama: string) =>
+      `"${date}":{Fajr:{adhan:"5:53 AM",iqama:"6:20 AM"},Dhuhr:{adhan:"${dhuhr}",iqama:"${iqama}"},Asr:{adhan:"3:23 PM",iqama:"3:40 PM"},Maghrib:{adhan:"5:42 PM",iqama:"5:49 PM"},Isha:{adhan:"7:12 PM",iqama:"7:30 PM"}},`;
+    const page = readIspc(
+      `const MASJID_TIMES = {\n${day("2026-12-24", "12:31 PM", "12:50 PM")}\n${day("2026-12-25", "1:00 PM", "1:00 PM")}\n};`,
+    );
+    expect(page.iqama("2026-12-25")).toEqual({
+      fajr: "06:20",
+      dhuhr: "12:50",
+      asr: "15:40",
+      maghrib: "17:49",
+      isha: "19:30",
+    });
+    expect(page.friday("2026-12-24")).toBe("13:00");
+    expect(page.friday("2026-12-26")).toBeNull();
+    expect(() => page.iqama("2026-12-26")).toThrow("page ends 2026-12-25");
+    expect(() => readIspc("<html></html>")).toThrow("no dated prayer times");
   });
 
   it("checks a standing block on day 13 after checked but not on day 14", () => {
