@@ -54,8 +54,8 @@ checks or the deploy fail, report that. This does not apply to Grok Bot.
 
 ### Scheduled runs
 
-The T3 workflow `masjid-times` (`~/.t3/workflows/masjid-times.ts` on the owner's machine) runs at
-10:00 on Sunday, Tuesday, Thursday and Friday. The owner approved it on 2026-12-13 to open and merge
+The T3 workflow `masjid-times` (`~/.t3/workflows/masjid-times.ts` on the Dell) runs every day at
+10:00. The owner approved it on 2026-12-13 to open and merge
 its own data PRs; this covers no other agent or change. It merges only when all of these hold:
 
 - a second agent read every changed value at its source and agreed;
@@ -85,6 +85,10 @@ changes on the right day without another run.
   (or the entire `iqama` object if any of its five times is missing); the site will say
   "Check with the masjid". Keep Maghrib wording such as `sunset` or `sunset+7` as the masjid states
   it.
+- When two of a masjid's own sources differ, the newest dated announcement (WhatsApp group post,
+  group description or flyer) beats an undated website value. A change notice that names only some
+  prayers leaves the others as last confirmed. A slightly different street number on a calendar that
+  the masjid's own site links to is not a conflict. Hold a time only when this does not settle it.
 - When a masjid's Maghrib iqamah is a fixed N minutes after the athan/sunset, store `sunset+N`,
   not a clock time (owner rule, Nov 29 2026).
 - Add only contact details and WhatsApp links the masjid has publicly approved for listing. Never
@@ -134,8 +138,9 @@ It is available only there. Use it to read official masjid announcement groups.
   Invoke-RestMethod "$base/messages/$g/history?limit=100" -Headers $h # recent messages
   ```
 
-- Check both the group description and the newest schedule messages; either may hold the times or
-  a Jumu‘ah venue. If they disagree with each other or the website, tell the owner.
+- Check the group description, the newest schedule messages and the group's profile picture
+  (`GET $base/groups/$g/picture` returns its URL); any may hold the times or a Jumu‘ah venue. Abu Bakr
+  and Omar post their iqama board as the profile picture. If they disagree with each other or the website, tell the owner.
 - Only send `GET` requests. Never send messages or change groups, and read only masjid groups.
 - This repository is public: never commit the key, session ID, group IDs (they can contain phone
   numbers), personal names, or phone numbers.

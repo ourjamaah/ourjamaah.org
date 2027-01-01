@@ -13,16 +13,15 @@
   "nameSource": "https://tmcflorida.org/",
   "website": "https://tmcflorida.org/",
   "iqama": {
-    "fajr": "06:25",
+    "fajr": "06:30",
     "dhuhr": "13:00",
     "asr": "16:00",
     "maghrib": "sunset+10",
     "isha": "19:30",
     "source": {
-      "label": "TMC website iqama times",
-      "url": "https://tmcflorida.org/"
+      "label": "TMC Announcements WhatsApp group schedule"
     },
-    "checked": "2026-12-13"
+    "checked": "2027-01-01"
   },
   "jumuah": {
     "timeIs": "khutbah",
@@ -35,6 +34,6 @@
     "source": {
       "label": "TMC Announcements WhatsApp group schedule"
     },
-    "checked": "2026-11-26"
+    "checked": "2027-01-01"
   }
 }
