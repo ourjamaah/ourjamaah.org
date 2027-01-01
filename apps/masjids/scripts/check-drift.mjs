@@ -5,7 +5,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { setTimeout as delay } from "node:timers/promises";
-import { select } from "../src/lib/freshness.ts";
+import { addDays, select } from "../src/lib/freshness.ts";
 
 import {
   widgets,
@@ -33,6 +33,13 @@ const hostOf = (url) => {
     return "";
   }
 };
+
+/** The same calendar with theme 2: the only layout seen with iqamah columns beside each day. */
+export function athanTable(url) {
+  const table = new URL(url);
+  table.searchParams.set("theme", "2");
+  return table.href;
+}
 
 /** timing.athanplus.com monthly table: one row per day, Iqamah in cells 4, 7, 9 and 12; Jumu‘ah in the header. */
 export function parseAthan(html, today) {
@@ -63,6 +70,53 @@ export function parseAthan(html, today) {
     jumuah: [...html.matchAll(/class="jumuah">([^<]+)</g)].map(([, time]) =>
       clock(time, "dhuhr"),
     ),
+  };
+}
+
+const ISPC = "https://www.ispcfl.org/";
+
+/** ispcfl.org home page: one dated entry per day, adhan and iqama. On Fridays its Dhuhr entry is the Jumu‘ah time. */
+export function readIspc(html) {
+  const days = new Map(
+    [...html.matchAll(/"(\d{4}-\d{2}-\d{2})":\{(Fajr:[^\n]*)/g)].map(
+      ([, date, day]) => [date, day],
+    ),
+  );
+  if (!days.size) throw new Error("no dated prayer times on the page");
+  const time = (date, prayer, kind) => {
+    const entry = new RegExp(`${prayer}:\\{([^}]*)\\}`, "i").exec(
+      days.get(date) ?? "",
+    )?.[1];
+    return clock(
+      new RegExp(`${kind}:"([^"]*)"`).exec(entry ?? "")?.[1],
+      prayer,
+    );
+  };
+  return {
+    iqama(date) {
+      if (!days.has(date))
+        throw new Error(
+          `no times for ${date}, page ends ${[...days.keys()].sort().at(-1)}`,
+        );
+      // Iqamas change on Saturdays, so Thursday's Dhuhr still holds on Friday.
+      return Object.fromEntries(
+        PRAYERS.map((prayer) => [
+          prayer,
+          time(
+            prayer === "dhuhr" && weekday(date) === "FRI"
+              ? addDays(date, -1)
+              : date,
+            prayer,
+            "iqama",
+          ),
+        ]),
+      );
+    },
+    /** Start of the first Jumu‘ah on or after this date, or null when the page does not reach it. */
+    friday(date) {
+      while (weekday(date) !== "FRI") date = addDays(date, 1);
+      return time(date, "dhuhr", "adhan");
+    },
   };
 }
 
@@ -246,6 +300,42 @@ async function checkWidget(masjid, id, today, lines, counts, alternate) {
   }
 }
 
+async function checkIspc(masjid, today, lines, counts) {
+  const label = `${masjid.name} · ${ISPC}`;
+  try {
+    const page = readIspc(await fetchText(ISPC));
+    page.iqama(today);
+    const { periods, problem, sunsetUnchecked } = changes(page, today, (date) =>
+      activeSet(masjid, "iqama", date),
+    );
+    if (sunsetUnchecked) {
+      counts.unchecked++;
+      lines.note.push(`NOT COMPARED  ${label} · preserve sunset wording`);
+    }
+    const friday = activeSet(masjid, "jumuah", today);
+    const start = page.friday(today);
+    const differs =
+      start &&
+      friday &&
+      compareJumuah(friday.times, [start]).some(
+        (row) => row.status !== "match",
+      );
+    const evidence = JSON.stringify({ friday: start, periods, problem });
+    if (periods.length || differs) {
+      counts.diff++;
+      lines.diff.push(
+        `REVIEW  ${label} · ${differs ? "Friday differs" : "changed or uncovered days"} ${evidence}`,
+      );
+    } else {
+      counts.match++;
+      lines.note.push(`MATCH  ${label} · ${evidence}`);
+    }
+  } catch (error) {
+    counts.fail++;
+    lines.note.push(`COULD NOT CHECK  ${label} · ${error.message}`);
+  }
+}
+
 async function main(today) {
   const files = (await readdir(RECORDS))
     .filter((file) => file.endsWith(".json"))
@@ -254,13 +344,17 @@ async function main(today) {
   const lines = { diff: [], note: [] };
   const counts = { match: 0, diff: 0, unchecked: 0, fail: 0, skip: 0 };
   console.log(
-    `Drift check for ${today} (Athan+ prayer checks and Masjid App schedule checks)`,
+    `Drift check for ${today} (Athan+ prayer checks, Masjid App and ISPC schedule checks)`,
   );
 
   const current = await discover(today, lines, counts);
   for (const file of files) {
     const masjid = JSON.parse(await readFile(join(RECORDS, file), "utf8"));
     const record = `src/data/masjids/${file}`;
+    if (file === "ispc.json") {
+      await checkIspc(masjid, today, lines, counts);
+      continue;
+    }
     const id = widgets.get(file.slice(0, -5));
     const urls = [
       masjid.iqama,
@@ -322,7 +416,7 @@ async function main(today) {
         if (!feeds.has(url))
           feeds.set(
             url,
-            fetchText(url).then((html) => parse(html, today)),
+            fetchText(athanTable(url)).then((html) => parse(html, today)),
           );
         const feed = await feeds.get(url);
         if (!feed[kind])
