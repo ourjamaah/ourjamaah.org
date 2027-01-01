@@ -36,7 +36,7 @@ function Skyway() {
   );
 }
 
-function Courtyard() {
+export function Courtyard() {
   return (
     <g>
       <path d="M0 102V83h38v-6h12v-6h60v6h12v6h38v19ZM54 69C48 51 73 46 80 34 87 46 112 51 106 69Z" />

@@ -95,6 +95,22 @@ const TEXT_PAIRS: [string, string][] = [
       surface,
     ]),
   ),
+  // A masjid page's sky: dark text on every daylight stop, light text at night.
+  ...[
+    "green-100",
+    "cream-100",
+    "white",
+    "moonlight-300",
+    "moonlight-100",
+    "violet-200",
+    "sunlight-200",
+    "sunlight-300",
+    "sunlight-400",
+  ].map((sky): [string, string] => ["green-970", sky]),
+  ...["green-900", "green-940", "green-970"].map((sky): [string, string] => [
+    "white",
+    sky,
+  ]),
 ];
 
 // Non-text pairs need 3:1.

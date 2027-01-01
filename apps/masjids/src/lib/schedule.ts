@@ -70,6 +70,10 @@ export function jumuahLead(timeIs: "khutbah" | "start" | "iqama"): string {
   return { khutbah: "khutbah", start: "starts", iqama: "iqama" }[timeIs];
 }
 
+/** Friday: a masjid that holds Jumu‘ah has no Dhuhr, even while its Jumu‘ah time is unconfirmed. */
+export const jumuahReplacesDhuhr = (masjid: Masjid, now: Now) =>
+  now.friday && Boolean(masjid.jumuah || masjid.jumuahPeriods?.length);
+
 /** `now` is null until the browser knows the date, so nothing can be shown as current. */
 export function scheduleFor(masjid: Masjid, now: Now | null): Schedule {
   const special = specialPrayersFor(masjid, now);
@@ -131,9 +135,7 @@ export function scheduleFor(masjid: Masjid, now: Now | null): Schedule {
       : {}),
   };
   const upcoming = (time: string) => minutesOn(time, now.date) >= now.minutes;
-  // Friday: a masjid that holds Jumu‘ah has no Dhuhr, even while its Jumu‘ah time is unconfirmed.
-  const replacesDhuhr =
-    now.friday && Boolean(masjid.jumuah || masjid.jumuahPeriods?.length);
+  const replacesDhuhr = jumuahReplacesDhuhr(masjid, now);
   const beforeFajr = Boolean(iqama && upcoming(iqama.fajr));
 
   const nextJumuah =

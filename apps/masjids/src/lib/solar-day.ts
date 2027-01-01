@@ -206,6 +206,26 @@ export function solarDay(instant: Date, location: SkyLocation) {
   };
 }
 
+export type Sky = "night" | "dawn" | "day" | "gold" | "dusk";
+
+/** The light outside at the day's instant, from the calculated starts. */
+export function skyAt({
+  instant,
+  events,
+}: Pick<ReturnType<typeof solarDay>, "instant" | "events">): Sky {
+  const last = events.findLast(({ time }) => time <= instant)?.key;
+  if (!last || last === "isha") return "night";
+  return (
+    {
+      fajr: "dawn",
+      sunrise: "day",
+      dhuhr: "day",
+      asr: "gold",
+      maghrib: "dusk",
+    } as const
+  )[last];
+}
+
 export const FLIP_MS = 2000;
 export const GLIDE_MS = 1600;
 

@@ -3,6 +3,7 @@ import {
   FLIP_MS,
   flipPoint,
   glidePoint,
+  skyAt,
   solarDay,
   TAMPA_SKY,
 } from "./solar-day";
@@ -45,6 +46,16 @@ describe("Tampa solar chart", () => {
     expect(data.nextPrayer?.time.toISOString().slice(0, 10)).toBe("2026-11-27");
     expect(data.altitude).toBeLessThan(0);
     expect(data.sun).toBeNull();
+  });
+
+  it("lights the sky by the last start, and is night before Fajr", () => {
+    const at = (time: string) => skyAt(solarDay(new Date(time), TAMPA_SKY));
+    expect(at("2026-11-26T09:00:00Z")).toBe("night");
+    expect(at("2026-11-26T11:30:00Z")).toBe("dawn");
+    expect(at("2026-11-26T17:00:00Z")).toBe("day");
+    expect(at("2026-11-26T21:00:00Z")).toBe("gold");
+    expect(at("2026-11-26T23:00:00Z")).toBe("dusk");
+    expect(at("2026-11-27T02:00:00Z")).toBe("night");
   });
 
   it("turns to night at Maghrib and back to day at Fajr", () => {
