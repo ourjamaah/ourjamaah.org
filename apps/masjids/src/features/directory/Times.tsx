@@ -7,7 +7,7 @@ import {
   type Schedule,
   type State,
 } from "@/lib/schedule";
-import type { Shown } from "@/lib/shown";
+import type { Shown, Venue } from "@/lib/shown";
 import { formatTime } from "@/lib/time";
 import { CHECK, COMING_SOON, JUMUAH_ONLY } from "@/lib/wording";
 import { cn } from "@/lib/utils";
@@ -83,6 +83,21 @@ export function DailyGrid({
   );
 }
 
+/** Where an off-site Jumu‘ah is held, opening directions there. */
+export function VenueLink({ venue }: { venue: Venue }) {
+  return (
+    <a
+      className="block py-2 text-sm font-normal text-primary underline"
+      href={directionsUrl(venue)}
+      target="_blank"
+      rel="noopener"
+    >
+      <span className="block font-semibold">At {venue.name}</span>
+      {venue.address}
+    </a>
+  );
+}
+
 export function JumuahTimes({
   times,
   states,
@@ -114,17 +129,7 @@ export function JumuahTimes({
           {jumuahTimeKind(timeIs)}
         </span>
       )}
-      {venue && (
-        <a
-          className="block py-2 text-sm font-normal text-primary underline"
-          href={directionsUrl(venue)}
-          target="_blank"
-          rel="noopener"
-        >
-          <span className="block font-semibold">At {venue.name}</span>
-          {venue.address}
-        </a>
-      )}
+      {venue && <VenueLink venue={venue} />}
     </>
   );
 }

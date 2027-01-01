@@ -13,6 +13,11 @@ export interface Change {
 export const CHANGES: Change[] = [
   {
     date: "2027-01-01",
+    kind: "improved",
+    text: "Each masjid’s own page opens with its next prayer under a sky that follows the time of day, then the whole day as a table with start and iqama times. You can pin and share from there too.",
+  },
+  {
+    date: "2027-01-01",
     kind: "masjid",
     text: "An-Noor, Abu Bakr, Al-Qassam and TMC: current daily and Friday times are back.",
   },

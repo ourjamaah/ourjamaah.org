@@ -11,19 +11,23 @@ interface Props {
   noindex?: boolean;
   /** A screen that installs as its own home-screen icon names its own manifest. */
   manifest?: string;
+  /** The page sets its own widths, so a band can reach both edges of the screen. */
+  bleed?: boolean;
 }
+
+const { bleed = false, ...head } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <SeoHead {...Astro.props} />
+    <SeoHead {...head} />
   </head>
   {/* On phones the tab bar is fixed to the bottom; the padding keeps the footer clear of it. */}
   <body class="max-sm:pb-16">
     <Header />
     <TabBar />
-    <main class="site-shell py-5 sm:py-8">
+    <main class={bleed ? "pb-5 sm:pb-8" : "site-shell py-5 sm:py-8"}>
       <slot />
     </main>
     <Footer />

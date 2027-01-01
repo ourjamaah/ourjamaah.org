@@ -13,6 +13,7 @@ export async function getStaticPaths() {
 }
 
 const { masjid } = Astro.props;
+const ids = (await getMasjids()).map(({ id }) => id);
 // A name that already says Jumu‘ah (e.g. "USF Jumu‘ah") would repeat it.
 const timesName = masjid.jumuahOnly
   ? /jumu/i.test(masjid.name)
@@ -40,6 +41,6 @@ const jsonLd = JSON.stringify({
 }).replace(/</g, "\\u003c");
 ---
 
-<BaseLayout title={title} description={description}>
-  <MasjidPage masjid={masjid} jsonLd={jsonLd} />
+<BaseLayout title={title} description={description} bleed>
+  <MasjidPage masjid={masjid} ids={ids} jsonLd={jsonLd} />
 </BaseLayout>
