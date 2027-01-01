@@ -5,6 +5,100 @@
   "area": "Sarasota",
   "logo": "issb",
   "website": "https://issb.net/",
+  "iqamaPeriods": [
+    {
+      "from": "2027-01-01",
+      "to": "2027-01-01",
+      "fajr": "06:31",
+      "dhuhr": "13:00",
+      "asr": "16:15",
+      "maghrib": "sunset",
+      "isha": "19:30",
+      "source": {
+        "label": "ISSB monthly prayer times",
+        "url": "https://timing.athanplus.com/masjid/widgets/monthly?masjid_id=QL010DAZ&theme=1"
+      },
+      "checked": "2027-01-01"
+    },
+    {
+      "from": "2027-01-02",
+      "to": "2027-01-05",
+      "fajr": "06:32",
+      "dhuhr": "13:00",
+      "asr": "16:15",
+      "maghrib": "sunset",
+      "isha": "19:30",
+      "source": {
+        "label": "ISSB monthly prayer times",
+        "url": "https://timing.athanplus.com/masjid/widgets/monthly?masjid_id=QL010DAZ&theme=1"
+      },
+      "checked": "2027-01-01"
+    },
+    {
+      "from": "2027-01-06",
+      "to": "2027-01-24",
+      "fajr": "06:33",
+      "dhuhr": "13:00",
+      "asr": "16:15",
+      "maghrib": "sunset",
+      "isha": "19:30",
+      "source": {
+        "label": "ISSB monthly prayer times",
+        "url": "https://timing.athanplus.com/masjid/widgets/monthly?masjid_id=QL010DAZ&theme=1"
+      },
+      "checked": "2027-01-01"
+    },
+    {
+      "from": "2027-01-25",
+      "to": "2027-01-27",
+      "fajr": "06:32",
+      "dhuhr": "13:00",
+      "asr": "16:15",
+      "maghrib": "sunset",
+      "isha": "19:30",
+      "source": {
+        "label": "ISSB monthly prayer times",
+        "url": "https://timing.athanplus.com/masjid/widgets/monthly?masjid_id=QL010DAZ&theme=1"
+      },
+      "checked": "2027-01-01"
+    },
+    {
+      "from": "2027-01-28",
+      "to": "2027-01-30",
+      "fajr": "06:31",
+      "dhuhr": "13:00",
+      "asr": "16:15",
+      "maghrib": "sunset",
+      "isha": "19:30",
+      "source": {
+        "label": "ISSB monthly prayer times",
+        "url": "https://timing.athanplus.com/masjid/widgets/monthly?masjid_id=QL010DAZ&theme=1"
+      },
+      "checked": "2027-01-01"
+    },
+    {
+      "from": "2027-01-31",
+      "to": "2027-01-31",
+      "fajr": "06:30",
+      "dhuhr": "13:00",
+      "asr": "16:15",
+      "maghrib": "sunset",
+      "isha": "19:30",
+      "source": {
+        "label": "ISSB monthly prayer times",
+        "url": "https://timing.athanplus.com/masjid/widgets/monthly?masjid_id=QL010DAZ&theme=1"
+      },
+      "checked": "2027-01-01"
+    }
+  ],
+  "jumuah": {
+    "times": ["14:10"],
+    "source": {
+      "label": "ISSB monthly prayer times",
+      "url": "https://timing.athanplus.com/masjid/widgets/monthly?masjid_id=QL010DAZ&theme=1"
+    },
+    "checked": "2027-01-01"
+  },
   "address": "4350 N Lockwood Ridge Rd, Sarasota, FL 34234",
   "location": {
     "address": "4350 N Lockwood Ridge Rd, Sarasota, FL 34234",

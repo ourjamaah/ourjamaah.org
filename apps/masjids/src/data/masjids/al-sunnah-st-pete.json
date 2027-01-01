@@ -7,6 +7,14 @@
   "nameSource": "https://isspmosque.com/",
   "logo": "al-sunnah-st-pete",
   "website": "https://isspmosque.com/",
+  "jumuah": {
+    "times": ["13:30"],
+    "source": {
+      "label": "Islamic Society of St. Petersburg Mawaqit page",
+      "url": "https://mawaqit.net/en/m/islamic-society-of-saint-petersburg-saint-petersburg"
+    },
+    "checked": "2027-01-01"
+  },
   "address": "2401 5th St S, St. Petersburg, FL 33705",
   "location": {
     "address": "2401 5th St S, St. Petersburg, FL 33705",

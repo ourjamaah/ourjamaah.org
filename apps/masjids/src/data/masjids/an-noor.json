@@ -10,24 +10,27 @@
   },
   "logo": "an-noor",
   "website": "https://www.wesleychapelmasjid.org/",
-  "iqama": {
-    "fajr": "06:20",
-    "dhuhr": "13:05",
-    "asr": "16:00",
-    "maghrib": "17:44",
-    "isha": "20:00",
-    "source": {
-      "label": "Masjid An-Noor website prayer times",
-      "url": "https://www.wesleychapelmasjid.org/"
-    },
-    "checked": "2026-11-26"
-  },
+  "iqamaPeriods": [
+    {
+      "from": "2026-12-20",
+      "to": "2027-01-02",
+      "fajr": "06:30",
+      "dhuhr": "13:05",
+      "asr": "16:00",
+      "maghrib": "sunset+10",
+      "isha": "20:00",
+      "source": {
+        "label": "Masjid An Noor WhatsApp group iqamah schedule"
+      },
+      "checked": "2027-01-01"
+    }
+  ],
   "jumuah": {
     "timeIs": "khutbah",
     "times": ["13:00", "13:30", "14:00", "14:30"],
     "source": {
-      "label": "Masjid An Noor WhatsApp group schedule (khutbah start)"
+      "label": "Masjid An Noor WhatsApp group and website flyer (khutbah start)"
     },
-    "checked": "2026-11-26"
+    "checked": "2027-01-01"
   }
 }

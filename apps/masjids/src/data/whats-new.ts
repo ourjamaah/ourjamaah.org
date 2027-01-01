@@ -14,6 +14,31 @@ export const CHANGES: Change[] = [
   {
     date: "2027-01-01",
     kind: "masjid",
+    text: "An-Noor, Abu Bakr, Al-Qassam and TMC: current daily and Friday times are back.",
+  },
+  {
+    date: "2027-01-01",
+    kind: "masjid",
+    text: "Masjid Omar: Fajr iqama has changed.",
+  },
+  {
+    date: "2027-01-01",
+    kind: "masjid",
+    text: "ISTABA: Fajr and Asr iqama are updated.",
+  },
+  {
+    date: "2027-01-01",
+    kind: "masjid",
+    text: "ISSB in Sarasota now shows its January iqama times and its Friday time.",
+  },
+  {
+    date: "2027-01-01",
+    kind: "masjid",
+    text: "Al-Sunnah in St. Petersburg now shows its Friday time.",
+  },
+  {
+    date: "2027-01-01",
+    kind: "masjid",
     text: "JSMC’s January schedule includes a later Isha iqama from January 16 and the Friday khutbah start.",
   },
   {
