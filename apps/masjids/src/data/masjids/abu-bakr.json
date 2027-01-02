@@ -9,15 +9,15 @@
     "lat": 28.048283
   },
   "iqama": {
-    "fajr": "06:25",
+    "fajr": "06:30",
     "dhuhr": "13:00",
-    "asr": "15:35",
+    "asr": "15:50",
     "maghrib": "sunset+7",
-    "isha": "19:10",
+    "isha": "19:15",
     "source": {
       "label": "Masjid WhatsApp group photo"
     },
-    "checked": "2027-01-01"
+    "checked": "2027-01-02"
   },
   "jumuah": {
     "timeIs": "khutbah",
