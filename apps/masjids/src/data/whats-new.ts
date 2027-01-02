@@ -12,6 +12,16 @@ export interface Change {
 
 export const CHANGES: Change[] = [
   {
+    date: "2027-01-02",
+    kind: "masjid",
+    text: "Abu Bakr’s Fajr, Asr and Isha iqamas are later starting January 2.",
+  },
+  {
+    date: "2027-01-02",
+    kind: "masjid",
+    text: "An-Noor’s daily iqamas and four Friday khutbahs are listed through January 31.",
+  },
+  {
     date: "2027-01-01",
     kind: "improved",
     text: "Each masjid’s own page opens with its next prayer under a sky that follows the time of day, then the whole day as a table with start and iqama times. You can pin and share from there too.",

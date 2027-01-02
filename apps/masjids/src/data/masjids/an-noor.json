@@ -12,17 +12,17 @@
   "website": "https://www.wesleychapelmasjid.org/",
   "iqamaPeriods": [
     {
-      "from": "2026-12-20",
-      "to": "2027-01-02",
+      "from": "2027-01-02",
+      "to": "2027-01-31",
       "fajr": "06:30",
       "dhuhr": "13:05",
       "asr": "16:00",
       "maghrib": "sunset+10",
       "isha": "20:00",
       "source": {
-        "label": "Masjid An Noor WhatsApp group iqamah schedule"
+        "label": "Masjid An Noor WhatsApp group January 2027 prayer schedule"
       },
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     }
   ],
   "jumuah": {
@@ -32,5 +32,17 @@
       "label": "Masjid An Noor WhatsApp group and website flyer (khutbah start)"
     },
     "checked": "2027-01-01"
-  }
+  },
+  "jumuahPeriods": [
+    {
+      "from": "2027-01-02",
+      "to": "2027-01-31",
+      "timeIs": "khutbah",
+      "times": ["13:00", "13:30", "14:00", "14:30"],
+      "source": {
+        "label": "Masjid An Noor WhatsApp group January 2027 prayer schedule"
+      },
+      "checked": "2027-01-02"
+    }
+  ]
 }
