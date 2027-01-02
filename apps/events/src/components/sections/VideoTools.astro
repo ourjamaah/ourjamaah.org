@@ -1,0 +1,32 @@
+---
+import Container from "@ourjamaah/ui/Container.astro";
+import Logo from "@/components/Logo.astro";
+import { logos } from "@/data/logos";
+import { tools } from "@/data/video";
+---
+
+<section aria-labelledby="tools-heading" class="py-14">
+  <Container>
+    <h2 id="tools-heading" class="text-3xl sm:text-4xl">
+      Every tool, in plain words
+    </h2>
+    <ul class="mt-8 grid gap-x-12 gap-y-6 sm:grid-cols-2">
+      {tools.map(({ logo, href, body }) => (
+        <li class="flex gap-4">
+          <Logo name={logo} size={48} decorative class="mt-0.5 size-12" />
+          <div>
+            <h3 class="text-lg">
+              <a
+                href={href}
+                class="underline decoration-accent decoration-2 underline-offset-4 hover:decoration-foreground"
+              >
+                {logos[logo]}
+              </a>
+            </h3>
+            <p class="text-muted-foreground">{body}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</section>

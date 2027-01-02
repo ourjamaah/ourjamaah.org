@@ -1,11 +1,11 @@
 ---
 // Small drawn examples for each outcome, tinted with the ladder rung it reaches.
 // Decorative: the heading beside each one says the same thing.
-import { CalendarClock, Check, Lock } from "lucide-react";
+import { Check, ClipboardList, Lock } from "lucide-react";
 import Logo from "@/components/Logo.astro";
 
 interface Props {
-  kind: "agent" | "site" | "schedule";
+  kind: "agent" | "site" | "card";
   rung: number;
 }
 const { kind, rung } = Astro.props;
@@ -13,7 +13,7 @@ const { kind, rung } = Astro.props;
 
 <div
   aria-hidden="true"
-  class="rung grid h-44 place-items-center rounded-2xl bg-(--rung-tint) p-5"
+  class="rung grid h-44 place-items-center rounded-2xl bg-(--rung) p-5"
   style={`--rung: var(--rung-${rung})`}
 >
   {kind === "agent" && (
@@ -22,19 +22,17 @@ const { kind, rung } = Astro.props;
         <Logo name="t3code" size={16} decorative />
         T3 Code · Providers
       </p>
-      <div class="mt-3 flex items-center gap-3">
-        <Logo name="chatgpt" size={22} decorative />
-        <span class="font-semibold">Codex</span>
-        <span class="ms-auto inline-flex items-center gap-1 text-sm font-semibold text-(--rung-ink)">
-          <Check className="size-4" strokeWidth={3} />
-          Signed in
-        </span>
-      </div>
-      <div class="mt-2 flex items-center gap-3 text-muted-foreground">
-        <Logo name="claude" size={22} decorative />
-        <span>Claude</span>
-        <span class="ms-auto text-sm">Optional</span>
-      </div>
+      {[
+        ["chatgpt", "ChatGPT"] as const,
+        ["claude", "Claude"] as const,
+        ["gemini", "Google AI"] as const,
+      ].map(([logo, name]) => (
+        <div class="mt-3 flex items-center gap-3">
+          <Logo name={logo} size={22} decorative />
+          <span class="font-semibold">{name}</span>
+          <Check className="ms-auto size-4 text-(--rung-ink)" strokeWidth={3} />
+        </div>
+      ))}
     </div>
   )}
   {kind === "site" && (
@@ -52,19 +50,15 @@ const { kind, rung } = Astro.props;
       </div>
     </div>
   )}
-  {kind === "schedule" && (
-    <div class="w-full max-w-64 rounded-xl border bg-card p-4 text-card-foreground">
-      <div class="flex items-center gap-2 text-sm font-semibold">
-        <CalendarClock className="size-4" />
-        Every Friday · 9:00 AM
+  {kind === "card" && (
+    <div class="w-full max-w-64 rounded-xl border bg-card px-4 py-3 text-sm text-card-foreground">
+      <div class="flex items-center gap-2 font-semibold">
+        <ClipboardList className="size-4" />
+        My job
       </div>
-      <div class="mt-3 flex items-center gap-3">
-        <Logo name="gmail" size={22} decorative />
-        <p class="text-sm">Draft this week's post and email it to me</p>
-        <span class="relative ms-auto h-6 w-11 shrink-0 rounded-full bg-(--rung)">
-          <span class="absolute end-0.5 top-0.5 size-5 rounded-full bg-(--rung-foreground)" />
-        </span>
-      </div>
+      <p class="mt-2 border-b pb-1.5">I want: a post every Friday</p>
+      <p class="border-b py-1.5">It needs: this week's photos</p>
+      <p class="pt-1.5">Ask me before it: posts</p>
     </div>
   )}
 </div>

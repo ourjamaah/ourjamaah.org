@@ -1,0 +1,22 @@
+---
+import BaseLayout from "@ourjamaah/ui/BaseLayout.astro";
+import VideoHero from "@/components/sections/VideoHero.astro";
+import VideoSteps from "@/components/sections/VideoSteps.astro";
+import VideoRequests from "@/components/sections/VideoRequests.astro";
+import VideoTimes from "@/components/sections/VideoTimes.astro";
+import VideoTools from "@/components/sections/VideoTools.astro";
+import VideoNext from "@/components/sections/VideoNext.astro";
+import "@/styles/event.css";
+---
+
+<BaseLayout
+  title="How I made this video with AI"
+  description="Filmed on a camera, directed from a phone, edited by AI agents. Every step and every tool behind our workshop video."
+>
+  <VideoHero />
+  <VideoSteps />
+  <VideoRequests />
+  <VideoTimes />
+  <VideoTools />
+  <VideoNext />
+</BaseLayout>

@@ -9,6 +9,7 @@
   --rung-3: #11736d; /* An agent on your computer: teal */
   --rung-4: #ad4824; /* Put it online: terracotta */
   --rung-5: #3a7630; /* Let it run: green */
+  --you: #a02a60; /* the visitor, in the middle of the map; white on it is 7:1 */
   --rung-foreground: #fff; /* text on a solid rung colour, 5.5:1 or more */
 }
 

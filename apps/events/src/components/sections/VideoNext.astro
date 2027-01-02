@@ -1,0 +1,29 @@
+---
+import Container from "@ourjamaah/ui/Container.astro";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { event } from "@/data/event";
+---
+
+<section aria-labelledby="next-heading" class="band py-14">
+  <Container>
+    <h2 id="next-heading" class="text-3xl sm:text-4xl">
+      To try it yourself
+    </h2>
+    <p class="mt-4 max-w-[60ch] text-lg">
+      Start with three things: a phone to film with, Syncthing to send the clip,
+      and an AI agent on your computer. Ask it to transcribe the clip, cut the
+      mistakes and add captions. The 3D and film colour can come later.
+    </p>
+    <p class="mt-4 max-w-[60ch] text-lg">
+      No agent yet? You set one up with us at {event.title}: {event.day},{" "}
+      {event.time}.
+    </p>
+    <a
+      href="/#register"
+      class={cn(buttonVariants({ size: "xl" }), "mt-7 h-12 px-6 text-lg")}
+    >
+      Reserve your seat · {event.price}
+    </a>
+  </Container>
+</section>

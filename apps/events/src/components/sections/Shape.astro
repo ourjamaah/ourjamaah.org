@@ -3,6 +3,9 @@ import Container from "@ourjamaah/ui/Container.astro";
 import { buttonVariants } from "@/components/ui/button";
 import "@/styles/forms.css";
 
+// h1 on its own page (/questions/), h2 under "You're in".
+const { heading: Heading = "h2" } = Astro.props as { heading?: "h1" | "h2" };
+
 const checks = (name: string, options: string[]) =>
   options.map((o) => ({ name, value: o }));
 const apps = checks("apps", [
@@ -36,18 +39,6 @@ const radios = [
     options: ["No", "ChatGPT", "Claude", "Gemini", "Another one"],
   },
   {
-    name: "heard",
-    legend: "How did you hear about this?",
-    options: [
-      "Facebook group",
-      "WhatsApp",
-      "Masjid flyer",
-      "Bayaan Academy",
-      "A friend",
-      "Somewhere else",
-    ],
-  },
-  {
     name: "followup",
     legend: "Interested in a part 2, or help setting this up for you?",
     options: ["Yes", "Maybe", "No"],
@@ -58,9 +49,9 @@ const radios = [
 <section aria-labelledby="shape-heading" class="py-14">
   <Container>
     <div class="max-w-2xl rounded-2xl border bg-card p-6 text-card-foreground sm:p-10">
-      <h2 id="shape-heading" class="text-3xl">
+      <Heading id="shape-heading" class="text-3xl">
         Help shape the course
-      </h2>
+      </Heading>
       <p class="mt-3 text-muted-foreground">
         Optional, about 2 minutes. Your answers decide the examples we build on
         the day.
@@ -84,12 +75,6 @@ const radios = [
             maxlength="200"
             autocomplete="organization-title"
           />
-        </div>
-        <div class="field">
-          <label for="team">
-            If you run a business, how many people work in it?
-          </label>
-          <input id="team" name="team" maxlength="50" inputmode="numeric" />
         </div>
         <fieldset>
           <legend>
@@ -124,6 +109,10 @@ const radios = [
           </fieldset>
         ))}
         <div class="field">
+          <label for="allergies">Any food allergies?</label>
+          <input id="allergies" name="allergies" maxlength="300" />
+        </div>
+        <div class="field">
           <label for="access">
             Anything we should know so you can take part fully?
           </label>
@@ -147,7 +136,7 @@ const radios = [
     status.textContent =
       saved === "1"
         ? "Thank you, your answers are saved."
-        : "We couldn't match this browser to your registration. Open this page in the browser you registered with, or email us your answers.";
+        : "We couldn't match you to your seat. Open the link to the questions in your confirmation email, then send your answers again.";
     status.hidden = false;
   }
 </script>

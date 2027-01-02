@@ -1,43 +1,80 @@
 ---
+import { CalendarDays, MapPin } from "lucide-react";
 import Container from "@ourjamaah/ui/Container.astro";
 import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { event } from "@/data/event";
-import AgentMock from "@/components/AgentMock.astro";
+import SiteMock from "@/components/SiteMock.astro";
 
+// The first phone screen holds the promise, the picture, the date, the place and the button.
+// What people check after that sits under the button.
 const facts = [
-  ["When", `${event.date}, ${event.time}`],
-  ["Where", event.place],
   ["Cost", `${event.price}. Free seats for anyone who asks.`],
+  ["You need", `A Windows or Mac laptop. ${event.aiPlan}`],
+  ["Doors", event.doors],
+  ["Lunch", event.lunch],
   ["Who", event.audience],
 ];
 ---
 
 <section class="band pattern">
-  <Container class="grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1fr_26rem]">
+  <Container class="grid gap-x-12 pt-6 pb-12 sm:pt-16 sm:pb-20 lg:grid-cols-[1fr_27rem] lg:grid-rows-[auto_auto_1fr]">
     <div>
-      <h1 class="text-5xl leading-tight tracking-[-0.02em] sm:text-7xl">
+      <h1 class="text-[2.75rem] leading-none tracking-[-0.02em] sm:text-7xl">
         {event.title}
       </h1>
-      <p class="mt-5 max-w-[52ch] text-lg text-muted-foreground sm:text-xl">
-        {event.tagline}
+      <p class="mt-2.5 max-w-[24ch] text-xl leading-snug font-medium sm:mt-5 sm:text-3xl">
+        {event.promise}
       </p>
-      <dl class="mt-8 grid max-w-2xl gap-3 text-lg">
-        {facts.map(([term, value]) => (
-          <div class="grid gap-x-4 sm:grid-cols-[5rem_1fr]">
-            <dt class="font-semibold">{term}</dt>
-            <dd class="text-muted-foreground">{value}</dd>
-          </div>
-        ))}
-      </dl>
-      <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <a href="#register" class={buttonVariants({ size: "xl" })}>
+    </div>
+
+    <div class="mt-5 sm:mt-8 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mt-2 lg:self-center">
+      <SiteMock />
+    </div>
+
+    <div class="mt-5 sm:mt-8">
+      <ul class="grid gap-1 sm:gap-2 sm:text-xl">
+        <li class="flex items-center gap-2.5">
+          <CalendarDays
+            className="size-5 shrink-0 text-accent"
+            aria-hidden="true"
+          />
+          <span>
+            <strong class="font-semibold">{event.day}</strong>, {event.time}
+          </span>
+        </li>
+        <li class="flex items-center gap-2.5">
+          <MapPin className="size-5 shrink-0 text-accent" aria-hidden="true" />
+          {event.place}
+        </li>
+      </ul>
+      <div class="mt-4 flex flex-col gap-x-6 gap-y-2 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
+        <a
+          href="#register"
+          class={cn(
+            buttonVariants({ size: "xl" }),
+            "h-12 sm:h-12 sm:px-6 sm:text-lg",
+          )}
+        >
           Reserve your seat · {event.price}
         </a>
-        <p data-seats class="text-lg font-medium" aria-live="polite">
+        <p
+          data-seats
+          class="text-center font-medium sm:text-lg"
+          aria-live="polite"
+        >
           Limited to {event.seats} seats.
         </p>
       </div>
     </div>
-    <AgentMock />
+
+    <dl class="mt-9 grid max-w-2xl content-start gap-3 sm:text-lg">
+      {facts.map(([term, value]) => (
+        <div class="grid gap-x-4 sm:grid-cols-[6rem_1fr]">
+          <dt class="font-semibold">{term}</dt>
+          <dd class="text-muted-foreground">{value}</dd>
+        </div>
+      ))}
+    </dl>
   </Container>
 </section>

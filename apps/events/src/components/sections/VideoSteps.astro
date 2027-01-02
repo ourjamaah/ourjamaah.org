@@ -1,0 +1,129 @@
+---
+import { Image } from "astro:assets";
+import { ArrowDown, Camera, Laptop, Smartphone } from "lucide-react";
+import Container from "@ourjamaah/ui/Container.astro";
+import Logo from "@/components/Logo.astro";
+import camera from "@/assets/video/camera.jpg";
+import agents from "@/assets/video/agents.jpg";
+import before from "@/assets/video/colour-before.jpg";
+import after from "@/assets/video/colour-after.jpg";
+import endcard from "@/assets/video/endcard.jpg";
+import { logos } from "@/data/logos";
+import { steps } from "@/data/video";
+
+const photos = {
+  camera: [[camera, "The flat grey picture from the camera."]],
+  agents: [
+    [
+      agents,
+      "Soft 3D characters made from the OpenAI, Claude and Antigravity logos.",
+    ],
+  ],
+  colour: [
+    [before, "Before: a little flat."],
+    [after, "After: warmer, with more contrast."],
+  ],
+  endcard: [[endcard, "The last picture, with the date and the sign-up link."]],
+} as const;
+const cuts = [3, -2, 4, -5, 3, -4, 2];
+const panel =
+  "band flex size-full flex-col justify-center p-3 font-display font-extrabold sm:p-4";
+---
+
+<section aria-labelledby="steps-heading" class="py-14">
+  <Container>
+    <h2 id="steps-heading" class="text-3xl sm:text-4xl">
+      From idea to phone screens
+    </h2>
+    <ol class="mt-8 divide-y">
+      {steps.map(({ picture, title, body, logos: used }) => (
+        <li class="grid grid-cols-[7.25rem_1fr] gap-x-5 py-7 sm:grid-cols-[12rem_1fr] sm:items-center sm:gap-x-9">
+          <div class="flex aspect-4/5 overflow-hidden rounded-xl border">
+            {picture === "chat" ? (
+              <div class="flex size-full flex-col justify-center gap-1.5 bg-card p-2 text-xs leading-tight font-semibold sm:gap-2.5 sm:p-4 sm:text-base">
+                <span class="rounded-lg rounded-ee-none bg-primary p-2 text-primary-foreground">
+                  I want to create a video
+                </span>
+                <span class="rounded-lg rounded-es-none bg-muted p-2">
+                  Pick an opening: A, B or C?
+                </span>
+                <span class="rounded-lg rounded-ee-none bg-primary p-2 text-primary-foreground">
+                  B, the gap
+                </span>
+              </div>
+            ) : picture === "path" ? (
+              <div
+                class={`${panel} items-center gap-0.5 text-sm sm:gap-1 sm:text-base`}
+              >
+                <Camera className="size-5 sm:size-8" aria-hidden="true" />
+                Camera
+                <ArrowDown className="size-3.5 text-accent" aria-label="to" />
+                <Smartphone className="size-5 sm:size-8" aria-hidden="true" />
+                Phone
+                <ArrowDown className="size-3.5 text-accent" aria-label="to" />
+                <Laptop className="size-5 sm:size-8" aria-hidden="true" />
+                Home PC
+              </div>
+            ) : picture === "cut" ? (
+              <div
+                class={`${panel} gap-1.5 text-xl leading-none sm:gap-2.5 sm:text-3xl`}
+              >
+                4:51
+                <span class="flex h-5 gap-0.5 sm:h-8" aria-hidden="true">
+                  {cuts.map((size) => (
+                    <span
+                      class:list={[
+                        "rounded-xs",
+                        size > 0 ? "bg-accent" : "bg-(--band-muted) opacity-40",
+                      ]}
+                      style={`flex: ${Math.abs(size)}`}
+                    />
+                  ))}
+                </span>
+                <span class="font-sans text-sm font-semibold">
+                  35 pieces kept
+                </span>
+                <span
+                  class="flex h-5 w-[45%] gap-0.5 sm:h-8"
+                  aria-hidden="true"
+                >
+                  {cuts
+                    .filter((size) => size > 0)
+                    .map((size) => (
+                      <span
+                        class="rounded-xs bg-accent"
+                        style={`flex: ${size}`}
+                      />
+                    ))}
+                </span>
+                2:09
+              </div>
+            ) : (
+              photos[picture].map(([src, alt]) => (
+                <Image
+                  src={src}
+                  alt={alt}
+                  widths={[240, 400]}
+                  sizes="12rem"
+                  class="h-full min-w-0 flex-1 object-cover"
+                />
+              ))
+            )}
+          </div>
+          <div>
+            <h3 class="text-xl sm:text-2xl">{title}</h3>
+            <p class="mt-2 max-w-[58ch] sm:text-lg">{body}</p>
+            <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2.5">
+              {used.map((name) => (
+                <li class="flex items-center gap-2 font-medium">
+                  <Logo name={name} decorative />
+                  {logos[name]}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </Container>
+</section>

@@ -1,7 +1,7 @@
 ---
 import Container from "@ourjamaah/ui/Container.astro";
 import Logo from "@/components/Logo.astro";
-import { schedule } from "@/data/event";
+import { event, schedule } from "@/data/event";
 
 // A block takes the colour of the first ladder rung it covers; setup is neutral and Dhuhr is gold.
 const fill = (rungs: number[], title: string) =>
@@ -41,7 +41,7 @@ const rungStyle = (rungs: number[]) =>
         ))}
       </div>
       <p class="mt-2 text-end text-sm tabular-nums text-muted-foreground">
-        Done by 1:30
+        Done by 1:30, then lunch
       </p>
     </div>
 
@@ -95,7 +95,12 @@ const rungStyle = (rungs: number[]) =>
         <div aria-hidden="true" class="flex justify-center">
           <span class="mt-1.5 size-4 rounded-full bg-foreground" />
         </div>
-        <h3 class="text-xl">Done</h3>
+        <div>
+          <h3 class="text-xl">Lunch</h3>
+          <p class="mt-2 max-w-[60ch]">
+            A free halal lunch for everyone. {event.menu}
+          </p>
+        </div>
       </li>
     </ol>
   </Container>

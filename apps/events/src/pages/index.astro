@@ -2,8 +2,12 @@
 import BaseLayout from "@ourjamaah/ui/BaseLayout.astro";
 import Hero from "@/components/sections/Hero.astro";
 import Outcomes from "@/components/sections/Outcomes.astro";
+import IdeaMap from "@/components/sections/IdeaMap.astro";
+import Built from "@/components/sections/Built.astro";
 import Ladder from "@/components/sections/Ladder.astro";
 import Day from "@/components/sections/Day.astro";
+import Plans from "@/components/sections/Plans.astro";
+import Location from "@/components/sections/Location.astro";
 import Register from "@/components/sections/Register.astro";
 import Faq from "@/components/sections/Faq.astro";
 import { event } from "@/data/event";
@@ -13,8 +17,12 @@ import "@/styles/event.css";
 <BaseLayout title={event.title} description={event.tagline}>
   <Hero />
   <Outcomes />
+  <IdeaMap />
+  <Built />
   <Ladder />
   <Day />
+  <Plans />
+  <Location />
   <Register />
   <Faq />
 </BaseLayout>
